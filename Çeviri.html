@@ -3312,7 +3312,7 @@ body.hide-turkish .module-subtitle { display: none; }
 <h2>C2 · 爱在身边</h2>
 <p class="sub">Sevgi yanı başımızda</p>
 <div class="bar">
-<button class="btn" onclick="tog('c2','rev')">Cevapları göster / gizle</button>
+<button class="btn" type="button" data-show-all="c2" onclick="showAllAnswers('c2')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c2','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c2PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -3349,104 +3349,250 @@ body.hide-turkish .module-subtitle { display: none; }
 </div>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh">一、爱在身边
-练习
-
-一、根据课文内容，选择下列词语的正确解释：
-1. 摊儿
-   A. 小商店     B. 小饭馆     C. 卖东西的地方        <span class="ans">D. 路边卖东西的地方</span>
-2. 香喷喷
-   A. 一种面条     B. 一种香味儿    <span class="ans">C. 香味儿很大</span>     D. 形容热气的样子
-3. 热乎乎
-   <span class="ans">A. 形容很热</span>     B. 太热了         C. 热烈         D. 热情
-4. 端
-   <span class="ans">A. 两手平着向上拿</span>    B. 很快向上拿
-   C. 一只手拿的样子    D. 拿起来看的样子
-5. 张望
-   A. 向前看
-   <span class="ans">B. 向四处看</span>
-   C. 仔细看的样子
-   D. 看不清楚的样子
-6. 忍不住
-   A. 心里不想停止
-   B. 不能做……
-   <span class="ans">C. 控制不了自己</span>
-   D. 没有能力做……
-
-二、根据课文内容选择正确答案：
-
-1. 男孩儿跟母亲吵了以后
-<span class="ans">A. 离开了家</span>
-B. 跑到门口
-C. 很快地跑
-D. 生气地跑
-
-2. 男孩儿一个人在街上
-A. 跑得越来越慢
-<span class="ans">B. 走了很长时间</span>
-C. 走到很远的地方
-D. 找到吃饭的地方
-
-3. 老人为什么请男孩儿吃饭？
-A. 想劝男孩儿回家
-B. 答应男孩儿的请求
-C. 想让男孩儿高兴点儿
-<span class="ans">D. 知道男孩儿现在很饿</span>
-
-4. 第四段中“眼泪就掉了下来”的意思是
-<span class="ans">A. 哭了</span>
-B. 生气了
-C. 眼睛受伤了
-D. 表示感谢的样子
-
-5. 男孩儿的眼泪掉下来了，是因为
-A. 他还在难过
-B. 他饿坏了
-<span class="ans">C. 他觉得他妈妈还不如这位老人</span>
-D. 他很感激老人
-
-6. 男孩儿说不下去了，是因为
-A. 他不想说了
-<span class="ans">B. 他太难过了</span>
-C. 老人不让他说了
-D. 他不知道说什么
-
-7. 听了老人的话，男孩儿为什么急忙往家里跑去？
-A. 他想回家去感谢妈妈
-B. 他想回家找妈妈
-<span class="ans">C. 他明白了妈妈是爱他的</span>
-D. 他要回家去取钱
-
-8. 男孩儿的妈妈为什么站在路边？
-<span class="ans">A. 她在等孩子回家</span>
-B. 她在看天气怎么样
-C. 她打算去一个地方
-D. 她在找一个吃饭的地方
-
-9. 下面是一段话，请指出哪句话不合适。
-A. 我们在亲人的爱中生活。
-B. 慢慢地习惯了这种爱。
-C. 没有想到应该感激给我们爱的亲人。
-<span class="ans">D. 我们也不需要感谢这种平常的爱。</span>
-
-三、根据课文内容判别正误：
-1. 男孩儿第一次和妈妈吵架。 <span class="hid">( Y )</span>
-2. 男孩儿对妈妈很不满意。 <span class="hid">( D )</span>
-3. 男孩儿在外面走到很晚。 <span class="hid">( D )</span>
-4. 老人请男孩儿吃饭是因为他们是熟人。 <span class="hid">( Y )</span>
-5. 老人的话使男孩儿明白自己做错了。 <span class="hid">( D )</span>
-6. 妈妈很担心孩子。 <span class="hid">( D )</span>
-7. 男孩儿觉得自己对不起妈妈。 <span class="hid">( D )</span></div>
+<div class="card" id="c2QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">22 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c2QuizProgress">0 / 22 doğru</span></div>
+<div class="cv-quiz" data-progress="c2QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c2-q1" data-answer="D" data-explain="Doğru seçenek D: 路边卖东西的地方">
+<div class="quiz-question"><span class="q-num">1</span> 摊儿<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 小商店</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 小饭馆</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 卖东西的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 路边卖东西的地方</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>D-C-A-A-B-C</td></tr><tr><th>II. İçerik soruları</th><td>A-B-D-A-C-B-C-A-D</td></tr><tr><th>III. Doğru / Yanlış</th><td>Y-D-D-Y-D-D</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q2" data-answer="C" data-explain="Doğru seçenek C: 香味儿很大">
+<div class="quiz-question"><span class="q-num">2</span> 香喷喷<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 一种面条</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 一种香味儿</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 香味儿很大</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 形容热气的样子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q3" data-answer="A" data-explain="Doğru seçenek A: 形容很热">
+<div class="quiz-question"><span class="q-num">3</span> 热乎乎<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 形容很热</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 太热了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 热烈</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 热情</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q4" data-answer="A" data-explain="Doğru seçenek A: 两手平着向上拿">
+<div class="quiz-question"><span class="q-num">4</span> 端<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 两手平着向上拿</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 很快向上拿</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 一只手拿的样子</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 拿起来看的样子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q5" data-answer="B" data-explain="Doğru seçenek B: 向四处看">
+<div class="quiz-question"><span class="q-num">5</span> 张望<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 向前看</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 向四处看</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 仔细看的样子</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 看不清楚的样子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q6" data-answer="C" data-explain="Doğru seçenek C: 控制不了自己">
+<div class="quiz-question"><span class="q-num">6</span> 忍不住<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 心里不想停止</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 不能做……</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 控制不了自己</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 没有能力做……</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容选择正确答案：</div>
+<div class="quiz-item" data-qid="c2-q7" data-answer="A" data-explain="Doğru seçenek A: 离开了家">
+<div class="quiz-question"><span class="q-num">7</span> 男孩儿跟母亲吵了以后<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 离开了家</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 跑到门口</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很快地跑</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 生气地跑</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q8" data-answer="B" data-explain="Doğru seçenek B: 走了很长时间">
+<div class="quiz-question"><span class="q-num">8</span> 男孩儿一个人在街上<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 跑得越来越慢</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 走了很长时间</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 走到很远的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 找到吃饭的地方</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q9" data-answer="D" data-explain="Doğru seçenek D: 知道男孩儿现在很饿">
+<div class="quiz-question"><span class="q-num">9</span> 老人为什么请男孩儿吃饭？<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 想劝男孩儿回家</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 答应男孩儿的请求</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 想让男孩儿高兴点儿</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 知道男孩儿现在很饿</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q10" data-answer="A" data-explain="Doğru seçenek A: 哭了">
+<div class="quiz-question"><span class="q-num">10</span> 第四段中“眼泪就掉了下来”的意思是<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 哭了</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 生气了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 眼睛受伤了</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 表示感谢的样子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q11" data-answer="C" data-explain="Doğru seçenek C: 他觉得他妈妈还不如这位老人">
+<div class="quiz-question"><span class="q-num">11</span> 男孩儿的眼泪掉下来了，是因为<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 他还在难过</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 他饿坏了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 他觉得他妈妈还不如这位老人</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 他很感激老人</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q12" data-answer="B" data-explain="Doğru seçenek B: 他太难过了">
+<div class="quiz-question"><span class="q-num">12</span> 男孩儿说不下去了，是因为<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 他不想说了</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 他太难过了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 老人不让他说了</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 他不知道说什么</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q13" data-answer="C" data-explain="Doğru seçenek C: 他明白了妈妈是爱他的">
+<div class="quiz-question"><span class="q-num">13</span> 听了老人的话，男孩儿为什么急忙往家里跑去？<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 他想回家去感谢妈妈</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 他想回家找妈妈</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 他明白了妈妈是爱他的</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 他要回家去取钱</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q14" data-answer="A" data-explain="Doğru seçenek A: 她在等孩子回家">
+<div class="quiz-question"><span class="q-num">14</span> 男孩儿的妈妈为什么站在路边？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 她在等孩子回家</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 她在看天气怎么样</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 她打算去一个地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 她在找一个吃饭的地方</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q15" data-answer="D" data-explain="Doğru seçenek D: 我们也不需要感谢这种平常的爱。">
+<div class="quiz-question"><span class="q-num">15</span> 下面是一段话，请指出哪句话不合适。<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 我们在亲人的爱中生活。</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 慢慢地习惯了这种爱。</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 没有想到应该感激给我们爱的亲人。</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 我们也不需要感谢这种平常的爱。</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c2-q16" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">16</span> 男孩儿第一次和妈妈吵架。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q17" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">17</span> 男孩儿对妈妈很不满意。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q18" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">18</span> 男孩儿在外面走到很晚。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q19" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">19</span> 老人请男孩儿吃饭是因为他们是熟人。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q20" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">20</span> 老人的话使男孩儿明白自己做错了。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q21" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">21</span> 妈妈很担心孩子。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c2-q22" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">22</span> 男孩儿觉得自己对不起妈妈。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 <section class="mod" id="c3" data-cwp="1">
 <h2>C3 · 父亲</h2>
 <p class="sub">Baba</p>
 <div class="bar">
-<button class="btn" onclick="tog('c3','rev')">Cevapları göster / gizle</button>
+<button class="btn" type="button" data-show-all="c3" onclick="showAllAnswers('c3')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c3','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c3PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -3475,102 +3621,253 @@ C. 没有想到应该感激给我们爱的亲人。
 </div>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh"><b>一、根据课文内容，选择下列词语的正确解释：</b>
-
-1. 规律
-<span class="ans">A</span>. 在相同的时间做同类事情
-B. 在一定的时间内变化
-C. 有很多规定和要求
-D. 又忙又紧张
-
-2. 丰富多彩
-A. 很有意思的
-B. 非常好看的
-<span class="ans">C</span>. 有各种各样的内容
-D. 有各种各样的颜色
-
-3. 在（学习）上
-A. 在……地方
-B. 在……上面
-<span class="ans">C</span>. 在……方面
-D. 在……方向
-
-4. 严格
-A. 很特别    B. 很仔细    C. 很多，很厉害    <span class="ans">D</span>. 很认真，不放松
-
-5. 赶
-A. 快点儿走
-B. 时间很紧张
-<span class="ans">C</span>. 抓紧时间，加快速度
-D. 很不礼貌地让……离开
-
-6. 不满
-A. 不够    B. 不满足    <span class="ans">C</span>. 不满意    D. 不幸福
-
-7. 严厉
-A. 生气的样子
-B. 过分的样子
-C. 认真、仔细的样子
-<span class="ans">D</span>. 严肃、厉害的样子
-
-8. 分别
-A. 分开，不同
-B. 长时间分开
-<span class="ans">C</span>. 互相说再见
-D. 分开，不在一起
-
-9. 小子
-A. 小孩子    B. 最小的儿子    <span class="ans">C</span>. 对男孩子的称呼    D. 对男人不礼貌的称呼
-
-<b>二、根据课文内容选择正确答案：</b>
-
-1. “我”的父亲
-A. 还在高原生活
-B. 离开家四十年了
-<span class="ans">C</span>. 去世很长时间了
-D. 现在暑假不回来了
-
-2. 下面哪句话不符合文章第二段的内容？
-A. 父亲工作的地方生活条件很不好
-B. “我”每年只能跟父亲生活一个月
-C. “我”很小的时候父亲就去外地工作了
-<span class="ans">D</span>. 父亲喜欢吃鸡蛋，不喜欢吃蔬菜、水果
-
-3. 从文章第三段中可以知道
-<span class="ans">A</span>. “我”的暑假过得很有意义
-B. 暑假里，“我”每天都很忙
-C. 和父亲在一起生活很累
-D. “我”从小就独立生活
-
-4. 父亲为什么把作业本撕成了两半？
-<span class="ans">A</span>. “我”的作业做得不好
-B. 父亲心里很不高兴
-C. “我”没有做完作业
-D. “我”的作业都写错了
-
-5. “好小子，加油！”的意思是
-A. 和儿子说再见   <span class="ans">B</span>. 鼓励儿子努力   C. 叫儿子不要生气   D. 让儿子改正错误
-
-6. 父亲走时为什么拍拍儿子的头？
-<span class="ans">A</span>. 表示对儿子的爱
-B. 希望儿子想念自己
-C. 想让儿子说亲切的话
-D. 想让儿子说亲切的话
-
-<b>三、根据课文内容判别正误：</b>
-
-1. “我”经常梦见父亲。 <span class="hid">(D)</span>
-2. 在高原，见不到新鲜的食物。 <span class="hid">(Y)</span>
-3. 在高原，食物的味道和平原不一样。 <span class="hid">(D)</span>
-4. 在生活上，父亲对“我”要求很严格。 <span class="hid">(D)</span>
-5. “我”不明白父亲为什么撕作业本。 <span class="hid">(Y)</span>
-6. “我”做了两遍暑假作业。 <span class="hid">(D)</span>
-7. 父亲很少对“我”说亲切的话。 <span class="hid">(D)</span>
-8. “我”没有想到父亲不能再陪“我”过暑假了。 <span class="hid">(D)</span></div>
+<div class="card" id="c3QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">23 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c3QuizProgress">0 / 23 doğru</span></div>
+<div class="cv-quiz" data-progress="c3QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c3-q1" data-answer="A" data-explain="Doğru seçenek A: 在相同的时间做同类事情">
+<div class="quiz-question"><span class="q-num">1</span> 规律<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 在相同的时间做同类事情</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 在一定的时间内变化</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 有很多规定和要求</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 又忙又紧张</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>A-C-C-D-C-C-D-C-C</td></tr><tr><th>II. İçerik soruları</th><td>C-D-A-A-B-A</td></tr><tr><th>III. Doğru / Yanlış</th><td>D-Y-D-D-Y-D-D-D</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q2" data-answer="C" data-explain="Doğru seçenek C: 有各种各样的内容">
+<div class="quiz-question"><span class="q-num">2</span> 丰富多彩<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很有意思的</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 非常好看的</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 有各种各样的内容</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 有各种各样的颜色</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q3" data-answer="C" data-explain="Doğru seçenek C: 在……方面">
+<div class="quiz-question"><span class="q-num">3</span> 在（学习）上<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 在……地方</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 在……上面</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 在……方面</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 在……方向</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q4" data-answer="D" data-explain="Doğru seçenek D: 很认真，不放松">
+<div class="quiz-question"><span class="q-num">4</span> 严格<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很特别</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 很仔细</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很多，很厉害</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很认真，不放松</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q5" data-answer="C" data-explain="Doğru seçenek C: 抓紧时间，加快速度">
+<div class="quiz-question"><span class="q-num">5</span> 赶<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 快点儿走</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 时间很紧张</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 抓紧时间，加快速度</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很不礼貌地让……离开</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q6" data-answer="C" data-explain="Doğru seçenek C: 不满意">
+<div class="quiz-question"><span class="q-num">6</span> 不满<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 不够</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 不满足</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不满意</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 不幸福</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q7" data-answer="D" data-explain="Doğru seçenek D: 严肃、厉害的样子">
+<div class="quiz-question"><span class="q-num">7</span> 严厉<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 生气的样子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 过分的样子</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 认真、仔细的样子</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 严肃、厉害的样子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q8" data-answer="C" data-explain="Doğru seçenek C: 互相说再见">
+<div class="quiz-question"><span class="q-num">8</span> 分别<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 分开，不同</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 长时间分开</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 互相说再见</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 分开，不在一起</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q9" data-answer="C" data-explain="Doğru seçenek C: 对男孩子的称呼">
+<div class="quiz-question"><span class="q-num">9</span> 小子<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 小孩子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 最小的儿子</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 对男孩子的称呼</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 对男人不礼貌的称呼</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容选择正确答案：</div>
+<div class="quiz-item" data-qid="c3-q10" data-answer="C" data-explain="Doğru seçenek C: 去世很长时间了">
+<div class="quiz-question"><span class="q-num">10</span> “我”的父亲<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 还在高原生活</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 离开家四十年了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 去世很长时间了</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 现在暑假不回来了</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q11" data-answer="D" data-explain="Doğru seçenek D: 父亲喜欢吃鸡蛋，不喜欢吃蔬菜、水果">
+<div class="quiz-question"><span class="q-num">11</span> 下面哪句话不符合文章第二段的内容？<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 父亲工作的地方生活条件很不好</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> “我”每年只能跟父亲生活一个月</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> “我”很小的时候父亲就去外地工作了</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 父亲喜欢吃鸡蛋，不喜欢吃蔬菜、水果</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q12" data-answer="A" data-explain="Doğru seçenek A: “我”的暑假过得很有意义">
+<div class="quiz-question"><span class="q-num">12</span> 从文章第三段中可以知道<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> “我”的暑假过得很有意义</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 暑假里，“我”每天都很忙</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 和父亲在一起生活很累</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> “我”从小就独立生活</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q13" data-answer="A" data-explain="Doğru seçenek A: “我”的作业做得不好">
+<div class="quiz-question"><span class="q-num">13</span> 父亲为什么把作业本撕成了两半？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> “我”的作业做得不好</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 父亲心里很不高兴</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> “我”没有做完作业</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> “我”的作业都写错了</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q14" data-answer="B" data-explain="Doğru seçenek B: 鼓励儿子努力">
+<div class="quiz-question"><span class="q-num">14</span> “好小子，加油！”的意思是<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 和儿子说再见</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 鼓励儿子努力</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 叫儿子不要生气</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 让儿子改正错误</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q15" data-answer="A" data-explain="Doğru seçenek A: 表示对儿子的爱">
+<div class="quiz-question"><span class="q-num">15</span> 父亲走时为什么拍拍儿子的头？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 表示对儿子的爱</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 希望儿子想念自己</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 想让儿子说亲切的话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 想让儿子说亲切的话</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c3-q16" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">16</span> “我”经常梦见父亲。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q17" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">17</span> 在高原，见不到新鲜的食物。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q18" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">18</span> 在高原，食物的味道和平原不一样。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q19" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">19</span> 在生活上，父亲对“我”要求很严格。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q20" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">20</span> “我”不明白父亲为什么撕作业本。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q21" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">21</span> “我”做了两遍暑假作业。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q22" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">22</span> 父亲很少对“我”说亲切的话。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c3-q23" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">23</span> “我”没有想到父亲不能再陪“我”过暑假了。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 <section class="mod" id="c4" data-cwp="1">
 <h2>C4 · 常见的话题</h2>
@@ -3906,7 +4203,7 @@ D. 想让儿子说亲切的话
 <h2>C5 · 我的生活</h2>
 <p class="sub">Hayatım</p>
 <div class="bar">
-<button class="btn" onclick="tog('c5','rev')">Cevapları göster / gizle</button>
+<button class="btn" type="button" data-show-all="c5" onclick="showAllAnswers('c5')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c5','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c5PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -3941,88 +4238,259 @@ D. 想让儿子说亲切的话
 <p class="en">Ertesi sabah kızım daha altı buçukta uyanıyor; ben de rüyamdan uyanıp ona eşlik etmek, enerjimi toplayarak yeni bir güne başlamak zorunda kalıyorum.</p>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh">我的生活
-一、根据课文内容，选择下列词语的正确解释：
-1. 出差
-A. 短期去外地工作      B. 短期去外地旅行   C. 长期在外地工作     D. 长期在外地旅游
-2. 差不多
-A. 差一点    B. 好像        C. 几乎        D. 一样
-3. 打扮
-A. 准备    B. 整理        C. 让……漂亮、好看    D. 让……健康、年轻
-4. 闲
-A. 工作         B. 休息        C. 什么也不想做         D. 什么话也不听
-5. 编辑
-A. 记者        B. 作家         C. 写小说的人    D. 修改文章的人
-6. 背
-A. 想、要        B. 能、会         C. 可以         D. 愿意
-7. 陪
-A. 看        B. 找        C. 让……做        D. 和……在一起
-8. 打起精神
-A. 使……兴奋    B. 使……生气    C. 使……受伤    D. 使……平静
-
-二、根据课文内容选择正确答案：
-1. “我”的丈夫
-A. 常坐飞机去不同的地方
-B. 公司做空中贸易工作
-C. 工作时从来不坐火车
-D. 工作忙，每半年回家一次
-
-2. “忙得停都停不下来”的意思是
-A. 非常忙
-B. 不想休息
-C. 很忙，不停止
-D. 忙得没有时间下去停一下
-
-3. 从文章第二、三段中可以知道
-A. 丈夫从来不照顾女儿
-B. 上班的路上“我”可以休息
-C. 上班以前“我”就开始忙了
-D. 坐火车,地铁不如开车方便
-
-
-4. “我”在去公司的路上
-A. 可以休息一会儿
-B. 不坐出租汽车
-C. 没有时间学习
-D. 要做一些事情
-
-5. 这家出版公司
-A. 杂志不多
-B. 没有厕所
-C. 没有老板
-D. 编辑的工作很忙
-
-6. 下面哪一句话不符合文章内容？
-A. 上班以外“我”还要学习
-B. 午饭后“我”有时去运动
-C. 下班以后“我”想马上回家
-D. “我”喜欢丰富多彩的生活
-
-7. “我”觉得
-A. 为女儿做得太少
-B. 和女儿玩儿太累
-C. 回家应该马上休息
-D. 女儿睡前应该听故事
-
-三、根据课文内容判别正误：
-1. “我”们一家人每天生活都很紧张。 (  )
-2. 丈夫经常不在家。 (  )
-3. 女儿太小，不会自己吃饭。 (  )
-4. “我”每天九点到公司开始工作。 (  )
-5. “我”下班以后还要做一些跟工作有关的事情。 (  )
-6. 虽然很累，“我”也要和女儿一起玩儿。 (  )
-7. “我”比女儿醒得早。 (  )
-8. 早上六点半“我”还在睡觉。 (  )</div>
+<div class="card" id="c5QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">23 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c5QuizProgress">0 / 23 doğru</span></div>
+<div class="cv-quiz" data-progress="c5QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c5-q1" data-answer="A" data-explain="Doğru seçenek A: 短期去外地工作">
+<div class="quiz-question"><span class="q-num">1</span> 出差<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 短期去外地工作</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 短期去外地旅行</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 长期在外地工作</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 长期在外地旅游</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>A-C-C-B-D-D-D-A</td></tr><tr><th>II. İçerik soruları</th><td>A-A-C-D-D-D-A</td></tr><tr><th>III. Doğru / Yanlış</th><td>DDYYDDYY</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q2" data-answer="C" data-explain="Doğru seçenek C: 几乎">
+<div class="quiz-question"><span class="q-num">2</span> 差不多<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 差一点</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 好像</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 几乎</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 一样</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q3" data-answer="C" data-explain="Doğru seçenek C: 让……漂亮、好看">
+<div class="quiz-question"><span class="q-num">3</span> 打扮<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 准备</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 整理</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 让……漂亮、好看</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 让……健康、年轻</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q4" data-answer="B" data-explain="Doğru seçenek B: 休息">
+<div class="quiz-question"><span class="q-num">4</span> 闲<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 工作</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 休息</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 什么也不想做</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 什么话也不听</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q5" data-answer="D" data-explain="Doğru seçenek D: 修改文章的人">
+<div class="quiz-question"><span class="q-num">5</span> 编辑<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 记者</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 作家</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 写小说的人</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 修改文章的人</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q6" data-answer="D" data-explain="Doğru seçenek D: 愿意">
+<div class="quiz-question"><span class="q-num">6</span> 背<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 想、要</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 能、会</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 可以</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 愿意</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q7" data-answer="D" data-explain="Doğru seçenek D: 和……在一起">
+<div class="quiz-question"><span class="q-num">7</span> 陪<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 看</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 找</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 让……做</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 和……在一起</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q8" data-answer="A" data-explain="Doğru seçenek A: 使……兴奋">
+<div class="quiz-question"><span class="q-num">8</span> 打起精神<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 使……兴奋</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 使……生气</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 使……受伤</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 使……平静</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容选择正确答案：</div>
+<div class="quiz-item" data-qid="c5-q9" data-answer="A" data-explain="Doğru seçenek A: 常坐飞机去不同的地方">
+<div class="quiz-question"><span class="q-num">9</span> “我”的丈夫<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 常坐飞机去不同的地方</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 公司做空中贸易工作</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 工作时从来不坐火车</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 工作忙，每半年回家一次</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q10" data-answer="A" data-explain="Doğru seçenek A: 非常忙">
+<div class="quiz-question"><span class="q-num">10</span> “忙得停都停不下来”的意思是<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 非常忙</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 不想休息</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很忙，不停止</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 忙得没有时间下去停一下</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q11" data-answer="C" data-explain="Doğru seçenek C: 上班以前“我”就开始忙了">
+<div class="quiz-question"><span class="q-num">11</span> 从文章第二、三段中可以知道<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 丈夫从来不照顾女儿</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 上班的路上“我”可以休息</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 上班以前“我”就开始忙了</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 坐火车,地铁不如开车方便</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q12" data-answer="D" data-explain="Doğru seçenek D: 要做一些事情">
+<div class="quiz-question"><span class="q-num">12</span> “我”在去公司的路上<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 可以休息一会儿</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 不坐出租汽车</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 没有时间学习</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 要做一些事情</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q13" data-answer="D" data-explain="Doğru seçenek D: 编辑的工作很忙">
+<div class="quiz-question"><span class="q-num">13</span> 这家出版公司<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 杂志不多</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 没有厕所</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 没有老板</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 编辑的工作很忙</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q14" data-answer="D" data-explain="Doğru seçenek D: “我”喜欢丰富多彩的生活">
+<div class="quiz-question"><span class="q-num">14</span> 下面哪一句话不符合文章内容？<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 上班以外“我”还要学习</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 午饭后“我”有时去运动</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 下班以后“我”想马上回家</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> “我”喜欢丰富多彩的生活</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q15" data-answer="A" data-explain="Doğru seçenek A: 为女儿做得太少">
+<div class="quiz-question"><span class="q-num">15</span> “我”觉得<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 为女儿做得太少</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 和女儿玩儿太累</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 回家应该马上休息</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 女儿睡前应该听故事</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c5-q16" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">16</span> “我”们一家人每天生活都很紧张。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q17" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">17</span> 丈夫经常不在家。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q18" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">18</span> 女儿太小，不会自己吃饭。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q19" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">19</span> “我”每天九点到公司开始工作。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q20" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">20</span> “我”下班以后还要做一些跟工作有关的事情。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q21" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">21</span> 虽然很累，“我”也要和女儿一起玩儿。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q22" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">22</span> “我”比女儿醒得早。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c5-q23" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">23</span> 早上六点半“我”还在睡觉。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 <section class="mod" id="c6" data-cwp="1">
 <h2>C6 · 我们的食堂</h2>
 <p class="sub">Yemekhanelerimiz</p>
 <div class="bar">
-<button class="btn" onclick="tog('c6','rev')">Cevapları göster / gizle</button>
+<button class="btn" type="button" data-show-all="c6" onclick="showAllAnswers('c6')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c6','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c6PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -4055,87 +4523,215 @@ D. 女儿睡前应该听故事
 </div>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh">练习
-
-一、根据课文内容，选择下列词语的正确解释
-1. 免费
-A. 好吃
-B. 好喝
-C. 不要钱
-D. 贵
-2. 自助
-A. 自己做饭
-B. 服务员帮助自己
-C. 自己拿饭菜
-D. 自己喜欢
-3. 一般
-A. 很好
-B. 不太好
-C. 比较好
-D. 都一样
-4. 品种
-A. 样子
-B. 味道
-C. 特点
-D. 价格
-5. 喜事
-A. 喜欢的事
-B. 让人高兴的事
-C. 热闹的事
-D. 结婚
-
-二、根据课文内容选择正确答案：
-1. 学校有几个吃饭的地方？
-A. 1个
-B. 3个
-C. 4个
-D. 5个
-
-2. 哪个食堂饭菜最便宜？
-A. 第一食堂
-B. 第二食堂
-C. 民族食堂
-D. 老师餐厅
-3. 同学们最喜欢去哪个食堂吃饭？
-A. 教师餐厅
-B. 第二食堂
-C. 第三食堂
-D. 民族食堂
-4. 如果你下午很忙，应该去哪儿吃饭？
-A. 第二食堂
-B. 第三食堂
-C. 民族食堂
-D. 老师餐厅
-5. 遇到很高兴的事，你最好到哪儿吃饭？
-A. 第二食堂
-B. 第三食堂
-C. 民族食堂
-D. 老师餐厅
-6. 关于在第一食堂吃饭，下面哪种说法不正确？
-A. 吃午饭时，最好12点以前去
-B. 食堂太小了，最好不要在这儿吃
-C. 花钱很少
-D. 中午下课后去不太好
-
-三、根据课文内容判别正误：
-1. 学生不能去老师餐厅吃饭。 ( )
-2. 第一食堂的菜很便宜，汤也便宜。 ( )
-3. 学生最喜欢吃宫保鸡丁。 ( )
-4. 在第三食堂吃饭花的时间比较少。 ( )
-5. 小食堂不大，吃的东西也不多。 ( )
-6. 只有少数民族学生才喜欢去小食堂。 ( )
-7. 老师餐厅的环境很好。 ( )
-8. 老师餐厅的服务员是最好的。 ( )</div>
+<div class="card" id="c6QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">19 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c6QuizProgress">0 / 19 doğru</span></div>
+<div class="cv-quiz" data-progress="c6QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释</div>
+<div class="quiz-item" data-qid="c6-q1" data-answer="C" data-explain="Doğru seçenek C: 不要钱">
+<div class="quiz-question"><span class="q-num">1</span> 免费<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 好吃</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 好喝</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不要钱</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 贵</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>C-C-B-A-B</td></tr><tr><th>II. İçerik soruları</th><td>D-A-B-B-C-B</td></tr><tr><th>III. Doğru / Yanlış</th><td>Y-Y-Y-D-Y-Y-D-D</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q2" data-answer="C" data-explain="Doğru seçenek C: 自己拿饭菜">
+<div class="quiz-question"><span class="q-num">2</span> 自助<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 自己做饭</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 服务员帮助自己</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 自己拿饭菜</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 自己喜欢</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q3" data-answer="B" data-explain="Doğru seçenek B: 不太好">
+<div class="quiz-question"><span class="q-num">3</span> 一般<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很好</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 不太好</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 比较好</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 都一样</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q4" data-answer="A" data-explain="Doğru seçenek A: 样子">
+<div class="quiz-question"><span class="q-num">4</span> 品种<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 样子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 味道</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 特点</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 价格</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q5" data-answer="B" data-explain="Doğru seçenek B: 让人高兴的事">
+<div class="quiz-question"><span class="q-num">5</span> 喜事<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 喜欢的事</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 让人高兴的事</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 热闹的事</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 结婚</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容选择正确答案：</div>
+<div class="quiz-item" data-qid="c6-q6" data-answer="D" data-explain="Doğru seçenek D: 5个">
+<div class="quiz-question"><span class="q-num">6</span> 学校有几个吃饭的地方？<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 1个</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 3个</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 4个</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 5个</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q7" data-answer="A" data-explain="Doğru seçenek A: 第一食堂">
+<div class="quiz-question"><span class="q-num">7</span> 哪个食堂饭菜最便宜？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 第一食堂</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 第二食堂</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 民族食堂</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 老师餐厅</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q8" data-answer="B" data-explain="Doğru seçenek B: 第二食堂">
+<div class="quiz-question"><span class="q-num">8</span> 同学们最喜欢去哪个食堂吃饭？<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 教师餐厅</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 第二食堂</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 第三食堂</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 民族食堂</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q9" data-answer="B" data-explain="Doğru seçenek B: 第三食堂">
+<div class="quiz-question"><span class="q-num">9</span> 如果你下午很忙，应该去哪儿吃饭？<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 第二食堂</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 第三食堂</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 民族食堂</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 老师餐厅</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q10" data-answer="C" data-explain="Doğru seçenek C: 民族食堂">
+<div class="quiz-question"><span class="q-num">10</span> 遇到很高兴的事，你最好到哪儿吃饭？<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 第二食堂</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 第三食堂</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 民族食堂</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 老师餐厅</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q11" data-answer="B" data-explain="Doğru seçenek B: 食堂太小了，最好不要在这儿吃">
+<div class="quiz-question"><span class="q-num">11</span> 关于在第一食堂吃饭，下面哪种说法不正确？<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 吃午饭时，最好12点以前去</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 食堂太小了，最好不要在这儿吃</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 花钱很少</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 中午下课后去不太好</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c6-q12" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">12</span> 学生不能去老师餐厅吃饭。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q13" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">13</span> 第一食堂的菜很便宜，汤也便宜。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q14" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">14</span> 学生最喜欢吃宫保鸡丁。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q15" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">15</span> 在第三食堂吃饭花的时间比较少。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q16" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">16</span> 小食堂不大，吃的东西也不多。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q17" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">17</span> 只有少数民族学生才喜欢去小食堂。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q18" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">18</span> 老师餐厅的环境很好。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c6-q19" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">19</span> 老师餐厅的服务员是最好的。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 <section class="mod" id="c7" data-cwp="1">
 <h2>C7 · 西安小吃</h2>
 <p class="sub">Xi’an sokak lezzetleri</p>
 <div class="bar">
-<button class="btn" onclick="tog('c7','rev')">Cevapları göster / gizle</button>
+<button class="btn" type="button" data-show-all="c7" onclick="showAllAnswers('c7')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c7','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c7PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -4156,77 +4752,270 @@ D. 中午下课后去不太好
 </div>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh">练习
-一、根据课文内容，选择下列词语的正确解释：
-1. 作为
-   A. 当作    B. 是    C. 当    D. 因为
-2. 多样
-   A. 很多    B. 很好看    C. 各种各样的    D. 很好吃的
-3. 风味小吃
-   A. 简单、便宜、有特点的食品          B. 有风一样的味道的小食品    C. 饭馆的名字         D. 食品的名字
-4. 夜市
-   A. 非常小的市场      B. 晚上才有的市场     C. 非常大的市场      D. 到晚上就结束的市场
-5. 大饱口福
- A. 吃得很饱，觉得很幸福      B. 吃饱了就会很满意     C. 免费吃到很多东西           
-D. 吃到各种好吃的东西，很满意
-6. 结实
-   A. 很硬    B. 很软    C. 很大    D. 很好
-7. 掰
-   A. 分手      B. 用手把……分开      C. 再见      D. 做
-8. 出远门
-  A. 去上班          B. 出了门        C. 离开家去很远的地方        D. 从很远的门出去
-
-二、根据课文内容选择正确答案：
-1. “民以食为天” 的意思是
-A. 人们常这么说
-B. 吃饭是一个很重要的问题
-C. 人们喜欢吃的东西在天上
-D. “您” 吃饭了没有
-2. 西安的什么在全国很有名？
-A. 饺子    B. 包子    C. 风味小吃        D. 面食
-3. 如果您有机会到西安，应该
-A. 去街上或者夜市走一走       B. 了解当地民情    C. 大饱口福      D. 去大麦市街
-4. 大麦市街夜市是什么时候出现的？
-A. 上世纪 80 年代开始的时候.   B. 1985 年左右   C. 上世纪 80 年代快结束的时候
-D. 很久以前
-5. 西安人不太喜欢吃的东西可能是
-A. 面条    B. 饼        C. 米饭    D. 羊肉泡馍
-6. “真不知道吃哪个才好” 的意思是
-A. 不知道哪个好吃
-B. 饼的品种太多了
-C. 不知道那些风味小吃的味道怎么样
-D. 好吃的太多了，没法决定吃哪个
-7. 关于羊肉泡馍，下面哪种说法不正确？
-A. 先要自己把馍掰开
-B. 吃了以后你可能很长时间不觉得饿
-C. 出远门的人才喜欢吃
-D. 冬天吃最好
-8. “羊肉是暖人的” 意思是
-A. 吃了羊肉会觉得很暖和
-B. 羊肉能让人感觉愉快
-C. 羊肉可以治病
-D. 羊肉很容易吃饱
-
-三、根据课文内容判别正误：
-
-1. 中国人觉得吃饭是一个重要的问题，所以喜欢用“您吃饭了没有”打招呼。 (  )
-2. 去夜市虽然能吃到西安的风味小吃，但是还是没法了解西安的情况。 (  )
-3. 西安人很少去大麦市街吃小吃。 (  )
-4. 西安人的风味小吃大多是面食。 (  )
-5. 夜市上有不同味道的饼。 (  )
-6. 西安人只是喜欢吃羊肉泡馍。 (  )
-7. 吃羊肉泡馍要先自己把馍掰成小块。 (  )
-8. 西安人爱吃羊肉泡馍和气候有关系。 (  )</div>
+<div class="card" id="c7QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">24 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c7QuizProgress">0 / 24 doğru</span></div>
+<div class="cv-quiz" data-progress="c7QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c7-q1" data-answer="B" data-explain="Doğru seçenek B: 是">
+<div class="quiz-question"><span class="q-num">1</span> 作为<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 当作</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 是</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 当</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 因为</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>B-C-A-B-D-A-B-C</td></tr><tr><th>II. İçerik soruları</th><td>B-C-A-A-C-D-D-A</td></tr><tr><th>III. Doğru / Yanlış</th><td>D-Y-Y-D-D-Y-D-D</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q2" data-answer="C" data-explain="Doğru seçenek C: 各种各样的">
+<div class="quiz-question"><span class="q-num">2</span> 多样<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很多</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 很好看</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 各种各样的</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很好吃的</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q3" data-answer="A" data-explain="Doğru seçenek A: 简单、便宜、有特点的食品">
+<div class="quiz-question"><span class="q-num">3</span> 风味小吃<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 简单、便宜、有特点的食品</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 有风一样的味道的小食品</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 饭馆的名字</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 食品的名字</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q4" data-answer="B" data-explain="Doğru seçenek B: 晚上才有的市场">
+<div class="quiz-question"><span class="q-num">4</span> 夜市<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 非常小的市场</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 晚上才有的市场</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 非常大的市场</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 到晚上就结束的市场</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q5" data-answer="D" data-explain="Doğru seçenek D: 吃到各种好吃的东西，很满意">
+<div class="quiz-question"><span class="q-num">5</span> 大饱口福<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 吃得很饱，觉得很幸福</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 吃饱了就会很满意</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 免费吃到很多东西</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 吃到各种好吃的东西，很满意</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q6" data-answer="A" data-explain="Doğru seçenek A: 很硬">
+<div class="quiz-question"><span class="q-num">6</span> 结实<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很硬</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 很软</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很大</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很好</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q7" data-answer="B" data-explain="Doğru seçenek B: 用手把……分开">
+<div class="quiz-question"><span class="q-num">7</span> 掰<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 分手</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 用手把……分开</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 再见</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 做</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q8" data-answer="C" data-explain="Doğru seçenek C: 离开家去很远的地方">
+<div class="quiz-question"><span class="q-num">8</span> 出远门<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 去上班</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 出了门</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 离开家去很远的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 从很远的门出去</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容选择正确答案：</div>
+<div class="quiz-item" data-qid="c7-q9" data-answer="B" data-explain="Doğru seçenek B: 吃饭是一个很重要的问题">
+<div class="quiz-question"><span class="q-num">9</span> “民以食为天” 的意思是<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 人们常这么说</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 吃饭是一个很重要的问题</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 人们喜欢吃的东西在天上</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> “您” 吃饭了没有</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q10" data-answer="C" data-explain="Doğru seçenek C: 风味小吃">
+<div class="quiz-question"><span class="q-num">10</span> 西安的什么在全国很有名？<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 饺子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 包子</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 风味小吃</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 面食</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q11" data-answer="A" data-explain="Doğru seçenek A: 去街上或者夜市走一走">
+<div class="quiz-question"><span class="q-num">11</span> 如果您有机会到西安，应该<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 去街上或者夜市走一走</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 了解当地民情</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 大饱口福</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 去大麦市街</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q12" data-answer="A" data-explain="Doğru seçenek A: 上世纪 80 年代开始的时候.">
+<div class="quiz-question"><span class="q-num">12</span> 大麦市街夜市是什么时候出现的？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 上世纪 80 年代开始的时候.</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 1985 年左右</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 上世纪 80 年代快结束的时候</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很久以前</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q13" data-answer="C" data-explain="Doğru seçenek C: 米饭">
+<div class="quiz-question"><span class="q-num">13</span> 西安人不太喜欢吃的东西可能是<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 面条</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 饼</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 米饭</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 羊肉泡馍</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q14" data-answer="D" data-explain="Doğru seçenek D: 好吃的太多了，没法决定吃哪个">
+<div class="quiz-question"><span class="q-num">14</span> “真不知道吃哪个才好” 的意思是<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 不知道哪个好吃</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 饼的品种太多了</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不知道那些风味小吃的味道怎么样</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 好吃的太多了，没法决定吃哪个</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q15" data-answer="D" data-explain="Doğru seçenek D: 冬天吃最好">
+<div class="quiz-question"><span class="q-num">15</span> 关于羊肉泡馍，下面哪种说法不正确？<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 先要自己把馍掰开</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 吃了以后你可能很长时间不觉得饿</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 出远门的人才喜欢吃</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 冬天吃最好</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q16" data-answer="A" data-explain="Doğru seçenek A: 吃了羊肉会觉得很暖和">
+<div class="quiz-question"><span class="q-num">16</span> “羊肉是暖人的” 意思是<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 吃了羊肉会觉得很暖和</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 羊肉能让人感觉愉快</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 羊肉可以治病</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 羊肉很容易吃饱</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c7-q17" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">17</span> 中国人觉得吃饭是一个重要的问题，所以喜欢用“您吃饭了没有”打招呼。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q18" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">18</span> 去夜市虽然能吃到西安的风味小吃，但是还是没法了解西安的情况。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q19" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">19</span> 西安人很少去大麦市街吃小吃。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q20" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">20</span> 西安人的风味小吃大多是面食。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q21" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">21</span> 夜市上有不同味道的饼。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q22" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">22</span> 西安人只是喜欢吃羊肉泡馍。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q23" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">23</span> 吃羊肉泡馍要先自己把馍掰成小块。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c7-q24" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">24</span> 西安人爱吃羊肉泡馍和气候有关系。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 <section class="mod" id="c8" data-cwp="1">
 <h2>C8 · 孔子的故乡</h2>
 <p class="sub">Konfüçyüs’ün memleketi</p>
 <div class="bar">
-<button class="btn" onclick="tog('c8','rev')">Cevap律显示 / 隐藏 (Cevapları göster / gizle)</button>
+<button class="btn" type="button" data-show-all="c8" onclick="showAllAnswers('c8')" aria-pressed="false">Tüm cevapları göster</button>
 <button class="btn" onclick="tog('c8','en')">Türkçe çeviriyi göster / gizle</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c8PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
@@ -4255,53 +5044,253 @@ D. 羊肉很容易吃饱
 </div>
 </div>
 </div>
-<div class="card">
-<div class="ct">Alıştırmalar</div>
-<div class="qs zh" lang="zh">一、根据课文内容，选择下列词语的正确解释：
-1. 关于“故乡”，下面哪种解释不正确？
-   <span class="ans">A. 乡村</span>     B. 家乡     C. 出生的地方     D. 长期居住过的地方
-2. 后代
-   A. 很多孩子     B. 后面的时代     <span class="ans">C. 家族的子孙</span>     D. 以后的家庭
-3. 悠久
-   <span class="ans">A. 很长</span>     B. 落后     C. 有意思     D. 没有变化
-4. 都城
-   <span class="ans">A. 首都</span>     B. 城市     C. 人口多的地方     D. 经济发展的地方
-5. 发达
-   A. 发展很快     B. 发现、达到     C. 到……水平     <span class="ans">D. 发展到很高的水平</span>
-6. 晚年
-   A. 晚上的时间     <span class="ans">B. 年老的时期</span>     C. 某一年     D. 老年人
-7. 保存
-   A. 存在着     B. 放在……地方     C. 保护好，再使用     <span class="ans">D. 保留着，不使……消失</span>
-8. 据说
-   <span class="ans">A. 根据别人说</span>     B. 历史书上说     C. 很多人说     D. 有的人说
-9. 随时
-   A. 很方便     B. 任何事情     <span class="ans">C. 不管什么时候</span>     D. 很随便的时候
-
-二、根据课文内容，选择正确答案：
-10. 根据课文内容，下面哪种说法不正确？
-   A. 曲阜是一个有名的城市     <span class="ans">B. 曲阜是孔子出生的地方</span>     C. 孔子在曲阜做老师     D. 曲阜的历史很长
-11. 春秋战国
-   A. 没有冬、夏的时期     B. 古代进行战争的时间     <span class="ans">C. 中国的一段历史时期</span>     D. 没有战争的春秋两季
-12. 下面哪种说法不正确？
-   A. 孔子埋葬在曲阜     <span class="ans">B. 孔子是齐国的官员</span>     C. 孔子出生在曲阜附近     D. 孔子三岁时父亲就去世了
-13. 孔庙
-   A. 是孔子休息的地方     B. 是孔子后代居住的地方     C. 是孔子曾经居住过的地方     <span class="ans">D. 是孔子后代纪念他的地方</span>
-14. 文章第四段
-   <span class="ans">A. 介绍“三孔”</span>     B. 介绍孔子的后代     C. 介绍孔子后代的生活     D. 建议人们去曲阜参观
-15. 文章第五段的意思是
-   A. 曲阜有五个姓孔的家族     <span class="ans">B. 曲阜有很多孔子的后代</span>     C. 孔子的后代都住在曲阜     D. 现在的曲阜是一个村庄
-
-三、根据课文内容判别正误：
-16. 孔子有两个故乡——齐国和鲁国。 <span class="hid">( Y )</span>
-17. 曲阜在山东南部。 <span class="hid">( D )</span>
-18. 两千多年以前只有曲阜的文化很发达。 <span class="hid">( Y )</span>
-19. 孔子从小跟着母亲生活。 <span class="hid">( D )</span>
-20. 孔子做官时教了很多学生。 <span class="hid">( Y )</span>
-21. 孔子的坟墓在曲阜。 <span class="hid">( D )</span>
-22. 孔林是孔子后代居住的地方。 <span class="hid">( Y )</span>
-23. 曲阜有 20% 的人姓孔。 <span class="hid">( D )</span></div>
+<div class="card" id="c8QuizCard">
+<div class="ct">练习 · Alıştırmalar <span class="tag">23 soru</span></div>
+<p class="quiz-tip">Soruları seçerek çözün. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile tek tek açın. Üstteki <b>Tüm cevapları göster</b> yalnızca bu metni etkiler.</p>
+<div class="bar"><span class="sub" id="c8QuizProgress">0 / 23 doğru</span></div>
+<div class="cv-quiz" data-progress="c8QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c8-q1" data-answer="A" data-explain="Doğru seçenek A: 乡村">
+<div class="quiz-question"><span class="q-num">1</span> 关于“故乡”，下面哪种解释不正确？<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 乡村</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 家乡</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 出生的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 长期居住过的地方</button>
 </div>
-<details><summary>Cevap anahtarı (D = Doğru, Y = Yanlış)</summary><div class="tw"><table><tr><th>I. Kelime anlamı</th><td>A-C-A-A-D-B-D-A-C</td></tr><tr><th>II. İçerik soruları</th><td>B-C-B-D-A-B</td></tr><tr><th>III. Doğru / Yanlış</th><td>Y-D-Y-D-Y-D-Y-D</td></tr></table></div></details>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q2" data-answer="C" data-explain="Doğru seçenek C: 家族的子孙">
+<div class="quiz-question"><span class="q-num">2</span> 后代<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很多孩子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 后面的时代</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 家族的子孙</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 以后的家庭</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q3" data-answer="A" data-explain="Doğru seçenek A: 很长">
+<div class="quiz-question"><span class="q-num">3</span> 悠久<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很长</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 落后</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 有意思</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 没有变化</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q4" data-answer="A" data-explain="Doğru seçenek A: 首都">
+<div class="quiz-question"><span class="q-num">4</span> 都城<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 首都</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 城市</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 人口多的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 经济发展的地方</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q5" data-answer="D" data-explain="Doğru seçenek D: 发展到很高的水平">
+<div class="quiz-question"><span class="q-num">5</span> 发达<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 发展很快</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 发现、达到</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 到……水平</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 发展到很高的水平</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q6" data-answer="B" data-explain="Doğru seçenek B: 年老的时期">
+<div class="quiz-question"><span class="q-num">6</span> 晚年<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 晚上的时间</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 年老的时期</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 某一年</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 老年人</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q7" data-answer="D" data-explain="Doğru seçenek D: 保留着，不使……消失">
+<div class="quiz-question"><span class="q-num">7</span> 保存<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 存在着</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 放在……地方</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 保护好，再使用</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 保留着，不使……消失</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q8" data-answer="A" data-explain="Doğru seçenek A: 根据别人说">
+<div class="quiz-question"><span class="q-num">8</span> 据说<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 根据别人说</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 历史书上说</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很多人说</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 有的人说</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q9" data-answer="C" data-explain="Doğru seçenek C: 不管什么时候">
+<div class="quiz-question"><span class="q-num">9</span> 随时<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很方便</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 任何事情</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不管什么时候</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很随便的时候</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容，选择正确答案：</div>
+<div class="quiz-item" data-qid="c8-q10" data-answer="B" data-explain="Doğru seçenek B: 曲阜是孔子出生的地方">
+<div class="quiz-question"><span class="q-num">10</span> 根据课文内容，下面哪种说法不正确？<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 曲阜是一个有名的城市</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 曲阜是孔子出生的地方</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 孔子在曲阜做老师</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 曲阜的历史很长</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q11" data-answer="C" data-explain="Doğru seçenek C: 中国的一段历史时期">
+<div class="quiz-question"><span class="q-num">11</span> 春秋战国<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 没有冬、夏的时期</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 古代进行战争的时间</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 中国的一段历史时期</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 没有战争的春秋两季</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q12" data-answer="B" data-explain="Doğru seçenek B: 孔子是齐国的官员">
+<div class="quiz-question"><span class="q-num">12</span> 下面哪种说法不正确？<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 孔子埋葬在曲阜</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 孔子是齐国的官员</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 孔子出生在曲阜附近</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 孔子三岁时父亲就去世了</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q13" data-answer="D" data-explain="Doğru seçenek D: 是孔子后代纪念他的地方">
+<div class="quiz-question"><span class="q-num">13</span> 孔庙<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 是孔子休息的地方</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 是孔子后代居住的地方</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 是孔子曾经居住过的地方</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 是孔子后代纪念他的地方</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q14" data-answer="A" data-explain="Doğru seçenek A: 介绍“三孔”">
+<div class="quiz-question"><span class="q-num">14</span> 文章第四段<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 介绍“三孔”</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 介绍孔子的后代</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 介绍孔子后代的生活</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 建议人们去曲阜参观</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q15" data-answer="B" data-explain="Doğru seçenek B: 曲阜有很多孔子的后代">
+<div class="quiz-question"><span class="q-num">15</span> 文章第五段的意思是<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 曲阜有五个姓孔的家族</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 曲阜有很多孔子的后代</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 孔子的后代都住在曲阜</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 现在的曲阜是一个村庄</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误：</div>
+<div class="quiz-item" data-qid="c8-q16" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">16</span> 孔子有两个故乡——齐国和鲁国。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q17" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">17</span> 曲阜在山东南部。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q18" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">18</span> 两千多年以前只有曲阜的文化很发达。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q19" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">19</span> 孔子从小跟着母亲生活。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q20" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">20</span> 孔子做官时教了很多学生。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q21" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">21</span> 孔子的坟墓在曲阜。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q22" data-answer="B" data-explain="Bu cümle metne göre yanlış.">
+<div class="quiz-question"><span class="q-num">22</span> 孔林是孔子后代居住的地方。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c8-q23" data-answer="A" data-explain="Bu cümle metne göre doğru.">
+<div class="quiz-question"><span class="q-num">23</span> 曲阜有 20% 的人姓孔。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
 </section>
 
 <section class="mod" id="karsilastirma">
@@ -4817,6 +5806,7 @@ D. 羊肉很容易吃饱
 <p class="sub">Onuncu ders: Kayıp eşya peşinde (找东西, anlatı)</p>
 <div class="bar">
 <button class="btn" onclick="tog('c10','en')">Türkçe çeviriyi göster / gizle</button>
+<button class="btn" type="button" data-show-all="c10" onclick="showAllAnswers('c10')" aria-pressed="false">Tüm cevapları göster</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c10PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
 <div class="card">
@@ -5096,6 +6086,7 @@ D. 羊肉很容易吃饱
 <p class="sub">Yeni metin: Anne, baba, lütfen bir kez bana inanın (二、爸妈，请相信我一次, gazete görüşmesi)</p>
 <div class="bar">
 <button class="btn" onclick="tog('c14','en')">Türkçe çeviriyi göster / gizle</button>
+<button class="btn" type="button" data-show-all="c14" onclick="showAllAnswers('c14')" aria-pressed="false">Tüm cevapları göster</button>
 </div>
 <div class="bar"><button class="btn cwp-toggle" type="button" id="c14PracticeToggle" aria-pressed="false">Yazma pratiğini başlat</button><span class="sub">Her Çince cümleyi yazılı olarak çevir; Kontrol ile referans çeviriyi aç.</span></div>
 <div class="card">
@@ -5121,6 +6112,318 @@ D. 羊肉很容易吃饱
 <div class="pair">
 <p>“现在我听从家里的安排，帮亲戚开车，虽然我会好好干，但我还是想干一番自己的事业。”最后，兵兵苦笑了一下说：“我真的很想和爸妈好好谈谈，希望得到他们的支持，希望他们能理解我、相信我。”</p>
 <p class="en">“Şu anda ailenin düzenine uyuyorum, bir akrabamın arabasını kullanıyorum. İyi çalışacağım tabii ama yine de kendi işimi kurmak istiyorum.” Sonunda Bingbing buruk bir gülümsemeyle şöyle dedi: “Anne babamla gerçekten güzel güzel konuşmak, onların desteğini almak, beni anlamalarını ve inanmalarını istiyorum.”</p>
+</div>
+</div>
+</div>
+
+<div class="card" id="c14QuizCard">
+<div class="ct">练习 · Alıştırma <span class="tag">29 soru</span></div>
+<p class="quiz-tip">Metne göre cevapları seçin. <b>Kontrol Et</b> ile doğruluğunu görün, <b>Cevabı Göster</b> ile doğru seçeneği açın.</p>
+<div class="bar"><span class="sub" id="c14QuizProgress">0 / 29 doğru</span></div>
+<div class="cv-quiz" data-progress="c14QuizProgress">
+<div class="sh">一、根据课文内容，选择下列词语的正确解释：</div>
+<div class="quiz-item" data-qid="c14-q1" data-answer="D" data-explain="“不停地、没完没了地说” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">1</span> 唠叨 <span class="quiz-py">láo dao</span><span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 两个人谈话</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 悄悄地说</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 大声说话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 没完没了地说</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q2" data-answer="B" data-explain="“yüksek sesle tartışmak, kavga etmek” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">2</span> 吵架 <span class="quiz-py">chǎo jià</span><span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 大声说话</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 大声争吵</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 一起谈话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 觉得很不安静</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q3" data-answer="A" data-explain="“içindeki sıkıntıyı, düşünceleri anlatmak” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">3</span> 倾诉 <span class="quiz-py">qīng sù</span><span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 把心里的话都说出来</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 悄悄地告诉</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 说出心里的秘密</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 面对着……说</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q4" data-answer="C" data-explain="“huzursuz, üzgün ve sıkıntılı bir ruh hâli” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">4</span> 烦恼 <span class="quiz-py">fán nǎo</span><span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 对……感到讨厌的心情</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 又生气又不好意思</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不愉快的痛苦的心情</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 不知道该怎么办</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q5" data-answer="A" data-explain="“kanıtlamak, ortaya koymak” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">5</span> 证明 <span class="quiz-py">zhèng míng</span><span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 表明</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 明白</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 明确</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 真正</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q6" data-answer="A" data-explain="“bir işi yapma becerisi, meslekî teknik” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">6</span> 手艺 <span class="quiz-py">shǒu yì</span><span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 技术</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 艺术</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 方法</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 经验</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q7" data-answer="B" data-explain="Metinde Pekin’e gidip çalışmayı, yani tecrübe kazanmayı anlatır.">
+<div class="quiz-question"><span class="q-num">7</span> 闯 <span class="quiz-py">chuǎng</span><span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很辛苦地工作</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 在实际生活中锻炼</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 参观学习</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 没有目标地到处走</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q8" data-answer="B" data-explain="“Dayanamayıp çok sinirlenmek” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">8</span> 气不过 <span class="quiz-py">qì bu guò</span><span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 有点生气</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 非常生气</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 觉得生气</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 不过有点生气</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q9" data-answer="C" data-explain="“söz dinlemek, uymak” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">9</span> 听从 <span class="quiz-py">tīng cóng</span><span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 根据</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 跟着</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 听话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 接受</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">二、根据课文内容，选择正确答案：</div>
+<div class="quiz-item" data-qid="c14-q10" data-answer="C" data-explain="Genç, akşam gazetesinin sıcak hattından muhabire dertlerini anlatıyor.">
+<div class="quiz-question"><span class="q-num">10</span> 根据课文，我们可以知道<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 这是两个朋友在打电话</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 小伙子在和记者朋友谈话</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 小伙子在给晚报记者打电话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 晚报记者在采访一个小伙子</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q11" data-answer="C" data-explain="Metinde oğlu hata yaptıktan sonra sözlerinin bazen çok ağır olduğu söyleniyor.">
+<div class="quiz-question"><span class="q-num">11</span> 小伙子的父母<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 最近常常吵架</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 总是和他吵架</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 常常说不好听的话</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 不再相信小伙子了</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q12" data-answer="C" data-explain="“ağır, incitici sözlerle eleştirmek” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">12</span> “话说得很难听” 的意思是<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 说的话很难听懂</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 说话的声音很不好听</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 用让人觉得不舒服的语言批评</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 说出来的话很没有道理</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q13" data-answer="C" data-explain="Metinde birkaç söz duyunca sinirlenip tartıştığını söylüyor.">
+<div class="quiz-question"><span class="q-num">13</span> 小伙子和父母相处得不好是因为<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 父母常常批评他</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 他交了坏朋友，犯了错误</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 他的脾气不好</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 他被家人溺爱坏了</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q14" data-answer="C" data-explain="Onlarla kavga etmek istemiyor; onları bir daha kızdırmak da istemiyor.">
+<div class="quiz-question"><span class="q-num">14</span> 根据课文，下面哪种情况不正确？小伙子现在<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 很少回家</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 心里很烦恼</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 很生父母的气</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 很想干一番事业</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q15" data-answer="A" data-explain="“Birkaç söz duyunca hemen sinirlenmek” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">15</span> “听上几句就急” 的意思是<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 听了前边的几句话就开始发脾气</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 听了一会儿就开始发脾气</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 听他们说话感觉非常着急</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 听见唠叨就着急</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q16" data-answer="D" data-explain="Genç, ailesinin kendisine fazla düşkün olmasının kötü huylarının sebebi olduğunu düşünüyor.">
+<div class="quiz-question"><span class="q-num">16</span> 小伙子的脾气不好是因为<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 父母太唠叨</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 交了一些坏朋友</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 他是家里的老小</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 家人对他太溺爱</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q17" data-answer="B" data-explain="“Tekrar hata yapmayacağımı kanıtlamak için” aşçılık öğrendiğini söylüyor.">
+<div class="quiz-question"><span class="q-num">17</span> 小伙子学厨师手艺是为了<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 证明自己不停地犯错误</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 证明自己是好样的</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 去北京闯</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 开饭馆挣钱</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q18" data-answer="C" data-explain="“Ufkunu açmak, yeni şeyler görüp bilgi ve tecrübe kazanmak” anlamına gelir.">
+<div class="quiz-question"><span class="q-num">18</span> “开了眼界，长了见识” 的意思是<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 到了一个新地方，见到了很多人</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 开始思考问题，增长了很多经验</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 看到了很多新事物，增加了很多知识</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 学了很多经验，挣了很多钱</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q19" data-answer="C" data-explain="Aileden uzaklaşmak değil, tam tersine onların desteğini ve anlayışını istiyor.">
+<div class="quiz-question"><span class="q-num">19</span> 下面哪一项不是小伙子开饭馆挣钱的目的？<span class="answer-key">Doğru cevap: C</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 让父母过上好日子</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 向别人证明自己的能力</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 不再和父母吵架</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 干一番自己的事业</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q20" data-answer="D" data-explain="Son sözü: “Onların beni anlamalarını ve inanmalarını istiyorum.”">
+<div class="quiz-question"><span class="q-num">20</span> 小伙子现在最希望<span class="answer-key">Doğru cevap: D</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> 知道自己什么地方错了</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> 回家</button>
+<button type="button" data-opt="C"><span class="opt-key">C</span> 开一个饭馆</button>
+<button type="button" data-opt="D"><span class="opt-key">D</span> 父母理解他、相信他</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="sh">三、根据课文内容判别正误（A = Doğru, B = Yanlış）：</div>
+<div class="quiz-item" data-qid="c14-q21" data-answer="B" data-explain="Gazetenin sıcak hattını arıyor, muhabirin evini değil.">
+<div class="quiz-question"><span class="q-num">21</span> 小伙子给记者家里打电话，向记者倾诉烦恼。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q22" data-answer="B" data-explain="Sebebi onları görmek istememek değil, yeniden tartışmamak.">
+<div class="quiz-question"><span class="q-num">22</span> 小伙子不想见到唠叨的父母，所以现在很少回家。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q23" data-answer="B" data-explain="Yaşlanmak değil, oğlunun hatasından sonra nasihat etmeye başladılar.">
+<div class="quiz-question"><span class="q-num">23</span> 父母年纪都大了，变得很唠叨。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q24" data-answer="A" data-explain="Anne, baba, abi, abla ve kendisi: beş kişi; abi ve abla başarılı.">
+<div class="quiz-question"><span class="q-num">24</span> 小伙子家有五口人，哥哥和姐姐都很优秀。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q25" data-answer="A" data-explain="Metinde “nasıl başlayacağımı bilmiyorum” diyor.">
+<div class="quiz-question"><span class="q-num">25</span> 小伙子想把心里话告诉父母，可是不知道怎么说。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q26" data-answer="A" data-explain="Onları tekrar kızdırmak istemiyor ve onlara güzel günler yaşatmak istiyor.">
+<div class="quiz-question"><span class="q-num">26</span> 小伙子心里其实很爱他的父母。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q27" data-answer="B" data-explain="Lokantayı huylarının kötü olduğu için istemediler; araba kullanmak şimdiki düzene uyması.">
+<div class="quiz-question"><span class="q-num">27</span> 父母不让他开饭馆是因为要他帮亲戚开车。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q28" data-answer="A" data-explain="“Bu söz üzerine dayanamayıp yine büyük bir tartışma yaşadım” diyor.">
+<div class="quiz-question"><span class="q-num">28</span> 父母说他脾气坏，因而小伙子很生气。<span class="answer-key">Doğru cevap: A</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
+</div>
+<div class="quiz-item" data-qid="c14-q29" data-answer="B" data-explain="“İyi çalışacağım” diyor; yine de kendi işini kurmak istiyor.">
+<div class="quiz-question"><span class="q-num">29</span> 现在小伙子的工作是开车，他不想干，还是想开饭馆。<span class="answer-key">Doğru cevap: B</span></div>
+<div class="quiz-options">
+<button type="button" data-opt="A"><span class="opt-key">A</span> Doğru</button>
+<button type="button" data-opt="B"><span class="opt-key">B</span> Yanlış</button>
+</div>
+<div class="action-btn-group"><button class="check-btn" type="button">✓ Kontrol Et</button><button class="toggle-ans-btn" type="button">👁️ Cevabı Göster</button><button class="reset-btn" type="button">↺ Sıfırla</button></div>
+<div class="exercise-feedback" aria-live="polite"></div>
 </div>
 </div>
 </div>
@@ -8088,6 +9391,16 @@ filt();
       b.setAttribute('aria-pressed', 'false');
       b.textContent = 'Yazma pratiğini başlat';
     });
+    $$('[data-show-all]').forEach(b => {
+      b.dataset.showing = 'false';
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = 'Tüm cevapları göster';
+    });
+    $$('.cv-quiz .answer-key.visible').forEach(k => k.classList.remove('visible'));
+    $$('.cv-quiz .toggle-ans-btn').forEach(b => {
+      b.dataset.showing = 'false';
+      b.innerHTML = '👁️ Cevabı Göster';
+    });
 
     document.body.classList.remove('hide-turkish', 'focus-mode');
     const tBtn = $('#toggleTurkishBtn');
@@ -8189,6 +9502,35 @@ filt();
     if (qid) { delete quizState[qid]; saveQuiz(); }
     updateQuizProgress();
   }
+  function showAllAnswers(id) {
+    const mod = document.getElementById(id);
+    if (!mod) return;
+    const btn = mod.querySelector('[data-show-all="' + id + '"]');
+    const showing = btn ? btn.dataset.showing !== 'true' : true;
+    $$('.cv-quiz .quiz-item', mod).forEach(item => {
+      const answer = item.dataset.answer;
+      const selected = item.querySelector('.quiz-options button.selected');
+      const solved = item.classList.contains('solved');
+      $$('.quiz-options button', item).forEach(b => {
+        const revealed = showing && b.dataset.opt === answer;
+        const keepSolved = !showing && solved && b === selected && b.dataset.opt === answer;
+        b.classList.toggle('correct', revealed || keepSolved);
+      });
+      const key = item.querySelector('.answer-key');
+      if (key) key.classList.toggle('visible', showing);
+      const localBtn = item.querySelector('.toggle-ans-btn');
+      if (localBtn) {
+        localBtn.dataset.showing = showing ? 'true' : 'false';
+        localBtn.innerHTML = showing ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster';
+      }
+    });
+    if (btn) {
+      btn.dataset.showing = showing ? 'true' : 'false';
+      btn.setAttribute('aria-pressed', String(showing));
+      btn.textContent = showing ? 'Tüm cevapları gizle' : 'Tüm cevapları göster';
+    }
+  }
+
   function initQuiz() {
     loadQuiz();
     $$('.cv-quiz .quiz-item').forEach(item => {
@@ -8295,6 +9637,7 @@ filt();
   window.closeHelp = closeHelp;
   window.resetAll = resetAll;
   window.nextModule = nextModule;
+  window.showAllAnswers = showAllAnswers;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
