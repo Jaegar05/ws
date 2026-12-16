@@ -2216,7 +2216,7 @@ body.sidebar-collapsed .scroll-progress { left: 78px; }
    ============================================================ */
 
 .module { display: none; }
-.module.active { display: block; animation: moduleIn 0.42s var(--ease); }
+.module.active { display: block; opacity: 1; }
 
 @keyframes moduleIn {
   from { opacity: 0; transform: translateY(14px); }
@@ -3505,7 +3505,7 @@ body {
 <a href="#m8" data-module="m8" data-search="m8 我的理想家庭 ideal ailem lao she" onclick="showModule(event, 'm8')"><span class="nav-num">M8</span><span class="nav-body"><b>我的理想家庭</b><small>İdeal Ailem</small></span><span class="nav-dot"></span></a>
 <a href="#m9" data-module="m9" data-search="m9 马先生其人 bay ma zaman lao she" onclick="showModule(event, 'm9')"><span class="nav-num">M9</span><span class="nav-body"><b>马先生其人</b><small>Bay Ma</small></span><span class="nav-dot"></span></a>
 <a href="#m10" data-module="m10" data-search="m10 孤独的追花人 养蜂人 yalnız çiçek kovucusu arıcı" onclick="showModule(event, 'm10')"><span class="nav-num">M10</span><span class="nav-body"><b>孤独的追花人</b><small>Yalnız Çiçek Kovucusu</small></span><span class="nav-dot"></span></a>
-<a href="#m11" data-module="m11" data-search="m11 metin 11 pdf" onclick="showModule(event, 'm11')"><span class="nav-num">M11</span><span class="nav-body"><b>Metin 11</b><small>M11.pdf</small></span><span class="nav-dot"></span></a>
+<a href="#m11" data-module="m11" data-search="m11 metin 11 旅行经历 seyahat deneyimleri" onclick="showModule(event, 'm11')"><span class="nav-num">M11</span><span class="nav-body"><b>旅行经历</b><small>Seyahat Deneyimleri</small></span><span class="nav-dot"></span></a>
 <a href="#texts" data-module="texts" data-search="tüm metinler full text ölçü birimleri" onclick="showModule(event, 'texts')"><span class="nav-num">📚</span><span class="nav-body"><b>Tüm Metinler</b><small>M1–M11 tek yerde</small></span><span class="nav-dot"></span></a>
 <a href="#highlights" data-module="highlights" data-search="önemli kısımlar kelime hocanın üstünde durduğu" onclick="showModule(event, 'highlights')"><span class="nav-num">⭐</span><span class="nav-body"><b>Önemli Kısımlar</b><small>134 kelime ve kalıp</small></span><span class="nav-dot"></span></a>
 </nav>
@@ -3627,36 +3627,46 @@ body {
         <!-- MODULE: TÜM METİNLER (ÖLÇÜ + ÖNEMLİ KELİMELER) -->
         <!-- MODULE: M11 -->
 <div id="m11" class="module">
-<h2 class="module-title">M11: Metin 11</h2>
+            <h2 class="module-title">M11: 旅行经历 / Seyahat Deneyimleri</h2>
+            <div class="text-grid">
+                <div class="card chinese-card">
+                    <div class="card-title">Çince Metin</div>
+                    <div class="chinese-text"><strong>旅行经历</strong>
 
-<div class="text-section" id="m11-main">
-    <div class="section-header" onclick="toggleSection('m11-main')">
-        <div class="section-title">
-            <span class="icon">📄</span>
-            <div>
-                <span class="chinese">M11 原文</span>
-                <span class="english">M11 Orijinal Metin (PDF)</span>
+古人说“行千里路胜读万卷书”，意思是说多外出走走，多去别的地方旅行，比呆在家里死读书有用。旅行的确能让人增长知识、了解社会。
+
+但是，过去交通条件比较落后，人们旅行极不方便，长途旅行只能靠骑马或坐船，不仅费时费力，而且往往会遇到各种各样的麻烦。所以，大多数古人一辈子从没离开过自己的家乡。如今，有了汽车、火车、飞机等现代化的交通工具，我们一天就能行几千里甚至上万里路。古人需要十几天甚至几个月才能到达的地方，我们仅需几个小时就能来回一趟。“行千里路”不再是件了不起的事情。现在，人们利用周末、假日时间外出旅行已经非常普遍，旅行变成了现代人生活的一部分。不过，对于不同的人，旅行的意义、方式和目的地往往不同，旅行的感受也不一样。下面让我们来听听一些人的旅行感受。
+
+徐先生（机关工作人员）：我非常喜欢旅行，只要有时间，我就爱到处去转转。我先后去过云南、海南、西安、青岛、越南、朝鲜……其中印象最深的是云南，没去以前觉得云南是一个特别远的地方，少数民族很多，好像外国一样。快要到昆明的时候，从飞机上往下看，到处都是红色和绿色，不像我住的城市总是一片灰色，两个城市强烈的对比使我更加喜欢云南。现在只要一有时间我就去，大概已经不下四五趟了。在云南我最喜欢的地方是丽江，那里迷人的少数民族文化一直吸引着我。
+
+李先生（警察）：我和妻子收入都不高。妻子常常很羡慕地告诉我谁又去哪儿玩了，谁刚从哪儿回来。所以我们去年五一黄金周的时候去了趟周庄和苏杭。那些地方园林当然很漂亮，但糟糕的是到处都是游人，除了人的头，别的好像什么也没看见。玩没玩好，吃没吃好，住没住好，哪里是休闲，感觉比上班还累，还不如在家里看看书、听听音乐舒服呢。
+
+兔子（学生）：我和女朋友都是学生，没有经济收入，生活主要靠父母，所以没有很多钱，不能去远的地方旅行。我们最喜欢骑车在北京城里逛。最爱去的地方是故宫，我们选择不一样的时间和季节去，先后去过五六趟了吧。走在故宫里边，你感受到的是历史。有时候，哪怕是蓝天上飞过一只小鸟，我们也觉得很感动。此外我们还喜欢去逛北京的胡同。这些胡同或长或短，或宽或窄。我知道的最长的胡同有6.5公里；最短的则只有10来米；最窄的胡同才0.7米，稍微胖点的人想通过都不太容易。谁也不知道北京到底有多少条胡同。我觉得想要真正了解北京的文化、北京人，就要到胡同里走一走、转一转。
+
+阿静（教师）：我是一个普通人，从事着普通的职业，拿着不太高的工资。我喜欢自己去旅行，不愿意跟着旅行社的小旗子，从这个名胜赶到那个古迹，那样的旅行经历都很相似。1988年，我和一群搞艺术的朋友去了一趟西藏。从那以后，就爱上了这种自助的旅行方式。我比较喜欢森林、田野等自然的风景，不喜欢看人工造出来的东西。我的目标就是花最少的钱玩最多、最好的地方。为了省钱，我一路上都住便宜的旅馆，五块钱一夜的旅馆也能住。还有的时候找不到旅馆，就享受“天当房，地当床”的乐趣，这是在城市里永远也不可能有的经历。自助旅行除了让我享受到大自然的美，还让我发现自己原来这么健康，可以克服遇到的各种困难。此外，旅行中说不定还能遇到很多浪漫的事情。
+
+（根据《学汉语》2002年第1期，《今日中国》2000年第2期《“都市背包族”》、2001年第4期《今天我们怎样休闲》改写）</div>
+                </div>
+                <div class="card turkish-card">
+                    <div class="card-title">Türkçe Çeviri</div>
+                    <div class="turkish-text"><strong>Seyahat Deneyimleri</strong>
+
+Eskiler “bin li yol yürümek, on bin cilt kitap okumaktan üstündür” der. Bu, dışarı çıkıp dolaşmanın, başka yerlere seyahat etmenin, evde oturup ezberlemekten daha faydalı olduğu anlamına gelir. Seyahat gerçekten de bilgiyi artırır, toplumu tanıtır.
+
+Ama geçmişte ulaşım koşulları görece geriydi; insanlar için seyahat çok zordu. Uzun yolculuk yalnızca at binerek ya da gemiyle yapılabilirdi; bu hem zaman hem emek ister, hem de sık sık her türlü sorunla karşılaşılır. Bu yüzden eski insanların çoğu hayatları boyunca memleketlerinden hiç ayrılmadı. Bugün otomobil, tren, uçak gibi modern ulaşım araçlarıyla bir günde binlerce, hatta on binlerce li yol alabiliyoruz. Eskilerin onlarca gün, hatta aylarca varabildiği yerlere biz sadece birkaç saatte gidip dönebiliyoruz. “Bin li yol yürümek” artık önemli bir şey değil. Günümüzde insanların hafta sonlarını ve tatillerini seyahate ayırması çok yaygın; seyahat modern yaşamın bir parçası hâline geldi. Ancak farklı insanlar için seyahatin anlamı, biçimi ve varış noktası çoğu zaman farklıdır; seyahat duygusu da farklıdır. Şimdi bazı insanların seyahat duygularını dinleyelim.
+
+Bay Xu (devlet memuru): Seyahati çok seviyorum; vaktim olduğu sürece her yeri dolaşmayı severim. Sırayla Yunnan, Hainan, Xi’an, Qingdao, Vietnam ve Kuzey Kore’ye gittim… Bunların içinde beni en çok etkileyen Yunnan oldu. Gitmeden önce Yunnan’ı çok uzak bir yer sanıyordum; orada çok azınlık vardı, sanki yabancı bir ülke gibiydi. Kunming’e yaklaşırken uçaktan aşağı baktım; her yer kırmızı ve yeşildi, yaşadığım şehirdeki gibi hep gri değildi. İki şehir arasındaki bu güçlü karşıtlık Yunnan’ı daha da sevmemi sağladı. Şimdi vaktim oldukça gidiyorum; sanırım dört-beş kezden fazla gittim. Yunnan’da en sevdiğim yer Lijiang; oradaki büyüleyici azınlık kültürü beni hep çekiyor.
+
+Bay Li (polis): Karımın ve benim gelirimiz yüksek değil. Karım sık sık imrenerek bana kimin nereye eğlenceye gittiğini, kimin yeni döndüğünü anlatır. Bu yüzden geçen yıl 1 Mayıs altın haftasında Zhouzhuang ve Suzhou-Hangzhou’ya bir gezi yaptık. O yerlerdeki bahçeler elbette çok güzel, ama kötü yanı her yer turist doluydu; insanların kafalarından başka bir şey göremedik. Ne iyi eğlendik, ne iyi yedik, ne iyi kaldık. Bu dinlenme mi? İşe gitmekten daha yorucuydu; evde kitap okumak, müzik dinlemek daha rahat.
+
+Tavşan (öğrenci): Kız arkadaşım ve ben öğrenciyiz, gelirimiz yok, geçimimiz esas olarak ailelerimize bağlı; bu yüzden paramız çok değil, uzağa seyahat edemeyiz. En çok bisikletle Pekin şehrinde dolaşmayı seviyoruz. En sevdiğimiz yer Yasak Şehir; farklı zamanlarda ve mevsimlerde giderek sanırım beş-altı kez gittik. Yasak Şehir’in içinde yürürken tarihi hissedersin. Bazen mavi gökyüzünde küçük bir kuş uçsa bile çok duygulanırız. Ayrıca Pekin’in hutonglarında dolaşmayı da severiz. Bu hutonglar uzun da kısa da, geniş de dar da olur. Bildiğim en uzun hutong 6,5 km; en kısası sadece 10 metre kadar; en darı ise 0,7 metre, biraz kilolu bir insanın geçmesi pek kolay değil. Pekin’de kaç tane hutong olduğunu kimse bilmiyor. Bence Pekin kültürünü ve Pekinlileri gerçekten anlamak için hutonglarda yürüyüp dolaşmak gerekiyor.
+
+A Jing (öğretmen): Ben sıradan bir insanım; sıradan bir mesleğim var, gelirim pek yüksek değil. Kendi başıma seyahat etmeyi severim; seyahat acentesinin küçük bayrağını takip edip bir ünlü yerden bir tarihi yere koşmak istemem; o tür seyahat deneyimleri birbirine çok benzer. 1988’de sanatla uğraşan bir grup arkadaşımla Tibet’e gittim. O günden sonra bu bağımsız seyahat tarzına âşık oldum. Orman, tarla gibi doğal manzaraları daha çok seviyorum; insan yapımı şeyleri görmekten hoşlanmıyorum. Amacım en az parayla en çok ve en güzel yeri gezmek. Para biriktirmek için yol boyunca hep ucuz otellerde kaldım; beş yuanlık bir gecelik otelde de kalınabiliyor. Bazen otel bulamayınca “gökyüzü çatı, yer yatak” keyfini yaşadım; bu şehirde asla yaşanamayacak bir deneyim. Bağımsız seyahat bana doğanın güzelliğini yaşatmanın yanında, aslında ne kadar sağlıklı olduğumu ve karşılaştığım çeşitli zorlukların üstesinden gelebileceğimi de gösterdi. Ayrıca seyahatte belki birçok romantik şeyle de karşılaşabilirsin.
+
+（《学汉语》2002年第1期，《今日中国》2000年第2期《“都市背包族”》、2001年第4期《今天我们怎样休闲》 kaynak alınarak yeniden düzenlenmiştir.）</div>
+                </div>
             </div>
         </div>
-        <span class="section-toggle">▼</span>
-    </div>
-    <div class="section-content">
-        <div class="chinese-text" style="font-size:1rem; line-height:1.7;">
-            <p style="color:var(--muted); margin-bottom:14px;">Bu metin taranmış PDF olarak eklendi (M11.pdf). Aşağıda orijinal sayfalar görsel olarak gösteriliyor.</p>
-            <div style="display:flex; flex-direction:column; gap:16px;">
-                <figure style="margin:0;">
-                    <img src="images/m11/m11-p1.png" alt="M11 sayfa 1" style="width:100%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#fff;" loading="lazy">
-                    <figcaption style="color:var(--muted); font-size:0.85rem; margin-top:6px; text-align:center;">M11 · Sayfa 1</figcaption>
-                </figure>
-                <figure style="margin:0;">
-                    <img src="images/m11/m11-p2.png" alt="M11 sayfa 2" style="width:100%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:#fff;" loading="lazy">
-                    <figcaption style="color:var(--muted); font-size:0.85rem; margin-top:6px; text-align:center;">M11 · Sayfa 2</figcaption>
-                </figure>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
 
 <div id="texts" class="module">
             <h2 class="module-title">Tüm Metinler / 全文</h2>
@@ -4004,16 +4014,29 @@ body {
 </div>
 </details>
 
-            <details class="tx-entry" id="tx-m11">
-                <summary class="tx-summary">
+<details class="tx-card" id="tx-m11">
+                <summary>
                     <span class="tx-badge">M11</span>
-                    <span class="tx-name">Metin 11 <span class="tx-name-tr">M11.pdf (taranmış)</span></span>
-                    <span class="tx-chevron">▾</span>
+                    <span class="tx-titles"><b>旅行经历</b><em>Seyahat Deneyimleri</em></span>
+                    <span class="tx-count"><b>18</b> önemli · <b>8</b> ölçü</span>
+                    <span class="tx-chev">›</span>
                 </summary>
                 <div class="tx-body">
-                    <p style="color:var(--muted); margin-bottom:12px;">Bu metin taranmış PDF olarak eklendi. Orijinal sayfalar aşağıdadır.</p>
-                    <img src="images/m11/m11-p1.png" alt="M11 sayfa 1" style="width:100%; height:auto; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:#fff; margin-bottom:12px;" loading="lazy">
-                    <img src="images/m11/m11-p2.png" alt="M11 sayfa 2" style="width:100%; height:auto; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:#fff;" loading="lazy">
+                    <p class="tx-note">Hocanın üstünde durduğu kelime ve kalıplar yeşil ile işaretlendi; ölçü birimleri sarıdır.</p><div class="tx-text"><strong>旅行经历</strong>
+
+古人说“行千里路胜读万卷书”，意思是说多外出走走，多去别的地方旅行，比呆在家里死读书有用。旅行的确能让人<span class="tx-key" title="Bilgiyi artırmak">增长知识</span>、<span class="tx-key" title="Toplumu tanımak">了解社会</span>。
+
+但是，过去交通条件比较<span class="tx-key" title="Geri kalmış">落后</span>，人们旅行极不方便，长途旅行只能靠骑马或坐船，不仅<span class="tx-key" title="Zaman ve emek istemek">费时费力</span>，而且往往会遇到各种各样的<span class="tx-key" title="Sorun, bela">麻烦</span>。所以，大多数古人一辈子从没离开过自己的家乡。如今，有了汽车、火车、飞机等<span class="tx-key" title="Modern">现代化</span>的交通工具，我们一天就能行几千<span class="tx-mw" title="Ölçü birimi">里</span>甚至上万<span class="tx-mw" title="Ölçü birimi">里</span>路。古人需要十几天甚至几个<span class="tx-mw" title="Ölçü birimi">月</span>才能到达的地方，我们仅需几个<span class="tx-mw" title="Ölçü birimi">小时</span>就能来回一<span class="tx-mw" title="Ölçü birimi">趟</span>。“行千里路”不再是件了不起的事情。现在，人们利用周末、假日时间外出旅行已经非常<span class="tx-key" title="Yaygın">普遍</span>，旅行变成了现代人生活的一部分。不过，对于不同的人，旅行的意义、方式和<span class="tx-key" title="Varış noktası">目的地</span>往往不同，旅行的感受也不一样。下面让我们来听听一些人的旅行感受。
+
+徐先生（机关工作人员）：我非常喜欢旅行，只要有时间，我就爱到处去<span class="tx-key" title="Dolaşmak">转转</span>。我先后去过云南、海南、西安、青岛、越南、朝鲜……其中<span class="tx-key" title="En çok iz bırakan">印象最深</span>的是云南，没去以前觉得云南是一个特别远的地方，<span class="tx-key" title="Azınlıklar">少数民族</span>很多，好像外国一样。快要到昆明的时候，从飞机上往下看，到处都是红色和绿色，不像我住的城市总是一片灰色，两个城市强烈的<span class="tx-key" title="Karşıtlık">对比</span>使我更加喜欢云南。现在只要一有时间我就去，大概已经不下四五<span class="tx-mw" title="Ölçü birimi">趟</span>了。在云南我最喜欢的地方是丽江，那里迷人的少数民族文化一直<span class="tx-key" title="Çekmek, ilgisini çekmek">吸引</span>着我。
+
+李先生（警察）：我和妻子收入都不高。妻子常常很<span class="tx-key" title="İmrenmek">羡慕</span>地告诉我谁又去哪儿玩了，谁刚从哪儿回来。所以我们去年五一黄金周的时候去了<span class="tx-mw" title="Ölçü birimi">趟</span>周庄和苏杭。那些地方园林当然很漂亮，但<span class="tx-key" title="Kötü, berbat">糟糕</span>的是到处都是游人，除了人的头，别的好像什么也没看见。玩没玩好，吃没吃好，住没住好，哪里是<span class="tx-key" title="Dinlenme, boş zaman">休闲</span>，感觉比上班还累，还不如在家里看看书、听听音乐舒服呢。
+
+兔子（学生）：我和女朋友都是学生，没有经济收入，生活主要靠父母，所以没有很多钱，不能去远的地方旅行。我们最喜欢骑车在北京城里逛。最爱去的地方是故宫，我们选择不一样的时间和季节去，先后去过五六<span class="tx-mw" title="Ölçü birimi">趟</span>了吧。走在故宫里边，你感受到的是历史。有时候，哪怕是蓝天上飞过一只小鸟，我们也觉得很<span class="tx-key" title="Duygulanmak">感动</span>。此外我们还喜欢去逛北京的胡同。这些胡同或长或短，或宽或窄。我知道的最长的胡同一共有6.5公<span class="tx-mw" title="Ölçü birimi">里</span>；最短的则只有10来米；最窄的胡同才0.7米，稍微胖点的人想通过都不太容易。谁也不知道北京到底有多少<span class="tx-mw" title="Ölçü birimi">条</span>胡同。我觉得想要真正了解北京的文化、北京人，就要到胡同里走一走、转一转。
+
+阿静（教师）：我是一个普通人，从事着普通的职业，拿着不太高的工资。我喜欢自己去旅行，不愿意跟着旅行社的小旗子，从这个名胜赶到那个古迹，那样的旅行经历都很相似。1988年，我和一群搞艺术的朋友去了一<span class="tx-mw" title="Ölçü birimi">趟</span>西藏。从那以后，就爱上了这种<span class="tx-key" title="Bağımsız, kendi kendine">自助</span>的旅行方式。我比较喜欢森林、田野等自然的风景，不喜欢看人工造出来的东西。我的目标就是花最少的钱玩最多、最好的地方。为了省钱，我一路上都住便宜的旅馆，五块钱一夜的旅馆也能住。还有的时候找不到旅馆，就享受“天当房，地当床”的乐趣，这是在城市里永远也不可能有的经历。自助旅行除了让我享受到大自然的美，还让我发现自己原来这么健康，可以<span class="tx-key" title="Üstesinden gelmek">克服</span>遇到的各种困难。此外，旅行中说不定还能遇到很多<span class="tx-key" title="Romantik">浪漫</span>的事情。
+
+（根据《学汉语》2002年第1期，《今日中国》2000年第2期《“都市背包族”》、2001年第4期《今天我们怎样休闲》改写）</div>
                 </div>
             </details>
         </div>
@@ -5741,355 +5764,4 @@ function toggleTurkish() {
     m3: { eyebrow: 'METİN M3', tr: 'İş Değiştirmek' },
     m4: { eyebrow: 'METİN M4', tr: 'Üç Yuana Bir Jin Mutluluk' },
     m5: { eyebrow: 'METİN M5', tr: 'Konfüçyüs ile Röportaj' },
-    m6: { eyebrow: 'METİN M6', tr: 'Gelenekselden Çağdaşa' },
-    m7: { eyebrow: 'METİN M7', tr: '“Vur” Kelimesinin Serüveni' },
-    m8: { eyebrow: 'METİN M8', tr: 'İdeal Ailem' },
-    m9: { eyebrow: 'METİN M9', tr: 'Bay Ma' },
-    m10: { eyebrow: 'METİN M10', tr: 'Yalnız Çiçek Kovucusu' },
-    m11: { eyebrow: 'METİN M11', tr: 'Metin 11' },
-    highlights: { eyebrow: 'ÖNEMLİ KISIMLAR', tr: 'Hocanın Üstünde Durduğu Kısımlar' }
-  };
-
-  var ORDER = ['info', 'practice', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'texts', 'highlights'];
-
-  var state = { current: 'info', visits: {} };
-
-  /* ---------- storage ---------- */
-  function loadVisits() {
-    try { state.visits = JSON.parse(localStorage.getItem(STORE_VISITS) || '{}') || {}; }
-    catch (_) { state.visits = {}; }
-  }
-  function saveVisits() {
-    try { localStorage.setItem(STORE_VISITS, JSON.stringify(state.visits)); } catch (_) {}
-  }
-
-  /* ---------- toast ---------- */
-  function toast(message, type) {
-    var stack = $('#toastStack');
-    if (!stack) return;
-    var icons = { good: '✅', bad: '⚠️', info: '💡' };
-    var el = document.createElement('div');
-    el.className = 'toast ' + (type || 'info');
-    el.innerHTML = '<span class="t-ico">' + (icons[type] || icons.info) + '</span><span>' + message + '</span>';
-    stack.appendChild(el);
-    while (stack.children.length > 4) stack.firstElementChild.remove();
-    setTimeout(function () {
-      el.classList.add('out');
-      setTimeout(function () { el.remove(); }, 260);
-    }, 2800);
-  }
-
-  /* ---------- routing ---------- */
-  function validId(id) {
-    return !!id && !!META[id] && !!document.getElementById(id);
-  }
-
-  function updateChrome(id, silent) {
-    state.current = id;
-
-    var meta = META[id] || { eyebrow: 'OKUMA', tr: id };
-    var eyebrow = $('#topbarEyebrow');
-    var title = $('#topbarTitle');
-    if (eyebrow) eyebrow.textContent = meta.eyebrow;
-    if (title) title.textContent = meta.tr;
-
-    var content = $('#content');
-    if (content) content.scrollTop = 0;
-    closeMobileSidebar();
-    updateScrollProgress();
-
-    if (LESSONS.indexOf(id) !== -1) {
-      state.visits[id] = 1;
-      saveVisits();
-      updateVisits();
-    }
-
-    try { localStorage.setItem(STORE_LAST, id); } catch (_) {}
-
-    if (!silent) {
-      var hash = '#' + id;
-      if (location.hash !== hash) {
-        try { history.pushState({ module: id }, '', hash); }
-        catch (_) { location.hash = id; }
-      }
-    }
-  }
-
-  var origShowModule = window.showModule;
-  window.showModule = function (event, id) {
-    if (typeof origShowModule === 'function') origShowModule(event, id);
-    updateChrome(id, false);
-  };
-
-  function show(id, opts) {
-    if (!validId(id)) id = 'info';
-    if (typeof origShowModule === 'function') origShowModule(null, id);
-    updateChrome(id, !!(opts && opts.silent));
-  }
-  window.okShow = show;
-
-  function nextModule(dir) {
-    var idx = ORDER.indexOf(state.current);
-    if (idx === -1) idx = 0;
-    show(ORDER[(idx + dir + ORDER.length) % ORDER.length]);
-  }
-
-  /* ---------- sidebar / mobile ---------- */
-  function syncMobileMenuButton() {
-    var btn = document.querySelector('.mobile-menu-btn');
-    var sb = $('#sidebar');
-    if (btn && sb) btn.setAttribute('aria-expanded', String(sb.classList.contains('mobile-open')));
-  }
-  function toggleSidebar() {
-    var sidebar = $('#sidebar');
-    if (!sidebar) return;
-    if (window.innerWidth <= 960) {
-      sidebar.classList.toggle('mobile-open');
-      document.body.classList.toggle('sidebar-mobile-open', sidebar.classList.contains('mobile-open'));
-    } else {
-      sidebar.classList.toggle('collapsed');
-      document.body.classList.toggle('sidebar-collapsed', sidebar.classList.contains('collapsed'));
-    }
-    syncMobileMenuButton();
-  }
-  function closeMobileSidebar() {
-    var sidebar = $('#sidebar');
-    if (sidebar) sidebar.classList.remove('mobile-open');
-    document.body.classList.remove('sidebar-mobile-open');
-    syncMobileMenuButton();
-  }
-
-  /* ---------- global modes ---------- */
-  function toggleTurkish() {
-    document.body.classList.toggle('hide-turkish');
-    var hidden = document.body.classList.contains('hide-turkish');
-    var btn = $('#toggleTurkishBtn');
-    if (btn) {
-      btn.classList.toggle('on', hidden);
-      btn.dataset.tip = hidden ? 'Türkçeyi göster' : 'Türkçeyi gizle';
-    }
-    try { localStorage.setItem(STORE_TURKISH, hidden ? '1' : '0'); } catch (_) {}
-    toast(hidden ? 'Türkçe çeviriler gizlendi. Sadece Çince modu.' : 'Türkçe çeviriler gösteriliyor.', 'info');
-  }
-
-  function toggleFocus() {
-    document.body.classList.toggle('focus-mode');
-    var btn = $('#focusBtn');
-    if (btn) btn.classList.toggle('on', document.body.classList.contains('focus-mode'));
-  }
-
-  var fontScale = 100;
-  function applyFontScale(value) {
-    var v = Math.max(100, Math.min(200, Math.round((Number(value) || 100) / 5) * 5));
-    fontScale = v;
-    document.documentElement.style.fontSize = (16 * v / 100) + 'px';
-    var range = $('#fontRange');
-    var label = $('#fontValue');
-    if (range) range.value = String(v);
-    if (label) label.textContent = v + '%';
-    try { localStorage.setItem(STORE_FONT_SCALE, String(v)); } catch (_) {}
-  }
-  function setFontScale(value) { applyFontScale(value); }
-
-  function openFontPanel(event) {
-    if (event && event.stopPropagation) event.stopPropagation();
-    var pop = $('#fontPop');
-    if (!pop) return;
-    var open = pop.classList.toggle('open');
-    if (open) applyFontScale(fontScale);
-  }
-  function closeFontPanel() {
-    var pop = $('#fontPop');
-    if (pop) pop.classList.remove('open');
-  }
-
-  function openHelp() { var m = $('#helpModal'); if (m) m.classList.add('open'); }
-  function closeHelp() { var m = $('#helpModal'); if (m) m.classList.remove('open'); }
-
-  /* ---------- visits ring ---------- */
-  function updateVisits() {
-    var total = LESSONS.length;
-    var done = 0;
-    LESSONS.forEach(function (id) {
-      if (state.visits[id]) done++;
-      var dot = $('#nav a[data-module="' + id + '"] .nav-dot');
-      if (dot) dot.classList.toggle('done', !!state.visits[id]);
-    });
-    var pct = total ? Math.round((done / total) * 100) : 0;
-    var ring = $('#overallRing');
-    if (ring) ring.style.strokeDashoffset = String(113.1 - (113.1 * pct / 100));
-    var pctEl = $('#overallPct');
-    if (pctEl) pctEl.textContent = pct + '%';
-    var textEl = $('#overallText');
-    if (textEl) textEl.textContent = done + ' / ' + total + ' metin';
-  }
-
-  /* ---------- search ---------- */
-  function initSearch() {
-    var input = $('#unitSearch');
-    if (!input) return;
-    input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
-      $$('#nav a[data-module]').forEach(function (a) {
-        var hay = (a.dataset.search || a.textContent || '').toLowerCase();
-        a.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
-      });
-      $$('#nav .nav-group-label').forEach(function (label) {
-        var any = false;
-        var n = label.nextElementSibling;
-        while (n && !n.classList.contains('nav-group-label')) {
-          if (n.tagName === 'A' && n.style.display !== 'none') any = true;
-          n = n.nextElementSibling;
-        }
-        label.style.display = any ? '' : 'none';
-      });
-    });
-  }
-
-  /* ---------- scroll progress ---------- */
-  function updateScrollProgress() {
-    var content = $('#content');
-    var bar = $('#scrollProgress');
-    if (!content || !bar) return;
-    var max = content.scrollHeight - content.clientHeight;
-    var pct = max > 0 ? (content.scrollTop / max) * 100 : 0;
-    bar.style.width = pct + '%';
-  }
-  function initScrollProgress() {
-    var content = $('#content');
-    if (!content) return;
-    content.addEventListener('scroll', updateScrollProgress, { passive: true });
-    window.addEventListener('resize', updateScrollProgress);
-    updateScrollProgress();
-  }
-
-  /* ---------- practice total score ---------- */
-  /* Eski motorda büyük toplam puan (#prTotalScore) hiç güncellenmiyordu;
-     prPaint'in ürettiği "Tur: X/90" notundan okuyup senkronlar. */
-  function syncTotalScore() {
-    var note = document.getElementById('prTotalNote');
-    var out = document.getElementById('prTotalScore');
-    if (!note || !out) return;
-    var txt = note.textContent || '';
-    var m = /Tur:\s*(\d+)/.exec(txt);
-    if (m) out.textContent = m[1];
-    else if (/Henüz başlamadın/.test(txt)) out.textContent = '0';
-  }
-
-  function initPracticeScore() {
-    if (typeof window.prPaint !== 'function') return;
-    var origPaint = window.prPaint;
-    window.prPaint = function () {
-      origPaint.apply(this, arguments);
-      syncTotalScore();
-    };
-    syncTotalScore();
-  }
-
-  /* ---------- reset ---------- */
-  function resetAll() {
-    if (!confirm('Görünüm ayarları sıfırlanacak. Emin misiniz?')) return;
-    state.visits = {};
-    saveVisits();
-    updateVisits();
-
-    document.body.classList.remove('hide-turkish', 'focus-mode');
-    var tBtn = $('#toggleTurkishBtn');
-    if (tBtn) { tBtn.classList.remove('on'); tBtn.dataset.tip = 'Türkçeyi gizle'; }
-    var fBtn = $('#focusBtn');
-    if (fBtn) fBtn.classList.remove('on');
-    try { localStorage.removeItem(STORE_TURKISH); } catch (_) {}
-    applyFontScale(100);
-    toast('Görünüm sıfırlandı.', 'good');
-  }
-
-  function resetPractice() {
-    if (typeof window.prResetAll === 'function') {
-      window.prResetAll();
-      toast('Sınav pratiği sıfırlandı.', 'good');
-    }
-  }
-
-  /* ---------- keyboard ---------- */
-  function initKeyboard() {
-    document.addEventListener('keydown', function (e) {
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
-
-      if (e.key === 'Escape') {
-        closeHelp();
-        closeMobileSidebar();
-        closeFontPanel();
-      }
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openHelp(); }
-      if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); nextModule(1); }
-      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); nextModule(-1); }
-      if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); toggleTurkish(); }
-      if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFocus(); }
-    });
-  }
-
-  /* ---------- boot ---------- */
-  function boot() {
-    loadVisits();
-    initSearch();
-    initScrollProgress();
-    initKeyboard();
-    initPracticeScore();
-
-    try {
-      var savedScale = parseInt(localStorage.getItem(STORE_FONT_SCALE) || '100', 10);
-      applyFontScale(Number.isFinite(savedScale) ? savedScale : 100);
-      if (localStorage.getItem(STORE_TURKISH) === '1') {
-        document.body.classList.add('hide-turkish');
-        var tBtn = $('#toggleTurkishBtn');
-        if (tBtn) { tBtn.classList.add('on'); tBtn.dataset.tip = 'Türkçeyi göster'; }
-      }
-    } catch (_) {}
-
-    var fontRange = $('#fontRange');
-    if (fontRange) fontRange.addEventListener('input', function (e) { applyFontScale(e.target.value); });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.font-pop') && !e.target.closest('[data-font-btn]')) closeFontPanel();
-    });
-
-    var hash = (location.hash || '').replace('#', '');
-    var initial = validId(hash) ? hash : null;
-    if (!initial) {
-      try { initial = localStorage.getItem(STORE_LAST); } catch (_) {}
-    }
-    if (!validId(initial)) initial = 'info';
-    show(initial, { silent: true });
-    if (location.hash !== '#' + initial) {
-      try { history.replaceState({ module: initial }, '', '#' + initial); } catch (_) {}
-    }
-
-    window.addEventListener('popstate', function () {
-      var id = (location.hash || '').replace('#', '') || 'info';
-      show(validId(id) ? id : 'info', { silent: true });
-    });
-
-    updateVisits();
-  }
-
-  /* expose inline handlers */
-  window.toggleSidebar = toggleSidebar;
-  window.closeMobileSidebar = closeMobileSidebar;
-  window.toggleTurkish = toggleTurkish;
-  window.toggleFocus = toggleFocus;
-  window.openFontPanel = openFontPanel;
-  window.closeFontPanel = closeFontPanel;
-  window.setFontScale = setFontScale;
-  window.openHelp = openHelp;
-  window.closeHelp = closeHelp;
-  window.resetAll = resetAll;
-  window.resetPractice = resetPractice;
-  window.nextModule = nextModule;
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-})();
-
-</script>
-</body>
-</html>
+    m6: { eyebrow: 'METİN
