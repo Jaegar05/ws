@@ -44,8 +44,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         [v-cloak] { display: none; }
-        .font-kaiti {
-            font-family: "Kaiti SC", "STKaiti", "楷体", KaiTi, "楷体_GB2312", serif;
+
+        /* Tüm Çince karakterler için KaiTi; Latin metin arayüz fontunda kalır. */
+        @font-face {
+            font-family: "StudyKaiTi";
+            src: local("KaiTi"), local("楷体"), local("STKaiti"), local("Kaiti SC"), local("楷体_GB2312");
+            unicode-range: U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+        }
+        #app,
+        #app *:not(i):not(svg) {
+            font-family: "StudyKaiTi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+        }
+        /* Çince metinler: KaiTi, istisnasız. */
+        #app .font-kaiti,
+        #app .font-kaiti *:not(i):not(svg),
+        #app .hq-cjk,
+        #app .hq-cjk *:not(i):not(svg) {
+            font-family: KaiTi, "楷体", STKaiti, serif !important;
+        }
+        .hq-wordbank-sticky {
+            top: calc(var(--hsk-sticky-top, 4.25rem) + 0.75rem);
         }
         /* Özel Scrollbar */
         ::-webkit-scrollbar {
@@ -95,15 +113,21 @@
 
                     <div class="hsk-brand-badge bg-red-600 text-white p-2 rounded-lg font-bold text-xl tracking-wider shrink-0">HSK 5</div>
                     <div class="min-w-0">
-                        <div class="flex items-center space-x-2">
+                        <div class="flex items-center space-x-2 flex-wrap gap-y-1">
                             <h1 class="hsk-title text-lg font-bold text-gray-100 leading-tight font-kaiti truncate">HSK Hazırlık</h1>
                             <!-- Exam Switcher Dropdown -->
-                            <select v-model="selectedExamKey" @change="changeExam" class="bg-gray-800 border border-gray-700 text-red-400 font-bold rounded px-2 py-0.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-500">
+                            <select v-model="selectedExamKey" @change="changeExam" class="bg-gray-800 border border-gray-700 text-red-400 font-bold rounded px-2 py-0.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-500" title="Deneme sınavı seç">
                                 <option value="H51001">H51001</option>
                                 <option value="H51003">H51003</option>
                                 <option value="H51005">H51005</option>
                                 <option value="H51006">H51006</option>
                                 <option value="H51007">H51007</option>
+                            </select>
+                            <!-- Quiz Switcher Dropdown -->
+                            <select v-model="quizChoice" @change="changeQuiz" class="bg-gray-800 border border-violet-700/70 text-violet-300 font-bold rounded px-2 py-0.5 text-sm focus:outline-none focus:ring-1 focus:ring-violet-500" title="Kelime quizi seç">
+                                <option value="" disabled>Quiz seç</option>
+                                <option value="quiz51006">HSK51006</option>
+                                <option value="quiz51007">HSK51007</option>
                             </select>
                         </div>
                         <p class="hsk-subtitle text-xs text-gray-400">Practice Exam & Interactive Test Platform</p>
@@ -225,7 +249,7 @@
                 </div>
 
                 <!-- Answer Palette Matrix -->
-                <div v-if="activeSection !== 'memory' && activeSection !== 'vocab'" class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 p-4">
+                <div v-if="activeSection !== 'memory' && activeSection !== 'vocab' && activeSection !== 'quiz51006' && activeSection !== 'quiz51007'" class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 p-4">
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="min-w-0">
                             <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Cevap Tablosu</h2>
@@ -346,6 +370,7 @@
                     </div>
                     <p class="text-[11px] text-gray-500 leading-snug">Bu testin soru, şık ve metinlerinden derlenen {{ currentVocab.length }} zor kelime. Doğru eşleşen kelime bu test için “Öğrenilen” sayılır. Yanlışları tur sonunda tekrar çalışabilirsin.</p>
                 </div>
+
             </div>
 
             <!-- Question Stream -->
@@ -353,13 +378,14 @@
                 <!-- Sınav Bilgileri / Section Info -->
                 <div v-if="activeSection === 'info'" class="space-y-6">
                     <div class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 p-6 space-y-6">
-                        <div class="flex items-center space-x-3 pb-4 border-b border-gray-800">
-                            <i class="fa-solid fa-clipboard-list text-red-500 text-2xl"></i>
-                            <div>
-                                <h2 class="text-xl font-bold text-gray-100 font-kaiti">Sınav Bilgileri</h2>
-                                <p class="text-xs text-gray-400">Genel Sınav Yapısı ve Açıklamalar</p>
-                            </div>
-                        </div>
+                        <button type="button" @click="infoVizeOpen = !infoVizeOpen" class="w-full flex items-center justify-between text-left pb-4 border-b border-gray-800 hover:opacity-90 transition">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-clipboard-list text-red-500 text-2xl"></i>
+                                <span class="text-xl font-bold text-gray-100 font-kaiti">Vize</span>
+                            </span>
+                            <i :class="infoVizeOpen ? 'fa-chevron-up' : 'fa-chevron-down'" class="fa-solid text-gray-500 text-sm shrink-0"></i>
+                        </button>
+                        <div v-show="infoVizeOpen" class="space-y-6 pt-6">
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="bg-gray-800/60 p-4 rounded-xl border border-gray-800 space-y-2">
@@ -459,6 +485,21 @@
                             <p class="text-xs text-gray-500">Not: Boş bırakılan sorular yanlış sayısına dahildir; "Boş" sütunu ayrıca gösterilir.</p>
                         </div>
                     </div>
+
+                    <button type="button" @click="infoFinalOpen = !infoFinalOpen" class="w-full flex items-center justify-between text-left pt-5 pb-4 border-b border-gray-800 hover:opacity-90 transition">
+                        <span class="flex items-center space-x-3">
+                            <i class="fa-solid fa-graduation-cap text-red-500 text-2xl"></i>
+                            <span class="text-xl font-bold text-gray-100 font-kaiti">Final</span>
+                        </span>
+                        <i :class="infoFinalOpen ? 'fa-chevron-up' : 'fa-chevron-down'" class="fa-solid text-gray-500 text-sm shrink-0"></i>
+                    </button>
+                    <div v-show="infoFinalOpen" class="space-y-3 pt-5">
+                        <p class="text-sm font-semibold text-gray-200">Kapsam HSK51006-51007</p>
+                        <p class="text-sm leading-relaxed text-gray-300">1 - Kelime bölümü için son iki kelime quizindeki kelimelere odaklanın. - ? Puan</p>
+                        <p class="text-sm leading-relaxed text-gray-300">2 - Sorularda metinler aynı olacak ama sorular farklı olacak. - ? Puan</p>
+                        <p class="text-sm leading-relaxed text-gray-300">3 - Ödev olan bölüm: HSK 3.0 5.seviye konuşma sorularının yanıtlanmış ve teslim edilmiş hali. - 20 puan</p>
+                    </div>
+                </div>
                 </div>
 
                 <!-- Listening / Section 1 -->
@@ -1429,6 +1470,360 @@
                         </div>
                         <div v-if="vocabFilteredWords.length > vocabListLimit" class="px-4 py-3 border-t border-gray-800 text-center">
                             <button @click="vocabListLimit += 120" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 rounded-lg px-4 py-2 text-xs font-semibold transition">Daha fazla göster ({{ vocabFilteredWords.length - vocabListLimit }})</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- H51007 Kelime Quizi -->
+                <div v-if="activeSection === 'quiz51007'" class="space-y-6">
+                    <!-- Quiz header -->
+                    <div class="bg-gradient-to-r from-violet-950/60 via-gray-900 to-gray-900 border border-violet-800/50 rounded-xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-start justify-between gap-4 flex-wrap">
+                            <div class="flex items-start space-x-3 min-w-0">
+                                <div class="bg-violet-600/20 border border-violet-700/50 text-violet-400 p-3 rounded-xl shrink-0">
+                                    <i class="fa-solid fa-spell-check text-xl"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-xl sm:text-2xl font-bold text-gray-100 font-kaiti">HSK51007 Kelime Quizi</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed">
+                                        Ad Soyad: <strong class="text-white">Arda Yavuz</strong> | Tarih: <strong class="text-white">21 / 12 / 2026</strong> | Puan:
+                                        <strong class="text-emerald-300 font-mono">{{ hqCheckedAny ? hqScore : '_____' }}</strong> / 100
+                                    </p>
+                                    <p class="text-xs text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
+                                        Bu quiz, H51007 numaralı HSK 5 sınavının dinleme, okuma ve yazma bölümlerinden seçilmiş 60 adet orta seviye kelimeden oluşmaktadır.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-3xl font-black text-emerald-400">{{ hqCheckedAny ? hqScore : '—' }}<span class="text-lg text-gray-500">/100</span></div>
+                                <div class="text-xs text-gray-400">{{ hqCorrectCount }} doğru · {{ 60 - hqAnsweredCount }} boş</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                            <div class="bg-gray-800/60 border border-gray-700 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                                <span class="text-gray-300">Bölüm 1 · Çoktan seçmeli</span>
+                                <span class="font-bold text-violet-300 tabular-nums">{{ hqSectionScore(1) }}/60</span>
+                            </div>
+                            <div class="bg-gray-800/60 border border-gray-700 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                                <span class="text-gray-300">Bölüm 2 · Eşleştirme</span>
+                                <span class="font-bold text-sky-300 tabular-nums">{{ hqSectionScore(2) }}/10</span>
+                            </div>
+                            <div class="bg-gray-800/60 border border-gray-700 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                                <span class="text-gray-300">Bölüm 3 · Boşluk doldurma</span>
+                                <span class="font-bold text-emerald-300 tabular-nums">{{ hqSectionScore(3) }}/30</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button @click="hqCheckAll" class="bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check"></i><span>Tümünü Kontrol Et</span>
+                            </button>
+                            <button @click="hqToggleKey" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-key"></i><span>{{ hqShowKey ? 'Cevap Anahtarını Gizle' : 'Cevap Anahtarını Göster' }}</span>
+                            </button>
+                            <button @click="hqReset" class="bg-gray-800 hover:bg-red-900/60 text-gray-300 hover:text-red-200 border border-gray-700 hover:border-red-700 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-rotate-left"></i><span>Sıfırla</span>
+                            </button>
+                            <span class="text-[11px] text-gray-500 ml-auto">Seçim sadece kaydedilir; doğru/yanlış yalnızca “Kontrol Et” veya “Tümünü Kontrol Et” ile görünür.</span>
+                        </div>
+                    </div>
+
+                    <!-- BÖLÜM 1 -->
+                    <div class="space-y-3">
+                        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+                            <div class="flex items-start space-x-3">
+                                <span class="w-9 h-9 shrink-0 rounded-lg bg-violet-500/15 border border-violet-700/50 text-violet-300 flex items-center justify-center font-bold text-sm">01</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-gray-100">BÖLÜM 1: Çoktan Seçmeli Anlam Testi <span class="text-xs font-normal text-gray-400">(30 Soru × 2 Puan = 60 Puan)</span></h3>
+                                    <p class="text-xs text-gray-400 mt-1">Aşağıdaki Çince kelimelerin en doğru Türkçe karşılığını işaretleyiniz.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div v-for="q in hqMcq" :key="'hq-mcq-' + q.num" :id="'hq-q' + q.num"
+                                class="bg-gray-900 border rounded-xl p-4 space-y-3"
+                                :class="hqState(q.num) === 'correct' ? 'border-emerald-700/60' : hqState(q.num) === 'wrong' ? 'border-red-700/60' : 'border-gray-800'">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="text-sm font-semibold text-gray-100">
+                                            <span class="text-violet-300 tabular-nums">{{ q.num }}.</span>
+                                            <span class="font-kaiti hq-cjk text-lg ml-1">{{ q.zh }}</span>
+                                            <span class="text-xs text-gray-400 ml-1.5">{{ q.pinyin }}</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">
+                                        Kontrol Et
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                    <button v-for="opt in q.options" :key="opt.key" type="button" @click="hqSetAnswer(q.num, opt.key)"
+                                        :class="[
+                                            'w-full text-left px-2.5 py-2 rounded-lg border text-xs leading-snug transition flex items-start gap-1.5',
+                                            hqState(q.num) === 'correct' && opt.key === q.answer ? 'bg-emerald-950/60 border-emerald-600 text-emerald-200' :
+                                            hqState(q.num) === 'wrong' && hqAnswers[q.num] === opt.key ? 'bg-red-950/60 border-red-600 text-red-200' :
+                                            hqState(q.num) === 'wrong' && opt.key === q.answer ? 'bg-emerald-950/40 border-emerald-700 text-emerald-300' :
+                                            'bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700/70 hover:border-gray-600'
+                                        ]">
+                                        <span class="font-bold shrink-0">{{ opt.key }})</span>
+                                        <span class="min-w-0">{{ opt.text }}</span>
+                                        <i v-if="hqState(q.num) === 'correct' && opt.key === q.answer" class="fa-solid fa-check ml-auto text-emerald-400 shrink-0"></i>
+                                        <i v-else-if="hqState(q.num) === 'wrong' && hqAnswers[q.num] === opt.key" class="fa-solid fa-xmark ml-auto text-red-400 shrink-0"></i>
+                                    </button>
+                                </div>
+                                <p v-if="hqState(q.num) === 'correct'" class="text-xs text-emerald-300">✅ Doğru! +2 puan</p>
+                                <p v-else-if="hqState(q.num) === 'wrong'" class="text-xs text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> {{ hqOptionText(q, q.answer) }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BÖLÜM 2 -->
+                    <div class="space-y-3">
+                        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+                            <div class="flex items-start space-x-3">
+                                <span class="w-9 h-9 shrink-0 rounded-lg bg-sky-500/15 border border-sky-700/50 text-sky-300 flex items-center justify-center font-bold text-sm">02</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-gray-100">BÖLÜM 2: Eşleştirme <span class="text-xs font-normal text-gray-400">(10 Soru × 1 Puan = 10 Puan)</span></h3>
+                                    <p class="text-xs text-gray-400 mt-1">Soldaki HSK 5 kelimelerini sağdaki doğru Türkçe anlamlarıyla eşleştiriniz.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+                            <div class="px-4 py-3 border-b border-gray-800 text-xs font-semibold text-gray-400 uppercase tracking-wider">Anlamlar / A–J</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 px-4 py-3 text-xs text-gray-300">
+                                <div v-for="opt in hqMatchOptions" :key="'hq-opt-' + opt.key"><strong class="text-sky-300">{{ opt.key }})</strong> {{ opt.text }}</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-900 border border-gray-800 rounded-xl divide-y divide-gray-800/60">
+                            <div v-for="q in hqMatch" :key="'hq-match-' + q.num" :id="'hq-q' + q.num"
+                                class="px-3 sm:px-4 py-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-3 items-center"
+                                :class="hqState(q.num) === 'correct' ? 'bg-emerald-950/20' : hqState(q.num) === 'wrong' ? 'bg-red-950/20' : ''">
+                                <div class="min-w-0 text-sm">
+                                    <span class="text-sky-300 tabular-nums">{{ q.num }}.</span>
+                                    <span class="font-kaiti hq-cjk text-base text-gray-100 ml-1">{{ q.zh }}</span>
+                                    <span class="text-xs text-gray-400 ml-1.5">{{ q.pinyin }}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select :value="hqAnswers[q.num] || ''" @change="hqSetAnswer(q.num, $event.target.value)"
+                                        class="bg-gray-800 border rounded-lg px-2 py-1.5 text-sm text-gray-100 focus:outline-none focus:ring-1 focus:ring-sky-500 w-full sm:w-24"
+                                        :class="hqState(q.num) === 'correct' ? 'border-emerald-600' : hqState(q.num) === 'wrong' ? 'border-red-600' : 'border-gray-700'">
+                                        <option value="">--Seç--</option>
+                                        <option v-for="opt in hqMatchOptions" :key="opt.key" :value="opt.key">{{ opt.key }}</option>
+                                    </select>
+                                    <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">Kontrol Et</button>
+                                </div>
+                                <div class="text-xs leading-snug">
+                                    <span v-if="hqState(q.num) === 'correct'" class="text-emerald-300">✅ Doğru! +1 puan</span>
+                                    <span v-else-if="hqState(q.num) === 'wrong'" class="text-red-300">❌ Yanlış! Doğru: <strong>{{ q.answer }})</strong> {{ hqMatchOptionText(q.answer) }}</span>
+                                    <span v-else class="text-gray-500">Doğru anlamı seçin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BÖLÜM 3 -->
+                    <div class="space-y-3">
+                        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+                            <div class="flex items-start space-x-3">
+                                <span class="w-9 h-9 shrink-0 rounded-lg bg-emerald-500/15 border border-emerald-700/50 text-emerald-300 flex items-center justify-center font-bold text-sm">03</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-gray-100">BÖLÜM 3: Cümlede Boşluk Doldurma <span class="text-xs font-normal text-gray-400">(20 Soru × 1.5 Puan = 30 Puan)</span></h3>
+                                    <p class="text-xs text-gray-400 mt-1">Aşağıdaki kelime kutusundan uygun olan kelimeyi seçerek cümlelerdeki boşluklara yazınız.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,140px)] sm:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_260px] gap-3 sm:gap-4 items-start">
+                            <div class="bg-gray-900 border border-gray-800 rounded-xl divide-y divide-gray-800/60">
+                                <div v-for="q in hqCloze" :key="'hq-cloze-' + q.num" :id="'hq-q' + q.num"
+                                    class="px-3 sm:px-4 py-3 space-y-2"
+                                    :class="hqState(q.num) === 'correct' ? 'bg-emerald-950/20' : hqState(q.num) === 'wrong' ? 'bg-red-950/20' : ''">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <p class="text-sm leading-loose text-gray-200 min-w-0">
+                                            <span class="text-emerald-300 tabular-nums">{{ q.num }}.</span>
+                                            <span class="hq-cjk">{{ q.before }}</span>
+                                            <input :value="hqAnswers[q.num] || ''" @input="hqSetAnswer(q.num, $event.target.value)" @keyup.enter="hqCheck(q.num)" type="text"
+                                                class="inline-block w-20 sm:w-28 lg:w-36 mx-1 px-2 py-1 bg-gray-800 border rounded-md text-center font-kaiti hq-cjk text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 align-baseline"
+                                                :class="hqState(q.num) === 'correct' ? 'border-emerald-600' : hqState(q.num) === 'wrong' ? 'border-red-600' : 'border-gray-700'"
+                                                placeholder="kelime" :aria-label="'Soru ' + q.num + ' cevabı'">
+                                            <span class="hq-cjk">{{ q.after }}</span>
+                                        </p>
+                                        <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">Kontrol Et</button>
+                                    </div>
+                                    <p v-if="hqState(q.num) === 'correct'" class="text-xs text-emerald-300">✅ Doğru! +1.5 puan</p>
+                                    <p v-else-if="hqState(q.num) === 'wrong'" class="text-xs text-red-300">❌ Yanlış! Doğru cevap: <strong class="font-kaiti hq-cjk text-sm">{{ hqCorrectAnswer(q.num) }}</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-900 border border-emerald-800/40 rounded-xl p-3 sm:p-4 space-y-2 sticky hq-wordbank-sticky max-h-[calc(100vh-7rem)] overflow-y-auto">
+                                <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Kelime Kutusu</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span v-for="w in hqWordBox" :key="'hq-box-' + w.zh" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-gray-800 border border-gray-700 text-xs">
+                                        <span class="font-kaiti hq-cjk text-sm text-gray-100">{{ w.zh }}</span>
+                                        <span class="text-[10px] text-gray-500">{{ w.pinyin }}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Answer key -->
+                    <div v-if="hqShowKey" class="bg-gray-900 border border-violet-800/50 rounded-xl overflow-hidden">
+                        <div class="px-4 py-3 border-b border-gray-800 flex items-center justify-between gap-3 flex-wrap">
+                            <h3 class="text-sm font-bold text-violet-300"><i class="fa-solid fa-key mr-1.5"></i>CEVAP ANAHTARI (60 SORU)</h3>
+                            <span class="text-[11px] text-gray-500">Bu sayfa kendini değerlendirme ve kontrol amaçlıdır.</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-gray-300 min-w-[34rem]">
+                                <thead class="bg-gray-800/70 text-gray-400 uppercase">
+                                    <tr><th class="px-3 py-2 border-b border-gray-800">Bölüm</th><th class="px-3 py-2 border-b border-gray-800">Doğru Cevaplar</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/60">
+                                    <tr>
+                                        <td class="px-3 py-2 font-semibold text-gray-200 align-top whitespace-nowrap">Bölüm 1<br><span class="text-[10px] text-gray-500">1–30</span></td>
+                                        <td class="px-3 py-2 leading-relaxed">
+                                            <span v-for="q in hqMcq" :key="'hq-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-violet-300 tabular-nums">{{ q.num }}.</b> {{ q.answer }}</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2 font-semibold text-gray-200 align-top whitespace-nowrap">Bölüm 2<br><span class="text-[10px] text-gray-500">31–40</span></td>
+                                        <td class="px-3 py-2 leading-relaxed">
+                                            <span v-for="q in hqMatch" :key="'hq-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-sky-300 tabular-nums">{{ q.num }}.</b> {{ q.answer }} ({{ hqMatchOptionText(q.answer) }})</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2 font-semibold text-gray-200 align-top whitespace-nowrap">Bölüm 3<br><span class="text-[10px] text-gray-500">41–60</span></td>
+                                        <td class="px-3 py-2 leading-relaxed">
+                                            <span v-for="q in hqCloze" :key="'hq-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-emerald-300 tabular-nums">{{ q.num }}.</b> <span class="font-kaiti hq-cjk">{{ hqCorrectAnswer(q.num) }}</span></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- H51006 Kelime Quizi -->
+                <div v-if="activeSection === 'quiz51006'" class="space-y-6">
+                    <!-- Quiz header -->
+                    <div class="bg-gradient-to-r from-indigo-950/60 via-gray-900 to-gray-900 border border-indigo-800/50 rounded-xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-start justify-between gap-4 flex-wrap">
+                            <div class="flex items-start space-x-3 min-w-0">
+                                <div class="bg-indigo-600/20 border border-indigo-700/50 text-indigo-400 p-3 rounded-xl shrink-0">
+                                    <i class="fa-solid fa-pen-ruler text-xl"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-xl sm:text-2xl font-bold text-gray-100 font-kaiti">HSK51006 Kelime Quizi</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed">
+                                        Ad Soyad: <strong class="text-white">Arda Yavuz</strong> | Tarih: <strong class="text-white">21 / 12 / 2026</strong> | Puan:
+                                        <strong class="text-emerald-300 font-mono">{{ q6CheckedAny ? q6Score : '_____' }}</strong> / 100
+                                    </p>
+                                    <p class="text-xs text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
+                                        Süre: 45–60 dakika | Soru sayısı: 50 | Her soru: 2 puan.<br>
+                                        Yönerge: Her soruda yalnızca bir doğru cevap vardır. Doğru seçeneği işaretleyiniz.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-3xl font-black text-emerald-400">{{ q6CheckedAny ? q6Score : '—' }}<span class="text-lg text-gray-500">/100</span></div>
+                                <div class="text-xs text-gray-400">{{ q6CorrectCount }} doğru · {{ 50 - q6AnsweredCount }} boş</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <div v-for="sec in q6Sections" :key="'q6-head-' + sec.range" class="bg-gray-800/60 border border-gray-700 rounded-lg px-3 py-2 space-y-1">
+                                <div class="text-gray-400 truncate">{{ sec.title }}</div>
+                                <div class="font-bold text-indigo-300 tabular-nums">{{ q6SectionScore(sec.start, sec.end) }}/{{ (sec.end - sec.start + 1) * 2 }}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button @click="q6CheckAll" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check"></i><span>Tümünü Kontrol Et</span>
+                            </button>
+                            <button @click="q6ToggleKey" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-key"></i><span>{{ q6ShowKey ? 'Cevap Anahtarını Gizle' : 'Cevap Anahtarını Göster' }}</span>
+                            </button>
+                            <button @click="q6Reset" class="bg-gray-800 hover:bg-red-900/60 text-gray-300 hover:text-red-200 border border-gray-700 hover:border-red-700 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-rotate-left"></i><span>Sıfırla</span>
+                            </button>
+                            <span class="text-[11px] text-gray-500 ml-auto">Seçim sadece kaydedilir; doğru/yanlış yalnızca “Kontrol Et” veya “Tümünü Kontrol Et” ile görünür.</span>
+                        </div>
+                    </div>
+
+                    <!-- Bölümler -->
+                    <template v-for="(sec, si) in q6Sections" :key="'q6-sec-' + si">
+                        <div class="space-y-3">
+                            <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+                                <div class="flex items-start space-x-3">
+                                    <span class="w-9 h-9 shrink-0 rounded-lg bg-indigo-500/15 border border-indigo-700/50 text-indigo-300 flex items-center justify-center font-bold text-sm">0{{ si + 1 }}</span>
+                                    <div>
+                                        <h3 class="text-base font-bold text-gray-100">{{ sec.title }} <span class="text-xs font-normal text-gray-400">({{ sec.range }} · {{ (sec.end - sec.start + 1) * 2 }} Puan)</span></h3>
+                                        <p class="text-xs text-gray-400 mt-1">{{ sec.desc }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div v-for="q in q6QuestionsInRange(sec.start, sec.end)" :key="'q6-q-' + q.num" :id="'q6-q' + q.num"
+                                    class="bg-gray-900 border rounded-xl p-4 space-y-3"
+                                    :class="q6State(q.num) === 'correct' ? 'border-emerald-700/60' : q6State(q.num) === 'wrong' ? 'border-red-700/60' : 'border-gray-800'">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="min-w-0 text-sm leading-loose text-gray-200">
+                                            <span class="font-bold text-indigo-300 tabular-nums">{{ q.num }}.</span>
+                                            <span v-if="q.before" class="hq-cjk">{{ q.before }} </span>
+                                            <span class="font-kaiti hq-cjk text-lg text-gray-100">{{ q.focus }}</span>
+                                            <span v-if="q.after" class="hq-cjk"> {{ q.after }}</span>
+                                        </div>
+                                        <button type="button" @click="q6Check(q.num)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">
+                                            Kontrol Et
+                                        </button>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                        <button v-for="opt in q.options" :key="opt.key" type="button" @click="q6SetAnswer(q.num, opt.key)"
+                                            :class="[
+                                                'w-full text-left px-2.5 py-2 rounded-lg border text-xs leading-snug transition flex items-start gap-1.5',
+                                                q6State(q.num) === 'correct' && opt.key === q.answer ? 'bg-emerald-950/60 border-emerald-600 text-emerald-200' :
+                                                q6State(q.num) === 'wrong' && q6Answers[q.num] === opt.key ? 'bg-red-950/60 border-red-600 text-red-200' :
+                                                q6State(q.num) === 'wrong' && opt.key === q.answer ? 'bg-emerald-950/40 border-emerald-700 text-emerald-300' :
+                                                'bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700/70 hover:border-gray-600'
+                                            ]">
+                                            <span class="font-bold shrink-0">{{ opt.key }})</span>
+                                            <span class="min-w-0" :class="hasChinese(opt.text) ? 'hq-cjk' : ''">{{ opt.text }}</span>
+                                            <i v-if="q6State(q.num) === 'correct' && opt.key === q.answer" class="fa-solid fa-check ml-auto text-emerald-400 shrink-0"></i>
+                                            <i v-else-if="q6State(q.num) === 'wrong' && q6Answers[q.num] === opt.key" class="fa-solid fa-xmark ml-auto text-red-400 shrink-0"></i>
+                                        </button>
+                                    </div>
+                                    <p v-if="q6State(q.num) === 'correct'" class="text-xs text-emerald-300">✅ Doğru! +2 puan</p>
+                                    <p v-else-if="q6State(q.num) === 'wrong'" class="text-xs text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> <span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Answer key -->
+                    <div v-if="q6ShowKey" class="bg-gray-900 border border-indigo-800/50 rounded-xl overflow-hidden">
+                        <div class="px-4 py-3 border-b border-gray-800 flex items-center justify-between gap-3 flex-wrap">
+                            <h3 class="text-sm font-bold text-indigo-300"><i class="fa-solid fa-key mr-1.5"></i>CEVAP ANAHTARI (50 SORU)</h3>
+                            <span class="text-[11px] text-gray-500">Bu sayfa kendini değerlendirme ve kontrol amaçlıdır.</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-gray-300 min-w-[40rem]">
+                                <thead class="bg-gray-800/70 text-gray-400 uppercase">
+                                    <tr><th class="px-3 py-2 border-b border-gray-800">Bölüm</th><th class="px-3 py-2 border-b border-gray-800">Doğru Cevaplar</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/60">
+                                    <tr v-for="sec in q6Sections" :key="'q6-key-sec-' + sec.range">
+                                        <td class="px-3 py-2 font-semibold text-gray-200 align-top whitespace-nowrap">{{ sec.title }}<br><span class="text-[10px] text-gray-500">{{ sec.range }}</span></td>
+                                        <td class="px-3 py-2 leading-relaxed">
+                                            <span v-for="q in q6QuestionsInRange(sec.start, sec.end)" :key="'q6-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-indigo-300 tabular-nums">{{ q.num }}.</b> {{ q.answer }} (<span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span>)</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -3023,6 +3418,162 @@
             hskVocabByExam[examKey] = hskVocab.filter(w => found.has(w.zh));
         });
 
+        // --- H51007 Kelime Quizi (Quiz.docx) ---
+        const H51007_WORD_QUIZ = {
+            mcq: [
+                { num: 1, zh: "承担", pinyin: "chéngdān", answer: "B", options: [{ key: "A", text: "ertelemek" }, { key: "B", text: "üstlenmek / sorumluluk almak" }, { key: "C", text: "itiraz etmek" }, { key: "D", text: "vazgeçmek" }] },
+                { num: 2, zh: "耽误", pinyin: "dānwù", answer: "A", options: [{ key: "A", text: "geciktirmek / aksatmak" }, { key: "B", text: "takdir etmek" }, { key: "C", text: "açıklamak" }, { key: "D", text: "iyileştirmek" }] },
+                { num: 3, zh: "谨慎", pinyin: "jǐnshèn", answer: "C", options: [{ key: "A", text: "aceleci" }, { key: "B", text: "kibirli" }, { key: "C", text: "dikkatli / tedbirli" }, { key: "D", text: "cömert" }] },
+                { num: 4, zh: "把握", pinyin: "bǎwò", answer: "B", options: [{ key: "A", text: "kaybetmek" }, { key: "B", text: "sıkıca tutmak / değerlendirmek" }, { key: "C", text: "reddetmek" }, { key: "D", text: "şikayet etmek" }] },
+                { num: 5, zh: "相似", pinyin: "xiāngsì", answer: "C", options: [{ key: "A", text: "tamamen zıt" }, { key: "B", text: "karmaşık" }, { key: "C", text: "benzer" }, { key: "D", text: "nadir" }] },
+                { num: 6, zh: "接触", pinyin: "jiēchù", answer: "A", options: [{ key: "A", text: "temas etmek / iletişim kurmak" }, { key: "B", text: "rekabet etmek" }, { key: "C", text: "saklanmak" }, { key: "D", text: "terk etmek" }] },
+                { num: 7, zh: "启发 / 启示", pinyin: "qǐfā / qǐshì", answer: "C", options: [{ key: "A", text: "engel" }, { key: "B", text: "pişmanlık" }, { key: "C", text: "ilham / ders" }, { key: "D", text: "tesadüf" }] },
+                { num: 8, zh: "挫折", pinyin: "cuòzhé", answer: "B", options: [{ key: "A", text: "başarı" }, { key: "B", text: "aksilik / hayal kırıklığı" }, { key: "C", text: "destek" }, { key: "D", text: "ayrıcalık" }] },
+                { num: 9, zh: "悠久", pinyin: "yōujiǔ", answer: "C", options: [{ key: "A", text: "çok yeni" }, { key: "B", text: "kısa ömürlü" }, { key: "C", text: "köklü / çok eski" }, { key: "D", text: "modern" }] },
+                { num: 10, zh: "舒适", pinyin: "shūshì", answer: "B", options: [{ key: "A", text: "rahatsız edici" }, { key: "B", text: "konforlu / rahat" }, { key: "C", text: "tehlikeli" }, { key: "D", text: "sıkıcı" }] },
+                { num: 11, zh: "期待", pinyin: "qīdài", answer: "A", options: [{ key: "A", text: "umutla beklemek" }, { key: "B", text: "korkmak" }, { key: "C", text: "pişman olmak" }, { key: "D", text: "eleştirmek" }] },
+                { num: 12, zh: "矛盾", pinyin: "máodùn", answer: "B", options: [{ key: "A", text: "uyum" }, { key: "B", text: "çelişki / anlaşmazlık" }, { key: "C", text: "alışkanlık" }, { key: "D", text: "avantaj" }] },
+                { num: 13, zh: "明确", pinyin: "míngquè", answer: "C", options: [{ key: "A", text: "belirsiz" }, { key: "B", text: "gizli" }, { key: "C", text: "net / açık" }, { key: "D", text: "geçici" }] },
+                { num: 14, zh: "规则", pinyin: "guīzé", answer: "A", options: [{ key: "A", text: "kural" }, { key: "B", text: "söylenti" }, { key: "C", text: "hayal" }, { key: "D", text: "ödül" }] },
+                { num: 15, zh: "理直气壮", pinyin: "lǐ zhí qì zhuàng", answer: "B", options: [{ key: "A", text: "çekingen ve korkak" }, { key: "B", text: "haklı olmanın verdiği özgüvenle" }, { key: "C", text: "bilmeden konuşarak" }, { key: "D", text: "aşırı sinirli" }] },
+                { num: 16, zh: "避免", pinyin: "bìmiǎn", answer: "B", options: [{ key: "A", text: "neden olmak" }, { key: "B", text: "kaçınmak / önlemek" }, { key: "C", text: "hızlandırmak" }, { key: "D", text: "kabul etmek" }] },
+                { num: 17, zh: "贷款", pinyin: "dàikuǎn", answer: "C", options: [{ key: "A", text: "tasarruf etmek" }, { key: "B", text: "yatırım yapmak" }, { key: "C", text: "kredi çekmek / borç almak" }, { key: "D", text: "bağış yapmak" }] },
+                { num: 18, zh: "投资", pinyin: "tóuzī", answer: "A", options: [{ key: "A", text: "yatırım yapmak" }, { key: "B", text: "iflas etmek" }, { key: "C", text: "vergi ödemek" }, { key: "D", text: "tüketmek" }] },
+                { num: 19, zh: "规模", pinyin: "guīmó", answer: "B", options: [{ key: "A", text: "maliyet" }, { key: "B", text: "ölçek / boyut" }, { key: "C", text: "kalite" }, { key: "D", text: "hız" }] },
+                { num: 20, zh: "刻苦", pinyin: "kèkǔ", answer: "C", options: [{ key: "A", text: "tembel" }, { key: "B", text: "dikkatsiz" }, { key: "C", text: "gayretli / çok çalışan" }, { key: "D", text: "şanslı" }] },
+                { num: 21, zh: "罚款", pinyin: "fákuǎn", answer: "B", options: [{ key: "A", text: "maaş zammı" }, { key: "B", text: "para cezası kesmek" }, { key: "C", text: "indirim yapmak" }, { key: "D", text: "borç vermek" }] },
+                { num: 22, zh: "冷静", pinyin: "lěngjìng", answer: "B", options: [{ key: "A", text: "telaşlı" }, { key: "B", text: "sakin / soğukkanlı" }, { key: "C", text: "öfkeli" }, { key: "D", text: "heyecanlı" }] },
+                { num: 23, zh: "羡慕", pinyin: "xiànmù", answer: "B", options: [{ key: "A", text: "küçümsemek" }, { key: "B", text: "kıskanmak / imrenmek" }, { key: "C", text: "affetmek" }, { key: "D", text: "unutmak" }] },
+                { num: 24, zh: "轻视", pinyin: "qīngshì", answer: "C", options: [{ key: "A", text: "saygı duymak" }, { key: "B", text: "güvenmek" }, { key: "C", text: "hafife almak / küçümsemek" }, { key: "D", text: "korumak" }] },
+                { num: 25, zh: "趋势", pinyin: "qūshì", answer: "A", options: [{ key: "A", text: "eğilim / trend" }, { key: "B", text: "engel" }, { key: "C", text: "istisna" }, { key: "D", text: "sonuç" }] },
+                { num: 26, zh: "变质", pinyin: "biànzhì", answer: "B", options: [{ key: "A", text: "gelişmek" }, { key: "B", text: "bozulmak (gıda vb.)" }, { key: "C", text: "parlamak" }, { key: "D", text: "soğumak" }] },
+                { num: 27, zh: "过敏", pinyin: "guòmǐn", answer: "B", options: [{ key: "A", text: "bağışıklık kazanmak" }, { key: "B", text: "alerji olmak" }, { key: "C", text: "iyileşmek" }, { key: "D", text: "yorulmak" }] },
+                { num: 28, zh: "偶然 / 偶尔", pinyin: "ǒu'ěr", answer: "C", options: [{ key: "A", text: "sürekli" }, { key: "B", text: "asla" }, { key: "C", text: "arada sırada / nadiren" }, { key: "D", text: "derhal" }] },
+                { num: 29, zh: "盛行", pinyin: "shèngxíng", answer: "B", options: [{ key: "A", text: "yasaklanmak" }, { key: "B", text: "yaygınlaşmak / revaçta olmak" }, { key: "C", text: "kaybolmak" }, { key: "D", text: "azalmak" }] },
+                { num: 30, zh: "绝对", pinyin: "juéduì", answer: "C", options: [{ key: "A", text: "muhtemelen" }, { key: "B", text: "kısmen" }, { key: "C", text: "kesinlikle / mutlak" }, { key: "D", text: "nadiren" }] }
+            ],
+            matchOptions: [
+                { key: "A", text: "sabırsız / tahammülsüz" },
+                { key: "B", text: "moda / trend" },
+                { key: "C", text: "iyi kalpli / nazik" },
+                { key: "D", text: "uykusuzluk çekmek" },
+                { key: "E", text: "önem vermek / ciddiye almak" },
+                { key: "F", text: "alçakgönüllü / mütevazı" },
+                { key: "G", text: "beğenerek izlemek / takdir etmek" },
+                { key: "H", text: "yorgun / bitkin" },
+                { key: "I", text: "ince / narin / zarif yapılı" },
+                { key: "J", text: "aceleci / telaşlı" }
+            ],
+            match: [
+                { num: 31, zh: "时尚", pinyin: "shíshàng", answer: "B" },
+                { num: 32, zh: "不耐烦", pinyin: "bú nàifán", answer: "A" },
+                { num: 33, zh: "善良", pinyin: "shànliáng", answer: "C" },
+                { num: 34, zh: "失眠", pinyin: "shīmián", answer: "D" },
+                { num: 35, zh: "重视", pinyin: "zhòngshì", answer: "E" },
+                { num: 36, zh: "谦虚", pinyin: "qiānxū", answer: "F" },
+                { num: 37, zh: "欣赏", pinyin: "xīnshǎng", answer: "G" },
+                { num: 38, zh: "疲劳", pinyin: "píláo", answer: "H" },
+                { num: 39, zh: "苗条", pinyin: "miáotiao", answer: "I" },
+                { num: 40, zh: "匆忙", pinyin: "cōngmáng", answer: "J" }
+            ],
+            wordBox: [
+                { zh: "掌握", pinyin: "zhǎngwò" }, { zh: "签字", pinyin: "qiānzì" },
+                { zh: "绝对", pinyin: "juéduì" }, { zh: "安慰", pinyin: "ānwèi" },
+                { zh: "熟悉", pinyin: "shúxī" }, { zh: "误会", pinyin: "wùhuì" },
+                { zh: "沟通", pinyin: "gōutōng" }, { zh: "欣赏", pinyin: "xīnshǎng" },
+                { zh: "消失", pinyin: "xiāoshī" }, { zh: "智慧", pinyin: "zhìhuì" },
+                { zh: "享受", pinyin: "xiǎngshòu" }, { zh: "诚恳", pinyin: "chéngkěn" },
+                { zh: "犹豫", pinyin: "yóuyù" }, { zh: "惭愧", pinyin: "cánkuì" },
+                { zh: "悲观", pinyin: "bēiguān" }, { zh: "障碍", pinyin: "zhàng'ài" },
+                { zh: "传播", pinyin: "chuánbō" }, { zh: "调整", pinyin: "tiáozhěng" },
+                { zh: "补充", pinyin: "bǔchōng" }, { zh: "承担", pinyin: "chéngdān" }
+            ],
+            cloze: [
+                { num: 41, before: "他在这个城市生活了十年，对这里的每条街道都非常", after: "。", answer: "熟悉" },
+                { num: 42, before: "请您先仔细看一遍合同，没有问题的话就在最后", after: "。", answer: "签字" },
+                { num: 43, before: "命运", after: "在我们自己手里，关键看你怎么努力。", answer: "掌握" },
+                { num: 44, before: "刚才你是不是", after: "我的意思了？我不是在批评你。", answer: "误会" },
+                { num: 45, before: "父母应该多花时间跟孩子", after: "，了解他们的想法。", answer: "沟通" },
+                { num: 46, before: "她今天考试没考好，心情很低落，你快去", after: "一下她吧。", answer: "安慰" },
+                { num: 47, before: "很多人把“沉默是金”看做是一种", after: "的表现。", answer: "智慧" },
+                { num: 48, before: "世界上没有", after: "完美的人，每个人都有缺点。", answer: "绝对" },
+                { num: 49, before: "我们每天匆忙赶路，却忘了", after: "沿途的美丽风景。", answer: "欣赏" },
+                { num: 50, before: "随着时间的流逝，童年时的梦想慢慢", after: "了。", answer: "消失" },
+                { num: 51, before: "周末下午，泡一壶好茶，坐在窗前", after: "阳光，真舒服。 (Hafta sonu öğleden sonra güzel bir çay demleyip pencere önünde güneşin tadını çıkarmak gerçekten çok rahat.)", answer: "享受" },
+                { num: 52, before: "他的态度非常", after: "，主动向大家承认了自己的错误。", answer: "诚恳" },
+                { num: 53, before: "遇到好机会的时候不要", after: "，应该勇敢地去抓住它。", answer: "犹豫" },
+                { num: 54, before: "我没有帮上你的忙，心里感到非常", after: "。", answer: "惭愧" },
+                { num: 55, before: "面对困难和挫折时，我们不要", after: "失望，要保持信心。", answer: "悲观" },
+                { num: 56, before: "河流在前进的过程中，会遇到各种各样的", after: "。", answer: "障碍" },
+                { num: 57, before: "中国很早以前就把茶种以及各种茶技术", after: "到了国外。", answer: "传播" },
+                { num: 58, before: "教授建议我把这篇文章的结构再", after: "一下。", answer: "调整" },
+                { num: 59, before: "这份报告的数据还不够全面，我们需要再", after: "一些。", answer: "补充" },
+                { num: 60, before: "作为团队的负责人，他愿意", after: "这次项目的全部责任。", answer: "承担" }
+            ]
+        };
+
+        // --- H51006 Kelime Quizi (6Quiz.docx) ---
+        const H51006_QUIZ = {
+            sections: [
+                { title: "Bölüm 1 – Kelime Anlamı", range: "1–15", start: 1, end: 15, desc: "Çince kelimenin doğru Türkçe karşılığını seçiniz." },
+                { title: "Bölüm 2 – Cümlede Doğru Kelimeyi Bulma", range: "16–30", start: 16, end: 30, desc: "Boşluğa anlam ve dil bilgisi bakımından en uygun kelimeyi seçiniz." },
+                { title: "Bölüm 3 – Anlamı En Yakın İfadeyi Seçme", range: "31–40", start: 31, end: 40, desc: "Kalın anlamdaki kelime veya ifadenin anlamına en yakın seçeneği bulunuz." },
+                { title: "Bölüm 4 – İleri Düzey Kelime Kullanımı", range: "41–50", start: 41, end: 50, desc: "Cümledeki boşluğu tamamlayan en uygun seçeneği işaretleyiniz." }
+            ],
+            questions: [
+                { num: 1, before: "", focus: "犹豫", after: "", answer: "A", options: [{ key: "A", text: "Tereddüt etmek" }, { key: "B", text: "Affetmek" }, { key: "C", text: "Takdir etmek" }, { key: "D", text: "İtiraz etmek" }] },
+                { num: 2, before: "", focus: "未必", after: "", answer: "B", options: [{ key: "A", text: "Kesinlikle" }, { key: "B", text: "Mutlaka değil" }, { key: "C", text: "Neredeyse" }, { key: "D", text: "Sonunda" }] },
+                { num: 3, before: "", focus: "佩服", after: "", answer: "C", options: [{ key: "A", text: "Kıskanmak" }, { key: "B", text: "Eleştirmek" }, { key: "C", text: "Hayran olmak, takdir etmek" }, { key: "D", text: "Affetmek" }] },
+                { num: 4, before: "", focus: "惭愧", after: "", answer: "B", options: [{ key: "A", text: "Gururlu olmak" }, { key: "B", text: "Mahcup olmak" }, { key: "C", text: "Kararsız kalmak" }, { key: "D", text: "Şaşırmak" }] },
+                { num: 5, before: "", focus: "委屈", after: "", answer: "A", options: [{ key: "A", text: "Haksızlığa uğramış hissetmek" }, { key: "B", text: "Mutlu olmak" }, { key: "C", text: "Endişelenmek" }, { key: "D", text: "Heyecanlanmak" }] },
+                { num: 6, before: "", focus: "内涵", after: "", answer: "B", options: [{ key: "A", text: "Dış görünüş" }, { key: "B", text: "İçerik ve derin anlam" }, { key: "C", text: "Gelenek" }, { key: "D", text: "Alışkanlık" }] },
+                { num: 7, before: "", focus: "依托", after: "", answer: "C", options: [{ key: "A", text: "Reddetmek" }, { key: "B", text: "Taklit etmek" }, { key: "C", text: "Dayanmak, temel almak" }, { key: "D", text: "Vazgeçmek" }] },
+                { num: 8, before: "", focus: "载体", after: "", answer: "A", options: [{ key: "A", text: "Taşıyıcı, araç" }, { key: "B", text: "Sonuç" }, { key: "C", text: "Amaç" }, { key: "D", text: "Yöntem" }] },
+                { num: 9, before: "", focus: "主观", after: "", answer: "B", options: [{ key: "A", text: "Nesnel" }, { key: "B", text: "Öznel" }, { key: "C", text: "Tarafsız" }, { key: "D", text: "Kesin" }] },
+                { num: 10, before: "", focus: "客观", after: "", answer: "C", options: [{ key: "A", text: "Öznel" }, { key: "B", text: "Kişisel" }, { key: "C", text: "Nesnel" }, { key: "D", text: "Duygusal" }] },
+                { num: 11, before: "", focus: "告捷", after: "", answer: "B", options: [{ key: "A", text: "Başarısız olmak" }, { key: "B", text: "Zafer kazanmak, başarı elde etmek" }, { key: "C", text: "Tereddüt etmek" }, { key: "D", text: "Yarışmaya katılmak" }] },
+                { num: 12, before: "", focus: "兼营", after: "", answer: "C", options: [{ key: "A", text: "Bir işi bırakmak" }, { key: "B", text: "Bir işi devretmek" }, { key: "C", text: "Ek olarak başka bir iş yürütmek" }, { key: "D", text: "Bir işi kapatmak" }] },
+                { num: 13, before: "", focus: "完好无损", after: "", answer: "B", options: [{ key: "A", text: "Tamamen değişmiş" }, { key: "B", text: "Zarar görmemiş, sapasağlam" }, { key: "C", text: "Eksik ve kusurlu" }, { key: "D", text: "Yeniden yapılmış" }] },
+                { num: 14, before: "", focus: "心灰意冷", after: "", answer: "C", options: [{ key: "A", text: "Çok mutlu olmak" }, { key: "B", text: "Öfkelenmek" }, { key: "C", text: "Umudunu yitirmek, hayal kırıklığına uğramak" }, { key: "D", text: "Kararsız kalmak" }] },
+                { num: 15, before: "", focus: "花枝招展", after: "", answer: "B", options: [{ key: "A", text: "Sade ve gösterişsiz" }, { key: "B", text: "Gösterişli ve süslü püslü" }, { key: "C", text: "Dağınık ve özensiz" }, { key: "D", text: "Sessiz ve sakin" }] },
+                { num: 16, before: "他虽然很生气，但是还是选择了", focus: "________", after: "对方的错误。", blank: true, answer: "A", options: [{ key: "A", text: "原谅" }, { key: "B", text: "否定" }, { key: "C", text: "改造" }, { key: "D", text: "追寻" }] },
+                { num: 17, before: "", focus: "________", after: "天气不好，我们也要按计划出发。", blank: true, answer: "B", options: [{ key: "A", text: "未必" }, { key: "B", text: "哪怕" }, { key: "C", text: "总算" }, { key: "D", text: "幸亏" }] },
+                { num: 18, before: "经过多年的努力，他", focus: "________", after: "实现了自己的梦想。", blank: true, answer: "C", options: [{ key: "A", text: "偶然" }, { key: "B", text: "格外" }, { key: "C", text: "总算" }, { key: "D", text: "连忙" }] },
+                { num: 19, before: "这项工作需要大家共同努力，才能", focus: "________", after: "进行下去。", blank: true, answer: "B", options: [{ key: "A", text: "给予" }, { key: "B", text: "持续" }, { key: "C", text: "依托" }, { key: "D", text: "坚持" }] },
+                { num: 20, before: "这件事情不能只从", focus: "________", after: "的角度来看，还应该考虑实际情况。", blank: true, answer: "A", options: [{ key: "A", text: "主观" }, { key: "B", text: "就地" }, { key: "C", text: "持续" }, { key: "D", text: "抽象" }] },
+                { num: 21, before: "这家公司除了经营餐饮以外，还", focus: "________", after: "旅游业务。", blank: true, answer: "B", options: [{ key: "A", text: "告捷" }, { key: "B", text: "兼营" }, { key: "C", text: "犹豫" }, { key: "D", text: "再生" }] },
+                { num: 22, before: "这些资料可以作为研究当地历史文化的重要", focus: "________", after: "。", blank: true, answer: "A", options: [{ key: "A", text: "载体" }, { key: "B", text: "前途" }, { key: "C", text: "剪影" }, { key: "D", text: "志愿" }] },
+                { num: 23, before: "他对这个问题有自己独特的看法，分析得非常", focus: "________", after: "。", blank: true, answer: "B", options: [{ key: "A", text: "可靠" }, { key: "B", text: "客观" }, { key: "C", text: "突出" }, { key: "D", text: "充实" }] },
+                { num: 24, before: "这座古建筑保存得非常好，几百年后仍然", focus: "________", after: "。", blank: true, answer: "B", options: [{ key: "A", text: "心不在焉" }, { key: "B", text: "完好无损" }, { key: "C", text: "花枝招展" }, { key: "D", text: "心灰意冷" }] },
+                { num: 25, before: "我们应该", focus: "________", after: "当地的自然资源，发展特色产业。", blank: true, answer: "A", options: [{ key: "A", text: "依托" }, { key: "B", text: "否定" }, { key: "C", text: "犹豫" }, { key: "D", text: "原谅" }] },
+                { num: 26, before: "他听说比赛获得了第一名，", focus: "________", after: "跑回家告诉父母。", blank: true, answer: "B", options: [{ key: "A", text: "偶然" }, { key: "B", text: "连忙" }, { key: "C", text: "未必" }, { key: "D", text: "分别" }] },
+                { num: 27, before: "经过几个月的努力，这项研究终于", focus: "________", after: "。", blank: true, answer: "B", options: [{ key: "A", text: "内涵" }, { key: "B", text: "告捷" }, { key: "C", text: "好奇心" }, { key: "D", text: "惭愧" }] },
+                { num: 28, before: "这个理论比较", focus: "________", after: "，初学者不容易理解。", blank: true, answer: "A", options: [{ key: "A", text: "抽象" }, { key: "B", text: "可靠" }, { key: "C", text: "顺手" }, { key: "D", text: "杰出" }] },
+                { num: 29, before: "保护环境不仅是政府的责任，也需要每个人的", focus: "________", after: "。", blank: true, answer: "C", options: [{ key: "A", text: "前途" }, { key: "B", text: "志愿" }, { key: "C", text: "坚持" }, { key: "D", text: "内涵" }] },
+                { num: 30, before: "他做事总是三心二意，开会的时候也经常", focus: "________", after: "。", blank: true, answer: "A", options: [{ key: "A", text: "心不在焉" }, { key: "B", text: "完好无损" }, { key: "C", text: "花枝招展" }, { key: "D", text: "心灰意冷" }] },
+                { num: 31, before: "这个结果", focus: "未必", after: "是正确的。", answer: "B", options: [{ key: "A", text: "一定" }, { key: "B", text: "不一定" }, { key: "C", text: "肯定" }, { key: "D", text: "完全" }] },
+                { num: 32, before: "", focus: "幸亏", after: "你及时提醒我，否则我就忘记了。", answer: "C", options: [{ key: "A", text: "因为" }, { key: "B", text: "结果" }, { key: "C", text: "多亏" }, { key: "D", text: "虽然" }] },
+                { num: 33, before: "他对自己的错误感到非常", focus: "惭愧", after: "。", answer: "A", options: [{ key: "A", text: "感到不好意思" }, { key: "B", text: "感到骄傲" }, { key: "C", text: "感到兴奋" }, { key: "D", text: "感到满意" }] },
+                { num: 34, before: "这个地方的自然环境和人文", focus: "内涵", after: "都很丰富。", answer: "B", options: [{ key: "A", text: "外表" }, { key: "B", text: "深层意义和内容" }, { key: "C", text: "地理位置" }, { key: "D", text: "经济条件" }] },
+                { num: 35, before: "这件事情应该从", focus: "客观", after: "的角度进行分析。", answer: "C", options: [{ key: "A", text: "个人的" }, { key: "B", text: "感情上的" }, { key: "C", text: "实际而不带个人偏见的" }, { key: "D", text: "想象出来的" }] },
+                { num: 36, before: "他终于摆脱了困境，重新燃起了希望，不再", focus: "心灰意冷", after: "。", answer: "A", options: [{ key: "A", text: "失去信心" }, { key: "B", text: "充满希望" }, { key: "C", text: "感到委屈" }, { key: "D", text: "犹豫不决" }] },
+                { num: 37, before: "这些传统文化需要通过不同的", focus: "载体", after: "传播。", answer: "A", options: [{ key: "A", text: "传播工具或媒介" }, { key: "B", text: "文化内容" }, { key: "C", text: "个人观点" }, { key: "D", text: "历史人物" }] },
+                { num: 38, before: "这项技术能够使废旧材料得到", focus: "再生", after: "。", answer: "B", options: [{ key: "A", text: "被彻底丢弃" }, { key: "B", text: "重新利用或生成" }, { key: "C", text: "被否定" }, { key: "D", text: "被破坏" }] },
+                { num: 39, before: "这个方案的优点十分", focus: "突出", after: "。", answer: "B", options: [{ key: "A", text: "不明显" }, { key: "B", text: "非常明显" }, { key: "C", text: "不可靠" }, { key: "D", text: "很复杂" }] },
+                { num: 40, before: "她穿着一身漂亮的衣服，打扮得", focus: "花枝招展", after: "。", answer: "C", options: [{ key: "A", text: "非常朴素" }, { key: "B", text: "非常整洁" }, { key: "C", text: "十分艳丽、华丽" }, { key: "D", text: "非常随便" }] },
+                { num: 41, before: "研究历史问题时，我们既要重视主观因素，也不能忽视", focus: "________", after: "因素。", blank: true, answer: "A", options: [{ key: "A", text: "客观" }, { key: "B", text: "犹豫" }, { key: "C", text: "志愿" }, { key: "D", text: "委屈" }] },
+                { num: 42, before: "他在做决定之前考虑了很久，一直没有下定决心，显得十分", focus: "________", after: "。", blank: true, answer: "B", options: [{ key: "A", text: "杰出" }, { key: "B", text: "犹豫" }, { key: "C", text: "可靠" }, { key: "D", text: "充实" }] },
+                { num: 43, before: "这种植物具有很强的适应能力，即使在恶劣的环境中也能", focus: "________", after: "下来。", blank: true, answer: "A", options: [{ key: "A", text: "生存" }, { key: "B", text: "告捷" }, { key: "C", text: "订户" }, { key: "D", text: "否定" }] },
+                { num: 44, before: "为了保护历史建筑，当地政府对老城区进行了全面", focus: "________", after: "。", blank: true, answer: "A", options: [{ key: "A", text: "改造" }, { key: "B", text: "原谅" }, { key: "C", text: "追寻" }, { key: "D", text: "佩服" }] },
+                { num: 45, before: "这本杂志拥有大量固定", focus: "________", after: "，因此发行量一直很稳定。", blank: true, answer: "B", options: [{ key: "A", text: "载体" }, { key: "B", text: "订户" }, { key: "C", text: "民风" }, { key: "D", text: "内涵" }] },
+                { num: 46, before: "我们应该尽可能", focus: "________", after: "地利用现有资源，避免浪费。", blank: true, answer: "A", options: [{ key: "A", text: "就地" }, { key: "B", text: "偶然" }, { key: "C", text: "连忙" }, { key: "D", text: "格外" }] },
+                { num: 47, before: "这项政策已经", focus: "________", after: "实施了三年，取得了明显的效果。", blank: true, answer: "A", options: [{ key: "A", text: "持续" }, { key: "B", text: "顺手" }, { key: "C", text: "未必" }, { key: "D", text: "分别" }] },
+                { num: 48, before: "这位科学家在人工智能领域做出了", focus: "________", after: "的贡献。", blank: true, answer: "B", options: [{ key: "A", text: "委屈" }, { key: "B", text: "杰出" }, { key: "C", text: "主观" }, { key: "D", text: "抽象" }] },
+                { num: 49, before: "他不仅有丰富的理论知识，而且具有很强的实践能力，因此大家都很", focus: "________", after: "他。", blank: true, answer: "A", options: [{ key: "A", text: "佩服" }, { key: "B", text: "否定" }, { key: "C", text: "犹豫" }, { key: "D", text: "原谅" }] },
+                { num: 50, before: "无论遇到什么困难，我们都应该", focus: "________", after: "自己的目标。", blank: true, answer: "B", options: [{ key: "A", text: "否定" }, { key: "B", text: "坚持" }, { key: "C", text: "惭愧" }, { key: "D", text: "兼营" }] }
+            ]
+        };
+
         createApp({
             data() {
                 return {
@@ -3035,6 +3586,9 @@
                     audioRate: 1,
                     showSidebar: true,
                     activeSection: 'listening',
+                    quizChoice: '',
+                    infoVizeOpen: true,
+                    infoFinalOpen: true,
                     paletteActive: null,
                     showSummary: false,
                     userAnswers: {},
@@ -3097,7 +3651,15 @@
                     vocabWrongTr: null,
                     vocabWrongIds: [],
                     vocabRoundMistakes: 0,
-                    vocabLearned: {}
+                    vocabLearned: {},
+                    // --- H51007 Kelime Quizi ---
+                    hqAnswers: {},
+                    hqChecked: {},
+                    hqShowKey: false,
+                    // --- H51006 Kelime Quizi ---
+                    q6Answers: {},
+                    q6Checked: {},
+                    q6ShowKey: false
                 }
             },
             computed: {
@@ -3265,6 +3827,46 @@
                     const map = {};
                     this.vocabQueue.forEach(w => { map[w.zh] = w; });
                     return this.vocabRightOrder.map(zh => map[zh]).filter(Boolean);
+                },
+                // --- H51007 Kelime Quizi ---
+                hqMcq() { return H51007_WORD_QUIZ.mcq; },
+                hqMatch() { return H51007_WORD_QUIZ.match; },
+                hqMatchOptions() { return H51007_WORD_QUIZ.matchOptions; },
+                hqCloze() { return H51007_WORD_QUIZ.cloze; },
+                hqWordBox() { return H51007_WORD_QUIZ.wordBox; },
+                hqAllQuestions() {
+                    return this.hqMcq.concat(this.hqMatch, this.hqCloze);
+                },
+                hqAnsweredCount() {
+                    return this.hqAllQuestions.filter(q => this.hqHasAnswer(q.num)).length;
+                },
+                hqCheckedAny() {
+                    return Object.keys(this.hqChecked).some(k => !!this.hqChecked[k]);
+                },
+                hqCorrectCount() {
+                    return this.hqAllQuestions.filter(q => this.hqIsCheckedCorrect(q.num)).length;
+                },
+                hqScore() {
+                    let score = 0;
+                    this.hqMcq.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 2; });
+                    this.hqMatch.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 1; });
+                    this.hqCloze.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 1.5; });
+                    return Number(score.toFixed(1));
+                },
+                // --- H51006 Kelime Quizi ---
+                q6Sections() { return H51006_QUIZ.sections; },
+                q6Questions() { return H51006_QUIZ.questions; },
+                q6AnsweredCount() {
+                    return this.q6Questions.filter(q => this.q6HasAnswer(q.num)).length;
+                },
+                q6CheckedAny() {
+                    return Object.keys(this.q6Checked).some(k => !!this.q6Checked[k]);
+                },
+                q6CorrectCount() {
+                    return this.q6Questions.filter(q => this.q6IsCheckedCorrect(q.num)).length;
+                },
+                q6Score() {
+                    return this.q6CorrectCount * 2;
                 }
             },
             mounted() {
@@ -3279,6 +3881,22 @@
                 }
                 try { this.memoryAutoShuffleOptions = localStorage.getItem('hsk5_memory_autoshuffle_opts') === '1'; } catch (e) {}
                 this.loadVocabState();
+                try {
+                    const saved = JSON.parse(localStorage.getItem('hsk5_h51007_wordquiz_v1') || '{}');
+                    this.hqAnswers = saved.answers || {};
+                    this.hqChecked = saved.checked || {};
+                } catch (e) {
+                    this.hqAnswers = {};
+                    this.hqChecked = {};
+                }
+                try {
+                    const saved6 = JSON.parse(localStorage.getItem('hsk5_h51006_wordquiz_v1') || '{}');
+                    this.q6Answers = saved6.answers || {};
+                    this.q6Checked = saved6.checked || {};
+                } catch (e) {
+                    this.q6Answers = {};
+                    this.q6Checked = {};
+                }
                 this.buildMemoryPool();
                 this.rebuildMemoryDeck();
                 this.startVocabRound();
@@ -3300,6 +3918,11 @@
                         localStorage.setItem(`hsk5_${this.selectedExamKey}_submittedSections`, JSON.stringify(newVal));
                     }
                 },
+                activeSection(section) {
+                    if (section !== 'quiz51006' && section !== 'quiz51007' && this.quizChoice) {
+                        this.quizChoice = '';
+                    }
+                },
                 memoryProgress: {
                     deep: true,
                     handler(newVal) {
@@ -3316,6 +3939,30 @@
                     deep: true,
                     handler(newVal) {
                         localStorage.setItem('hsk5_vocab_learned_v2', JSON.stringify(newVal));
+                    }
+                },
+                hqAnswers: {
+                    deep: true,
+                    handler(newVal) {
+                        try { localStorage.setItem('hsk5_h51007_wordquiz_v1', JSON.stringify({ answers: newVal, checked: this.hqChecked })); } catch (e) {}
+                    }
+                },
+                hqChecked: {
+                    deep: true,
+                    handler(newVal) {
+                        try { localStorage.setItem('hsk5_h51007_wordquiz_v1', JSON.stringify({ answers: this.hqAnswers, checked: newVal })); } catch (e) {}
+                    }
+                },
+                q6Answers: {
+                    deep: true,
+                    handler(newVal) {
+                        try { localStorage.setItem('hsk5_h51006_wordquiz_v1', JSON.stringify({ answers: newVal, checked: this.q6Checked })); } catch (e) {}
+                    }
+                },
+                q6Checked: {
+                    deep: true,
+                    handler(newVal) {
+                        try { localStorage.setItem('hsk5_h51006_wordquiz_v1', JSON.stringify({ answers: this.q6Answers, checked: newVal })); } catch (e) {}
                     }
                 }
             },
@@ -3360,9 +4007,17 @@
                     this.vocabCategory = 'all';
                     this.vocabSearch = '';
                     this.vocabOnlyRemaining = false;
+                    this.quizChoice = '';
+                    if (this.activeSection === 'quiz51006' || this.activeSection === 'quiz51007') {
+                        this.activeSection = 'listening';
+                    }
                     this.loadExamState(this.selectedExamKey);
                     this.loadVocabState();
                     this.startVocabRound();
+                },
+                changeQuiz() {
+                    if (!this.quizChoice) return;
+                    this.selectSection(this.quizChoice);
                 },
                 loadExamState(examKey) {
                     const savedAnswers = localStorage.getItem(`hsk5_${examKey}_userAnswers`);
@@ -3477,8 +4132,129 @@
                     const wrong = this.getGradableQuestions(section).filter(n => !this.isQuestionCorrect(n));
                     return wrong.length > 0 ? wrong.join('-') : 'None';
                 },
+                // --- Ortak yardımcı: Çince karakter algılama ---
+                hasChinese(value) {
+                    return /[\u3400-\u9fff\uf900-\ufaff]/i.test(String(value == null ? '' : value));
+                },
+                // --- H51007 Kelime Quizi ---
+                hqNormalize(value) {
+                    return String(value == null ? '' : value).trim().replace(/\s+/g, '');
+                },
+                hqHasAnswer(num) {
+                    const value = this.hqAnswers[num];
+                    return value !== undefined && value !== null && String(value).trim() !== '';
+                },
+                hqQuestion(num) {
+                    return this.hqAllQuestions.find(q => q.num === Number(num));
+                },
+                hqIsCorrect(num) {
+                    const q = this.hqQuestion(num);
+                    if (!q || !this.hqHasAnswer(num)) return false;
+                    return this.hqNormalize(this.hqAnswers[num]) === this.hqNormalize(q.answer);
+                },
+                hqIsCheckedCorrect(num) {
+                    return !!this.hqChecked[num] && this.hqIsCorrect(num);
+                },
+                hqState(num) {
+                    if (!this.hqChecked[num]) return '';
+                    return this.hqIsCorrect(num) ? 'correct' : 'wrong';
+                },
+                hqSetAnswer(num, value) {
+                    this.hqAnswers[num] = String(value == null ? '' : value).trim();
+                    this.hqChecked[num] = false;
+                },
+                hqCheck(num) {
+                    this.hqChecked[num] = true;
+                },
+                hqCheckAll() {
+                    this.hqAllQuestions.forEach(q => { this.hqChecked[q.num] = true; });
+                },
+                hqToggleKey() {
+                    this.hqShowKey = !this.hqShowKey;
+                },
+                hqReset() {
+                    this.hqAnswers = {};
+                    this.hqChecked = {};
+                    this.hqShowKey = false;
+                },
+                hqSectionScore(part) {
+                    let score = 0;
+                    if (part === 1) this.hqMcq.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 2; });
+                    if (part === 2) this.hqMatch.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 1; });
+                    if (part === 3) this.hqCloze.forEach(q => { if (this.hqIsCheckedCorrect(q.num)) score += 1.5; });
+                    return Number(score.toFixed(1));
+                },
+                hqCorrectAnswer(num) {
+                    const q = this.hqQuestion(num);
+                    return q ? q.answer : '—';
+                },
+                hqOptionText(q, key) {
+                    const opt = (q.options || []).find(o => o.key === key);
+                    return opt ? opt.text : '';
+                },
+                hqMatchOptionText(key) {
+                    const opt = this.hqMatchOptions.find(o => o.key === key);
+                    return opt ? opt.text : '';
+                },
+                // --- H51006 Kelime Quizi ---
+                q6HasAnswer(num) {
+                    const value = this.q6Answers[num];
+                    return value !== undefined && value !== null && String(value).trim() !== '';
+                },
+                q6Question(num) {
+                    return this.q6Questions.find(q => q.num === Number(num));
+                },
+                q6IsCorrect(num) {
+                    const q = this.q6Question(num);
+                    if (!q || !this.q6HasAnswer(num)) return false;
+                    return String(this.q6Answers[num]).trim().toUpperCase() === q.answer;
+                },
+                q6IsCheckedCorrect(num) {
+                    return !!this.q6Checked[num] && this.q6IsCorrect(num);
+                },
+                q6State(num) {
+                    if (!this.q6Checked[num]) return '';
+                    return this.q6IsCorrect(num) ? 'correct' : 'wrong';
+                },
+                q6SetAnswer(num, value) {
+                    this.q6Answers[num] = String(value == null ? '' : value).trim().toUpperCase();
+                    this.q6Checked[num] = false;
+                },
+                q6Check(num) {
+                    this.q6Checked[num] = true;
+                },
+                q6CheckAll() {
+                    this.q6Questions.forEach(q => { this.q6Checked[q.num] = true; });
+                },
+                q6ToggleKey() {
+                    this.q6ShowKey = !this.q6ShowKey;
+                },
+                q6Reset() {
+                    this.q6Answers = {};
+                    this.q6Checked = {};
+                    this.q6ShowKey = false;
+                },
+                q6QuestionsInRange(start, end) {
+                    return this.q6Questions.filter(q => q.num >= start && q.num <= end);
+                },
+                q6SectionScore(start, end) {
+                    let score = 0;
+                    this.q6Questions.forEach(q => {
+                        if (q.num >= start && q.num <= end && this.q6IsCheckedCorrect(q.num)) score += 2;
+                    });
+                    return score;
+                },
+                q6CorrectAnswer(num) {
+                    const q = this.q6Question(num);
+                    return q ? q.answer : '—';
+                },
+                q6OptionText(q, key) {
+                    const opt = (q.options || []).find(o => o.key === key);
+                    return opt ? opt.text : '';
+                },
                 selectSection(section) {
                     this.activeSection = section;
+                    if (section !== 'quiz51006' && section !== 'quiz51007') this.quizChoice = '';
                     if (section === 'vocab') {
                         if (!this.vocabQueue || !this.vocabQueue.length) {
                             try { this.startVocabRound(); } catch (e) {}
