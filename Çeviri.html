@@ -2192,6 +2192,11 @@ td.zh,
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
+details.ex-sec > summary.ex-head { cursor: pointer; list-style: none; }
+details.ex-sec > summary.ex-head::-webkit-details-marker { display: none; }
+details.ex-sec > summary.ex-head::after { content: '▾'; color: var(--muted); font-size: 1rem; flex: none; transition: transform .2s ease; }
+details.ex-sec:not([open]) > summary.ex-head::after { transform: rotate(-90deg); }
+details.ex-sec:not([open]) > summary.ex-head { border-bottom: 0; }
 .ex-head {
   display: flex;
   align-items: center;
@@ -2638,6 +2643,8 @@ body.hide-turkish #karsilastirma .kc-e-l { display: none !important; }
 body.hide-turkish #baglaclar .connector-tr { display: none !important; }
 body.hide-turkish .ml-mean { display: none !important; }
 body.hide-turkish .p-ref { display: none !important; }
+body.hide-turkish .pair.en-show .en,
+body.hide-turkish .p-ref.show { display: block !important; }
 body.hide-turkish .module-subtitle { display: none; }
 
 /* ---------- duyarlı ---------- */
@@ -2852,6 +2859,8 @@ body.hide-turkish .module-subtitle { display: none; }
 <div class="nav-group-label">Sınav</div>
 <a href="#sinav" data-module="sinav" data-search="ara sınav bilgileri sınav puan formatı"><span class="nav-num">🎓</span><span class="nav-body"><b>Ara Sınav Bilgileri</b><small>Format ve puan dağılımı</small></span><span class="nav-dot"></span></a>
 <a href="#practice" data-module="practice" data-search="ara sınav pratiği pratik cümle çevirisi kelime bağlaç alıştırma"><span class="nav-num">🎯</span><span class="nav-body"><b>Ara Sınav Pratiği</b><small>Cümle, kelime ve bağlaç</small></span><span class="nav-dot"></span></a>
+<a href="#final-bilgi" data-module="final-bilgi" data-search="final sınav bilgileri c9 c12 c13 c14 c15 puan"><span class="nav-num">🏁</span><span class="nav-body"><b>Final Sınav Bilgileri</b><small>Kapsam, metinler ve puanlama</small></span><span class="nav-dot"></span></a>
+<a href="#final-practice" data-module="final-practice" data-search="final sınav pratiği cümle kelime bağlaç"><span class="nav-num">📝</span><span class="nav-body"><b>Final Sınav Pratiği</b><small>C9, C12–C15 alıştırmaları</small></span><span class="nav-dot"></span></a>
 <a href="#karsilastirma" data-module="karsilastirma" data-search="metin karşılaştırması düzeltilmiş çeviri eda notları"><span class="nav-num">译</span><span class="nav-body"><b>Metin Karşılaştırması</b><small>Düzeltilmiş çeviriler</small></span><span class="nav-dot"></span></a>
 <a href="#baglaclar" data-module="baglaclar" data-search="bağlaçlı cümleler connector"><span class="nav-num">🔗</span><span class="nav-body"><b>Bağlaçlı Cümleler</b><small>Bağlaç içeren cümleler</small></span><span class="nav-dot"></span></a>
 <a href="#edabc" data-module="edabc" data-search="eda bc çeviri"><span class="nav-num">译</span><span class="nav-body"><b>Eda BC</b><small>Eda'nın çevirileri</small></span><span class="nav-dot"></span></a>
@@ -3022,30 +3031,106 @@ body.hide-turkish .module-subtitle { display: none; }
 <section class="mod" id="practice">
 <h2>Sınav Pratiği / 考试练习</h2>
 <p class="sub">Hocanın sınav formatına göre üç bölüm. Grup sekmeleriyle ilerle, kutuları doldurup <b>Kontrol</b> ile anahtar kelimeleri karşılaştır.</p>
-<div class="ex-sec">
-<header class="ex-head">
+<details class="ex-sec" open>
+<summary class="ex-head">
 <span class="ex-num">A</span>
 <div class="ex-ht"><h3>Cümle Çevirisi</h3><p>10 grup · C1–C8 metinlerinden dengeli cümleler</p></div>
 <span class="ex-tag">40 puan</span>
-</header>
+</summary>
 <div class="ex-body"><div id="pr-sent"></div></div>
-</div>
-<div class="ex-sec">
-<header class="ex-head">
+</details>
+<details class="ex-sec" open>
+<summary class="ex-head">
 <span class="ex-num">B</span>
 <div class="ex-ht"><h3>Kelime Soruları</h3><p>28 grup × 5 kelime · toplam 140 kelime</p></div>
 <span class="ex-tag">10 puan</span>
-</header>
+</summary>
 <div class="ex-body"><div id="pr-word"></div></div>
-</div>
-<div class="ex-sec">
-<header class="ex-head">
+</details>
+<details class="ex-sec" open>
+<summary class="ex-head">
 <span class="ex-num">D</span>
 <div class="ex-ht"><h3>Bağlaçlı Cümle Çevirisi</h3><p>C1–C8 · her metnin bağlaç içeren cümleleri</p></div>
 <span class="ex-tag">Pratik</span>
-</header>
+</summary>
 <div class="ex-body"><div id="pr-conn"></div></div>
+</details>
+</section>
+
+<section class="mod" id="final-bilgi">
+<h2>Final Sınav Bilgileri</h2>
+<p class="sub">Final sınavı formatı, kapsamı ve puanlama notları</p>
+<div class="card exam">
+<div class="ct">1. Metin Cümleleri Çevirisi <span class="tag">40 Puan</span></div>
+<p style="font-size: 1.1rem; margin-bottom: 8px;"><strong>Ara sınavdaki içerik aynen devam eder:</strong> her metinden birer cümle gelecektir.</p>
+<p class="sub" style="margin-bottom:0; color: var(--hl);">📌 <em>Not: Bütün metinleri bilmen gerek ki bağlamına uygun çevirebilesin.</em></p>
 </div>
+<div class="card exam">
+<div class="ct">2. Kelime Soruları <span class="tag">10 Puan</span></div>
+<p style="font-size: 1.1rem;"><strong>5 tane kelime sorusu (Çince-Türkçe yazım).</strong></p>
+</div>
+<div class="card exam">
+<div class="ct">3. Tam Metin Çevirisi <span class="tag">50 Puan</span></div>
+<p style="font-size: 1.1rem; margin-bottom: 8px;"><strong>İşlemediğimiz tam bir metnin Türkçeye çevirisi.</strong></p>
+<p class="sub" style="margin-bottom:0;">(Uzunluğu derste işlediklerimiz gibi olacaktır.)</p>
+</div>
+<div class="card exam">
+<div class="ct">Final Sınavında Çıkacak Metinler <span class="tag">Kapsam</span></div>
+<p style="font-size: 1.05rem; margin-bottom: 10px;"><strong>Sınavda çıkacak metinler şunlardır:</strong></p>
+<ul style="margin:0 0 0 18px; line-height:1.9;">
+  <li><b>C9</b> — 自谦和惊人（拙作）</li>
+  <li><b>C12</b> — 初为妻子的时候</li>
+  <li><b>C13</b> — 骑车游中国的老人</li>
+  <li><b>C14</b> — 爸妈，请相信我一次</li>
+  <li><b>C15</b> — 人情和关系 · 内外有别</li>
+</ul>
+<p class="sub" style="margin-top:10px; margin-bottom:0;"><b>Kelimeler de sadece bu metinlerden gelecektir.</b></p>
+</div>
+<div class="card" style="border-left: 4px solid var(--ac);">
+<div class="ct" style="color: var(--ac);">⚠️ Önemli Hatırlatma</div>
+<p style="font-size: 1.05rem; margin-bottom:0;">Sınavda <strong>okuyamadığı her bir Türkçe için 1 puan kırılacaktır.</strong> Bu yüzden çevirini hem anlam hem okunabilir Türkçe açısından kontrol et.</p>
+</div>
+</section>
+
+<section class="mod" id="final-practice">
+<h2>Final Sınav Pratiği / 期末考试练习</h2>
+<p class="sub">Ara sınav pratiğiyle aynı yapı; kapsam <b>C9, C12–C15</b>. Grup sekmeleriyle ilerle, kutuları doldurup <b>Kontrol</b> ile anahtar kelimeleri karşılaştır.</p>
+
+<details class="ex-sec" open>
+  <summary class="ex-head" style="cursor:pointer; list-style:none;">
+    <span class="ex-num">A</span>
+    <div class="ex-ht"><h3>Cümle Çevirisi</h3><p>5 grup · C9, C12–C15 metinlerinden seçilmiş cümleler</p></div>
+    <span class="ex-tag">40 puan</span>
+  </summary>
+  <div class="ex-body"><div id="fp-sent"></div></div>
+</details>
+
+<details class="ex-sec" open>
+  <summary class="ex-head" style="cursor:pointer; list-style:none;">
+    <span class="ex-num">B1</span>
+    <div class="ex-ht"><h3>Kelime Soruları · İşaretlenen Kelimeler</h3><p>İşaretlenen Kelimeler bölümü · C9: 17, C12: 20, C13: 14, C14: 9, C15: 29 = 89 kelime</p></div>
+    <span class="ex-tag">10 puan</span>
+  </summary>
+  <div class="ex-body"><div id="fp-marked"></div></div>
+</details>
+
+<details class="ex-sec" open>
+  <summary class="ex-head" style="cursor:pointer; list-style:none;">
+    <span class="ex-num">B2</span>
+    <div class="ex-ht"><h3>Kelime Soruları · Metinden Genel Kelimeler</h3><p>C9, C12–C15 metinlerinden rastgele seçilmiş kelimeler · 160 kelime</p></div>
+    <span class="ex-tag">Genel tekrar</span>
+  </summary>
+  <div class="ex-body"><div id="fp-word"></div></div>
+</details>
+
+<details class="ex-sec" open>
+  <summary class="ex-head" style="cursor:pointer; list-style:none;">
+    <span class="ex-num">D</span>
+    <div class="ex-ht"><h3>Bağlaçlı Cümle Çevirisi</h3><p>C9, C12–C15 · bağlaç içeren cümleler</p></div>
+    <span class="ex-tag">Pratik</span>
+  </summary>
+  <div class="ex-body"><div id="fp-conn"></div></div>
+</details>
 </section>
 <section class="mod" id="c1" data-cwp="1">
 <h2>C1 · 客套和礼节</h2>
@@ -7530,8 +7615,8 @@ body.hide-turkish .module-subtitle { display: none; }
 <tr><td>21</td><td class="zh">失掉</td><td>shīdiào</td><td>[动] 原有的不再具有，没有了：在这次事故中他～了一只手／～作用／～联系。（to lose）</td></tr>
 <tr><td>22</td><td class="zh">风度</td><td>fēngdù</td><td>[名] 美好的举止、姿态：有～／她的～很吸引人。（demeanor, bearing）</td></tr>
 <tr><td>23</td><td class="zh">亲人</td><td>qīnrén</td><td>[名] 家庭成员或亲戚：我没有～在国外。（relative, kinsfolk）</td></tr>
-<tr><td>24</td><td class="zh">暴露</td><td>bàolù</td><td>[动] 显露、显示：这个试验把产品的质量问题给～出来了。（to expose, to reveal）</td></tr>
-<tr><td>25</td><td class="zh">不满</td><td>bù mǎn</td><td>[形] 对某人或某件事不满意，有意见：小王对小李很～。（resentful, dissatisfied）</td></tr>
+<tr><td>24</td><td class="zh">暴露</td><td>bàolù</td><td>[动] 显露、显示（原先不明显的事物、矛盾、缺点、问题等）：这个试验把产品的质量问题给～出来了。（to expose, to reveal, to bring to light）</td></tr>
+<tr><td>25</td><td class="zh">不满</td><td>bù mǎn</td><td>[形] 对某人或某件事不满意，有意见：小李欺骗了小王，小王对小李很～。（resentful, discontented, dissatisfied）</td></tr>
 <tr><td>26</td><td class="zh">吵架</td><td>chǎojià</td><td>[动] 激烈地争吵，互相指责：他俩为一件很小的事情～了。（to quarrel, to squabble）</td></tr>
 <tr><td>27</td><td class="zh">一一</td><td>yīyī</td><td>[副] 一个一个地：他向她～介绍自己的朋友。（one by one）</td></tr>
 <tr><td>28</td><td class="zh">目光</td><td>mùguāng</td><td>[名] 眼光：看见了心爱的人以后，她的～变得特别明亮。（look, gaze）</td></tr>
@@ -7539,19 +7624,19 @@ body.hide-turkish .module-subtitle { display: none; }
 <tr><td>30</td><td class="zh">压抑</td><td>yāyì</td><td>[动] 压制住：他～着自己，不要笑出来。（to hold back）[形] 不放松，闷：气氛～。（oppressive）</td></tr>
 <tr><td>31</td><td class="zh">外露</td><td>wàilù</td><td>[形] 暴露在外的：他是个～的人，想什么就说什么。（showing outwardly, unhidden）</td></tr>
 <tr><td>32</td><td class="zh">民谣</td><td>mínyáo</td><td>[名] 民间歌谣：他最喜欢听校园～。（folk rhyme）</td></tr>
-<tr><td>33</td><td class="zh">瞅</td><td>chǒu</td><td>[动] 看：你～我干什么？（to look at）</td></tr>
-<tr><td>34</td><td class="zh">搂</td><td>lǒu</td><td>[动] 抱：男孩子～着女孩子的腰。（to hug, to embrace）</td></tr>
+<tr><td>33</td><td class="zh">瞅</td><td>chǒu</td><td>[动] 看：你～我干什么？（to look at, to see, to take a look）</td></tr>
+<tr><td>34</td><td class="zh">搂</td><td>lǒu</td><td>[动] 抱：男孩子～着女孩子的腰。（to hold with an arm or in arms, to hug, to embrace）</td></tr>
 <tr><td>35</td><td class="zh">保守</td><td>bǎoshǒu</td><td>[形] 守旧、传统，不时髦，不冒险：他是个～的人，不太愿意接受新的东西。（conservative, traditional）</td></tr>
 <tr><td>36</td><td class="zh">色彩</td><td>sècǎi</td><td>[名] 颜色：～鲜明／～丰富。（color）</td></tr>
 <tr><td>37</td><td class="zh">鲜艳</td><td>xiānyàn</td><td>[形] 鲜明而美丽：～的红旗／～的花衣服。（bright-colored and pretty）</td></tr>
-<tr><td>38</td><td class="zh">式样</td><td>shìyàng</td><td>[名] 人造物体的形状：那幢房子的～很美观。（style, design）</td></tr>
+<tr><td>38</td><td class="zh">式样</td><td>shìyàng</td><td>[名] 人造物体的形状：那幢房子的～很美观。（style, type, model, design）</td></tr>
 <tr><td>39</td><td class="zh">袒胸露背</td><td>tǎn xiōng lù bèi</td><td>[动词词组] 露出胸部和背部：这件衣服～，不适合上班穿。（to expose the chest and back）</td></tr>
 <tr><td>40</td><td class="zh">比喻</td><td>bǐyù</td><td>[动] 打比方：人们常常把孩子的笑脸～为花儿。（to use a metaphor）</td></tr>
 <tr><td>41</td><td class="zh">波浪</td><td>bōlàng</td><td>[名] 江湖海洋上起伏不平的水面：一只小船在～中前进。（wave）</td></tr>
-<tr><td>42</td><td class="zh">内心</td><td>nèixīn</td><td>[名] 内在的心理：他表面冷淡，～却很热情。（innermost heart）</td></tr>
-<tr><td>43</td><td class="zh">围墙</td><td>wéiqáng</td><td>[名] 围绕房屋、园林、院子等用来拦挡的墙：～把学校和大街分开了。（enclosing wall）</td></tr>
-<tr><td>44</td><td class="zh">真诚</td><td>zhēnchéng</td><td>[形] 真实、诚恳，没有一点儿假意：～的朋友／～地对待别人。（sincere）</td></tr>
-<tr><td>45</td><td class="zh">友情</td><td>yǒuqíng</td><td>[名] 朋友之间的友好感情；友谊：中国人很重～。（friendship）</td></tr>
+<tr><td>42</td><td class="zh">内心</td><td>nèixīn</td><td>[名] 内在的心理：他表面冷淡，～却很热情。（innermost world, bottom of the heart）</td></tr>
+<tr><td>43</td><td class="zh">围墙</td><td>wéiqáng</td><td>[名] 围绕房屋、园林、院子等用来拦挡的墙：～把学校和大街分开了。（enclosure, enclosing wall）</td></tr>
+<tr><td>44</td><td class="zh">真诚</td><td>zhēnchéng</td><td>[形] 真实、诚恳，没有一点儿假意：～的朋友／～地对待别人。（sincere, with all one's heart）</td></tr>
+<tr><td>45</td><td class="zh">友情</td><td>yǒuqíng</td><td>[名] 朋友之间的友好感情；友谊：中国人很重～。（friendship, friendly sentiments）</td></tr>
 </table>
 </div>
 </div>
@@ -11208,6 +11293,8 @@ filt();
     info: { eyebrow: 'GENEL BAKIŞ', tr: 'Genel Bakış' },
     sinav: { eyebrow: 'SINAV', tr: 'Sınav Bilgileri' },
     practice: { eyebrow: 'PRATİK', tr: 'Sınav Pratiği' },
+    'final-bilgi': { eyebrow: 'FİNAL', tr: 'Final Sınav Bilgileri' },
+    'final-practice': { eyebrow: 'FİNAL PRATİK', tr: 'Final Sınav Pratiği' },
     karsilastirma: { eyebrow: 'KARŞILAŞTIRMA', tr: 'Metin Karşılaştırması' },
     c1: { eyebrow: 'METİN C1', tr: 'Nezaket ve Görgü Kuralları' },
     c2: { eyebrow: 'METİN C2', tr: 'Aşk Yanı Başında' },
@@ -11269,7 +11356,7 @@ filt();
 
   /* ---------- routing ---------- */
   function validId(id) {
-    return !!id && (id === 'info' || !!MODULE_META[id]) && !!document.getElementById(id);
+    return !!id && !!document.getElementById(id) && (id === 'info' || !!MODULE_META[id] || id === 'final-bilgi' || id === 'final-practice');
   }
 
   function show(id, opts) {
@@ -11716,5 +11803,714 @@ filt();
 })();
 
 </script>
+
+<script>
+/* ===== Final Sınav Pratiği (C9, C12–C15) — Ara Sınav pratiğiyle aynı yapı ===== */
+(function(){
+  const SENT_GROUPS = [
+    { title: 'C9 · 自谦和惊人（拙作）', items: [
+      {zh:'我在看一篇文章。这儿有一个词我不太清楚，是读“出作”吗？',tr:'Bir makale okuyorum. Burada bir kelimeyi pek anlamadım, “chū zuò” diye mi okunuyor?'},
+      {zh:'噢，不是“chū作”，是“拙(zhuō)作”。',tr:'Ha, “chū zuò” değil, “zhuō zuò” (mütevazı eserim) okunur.'},
+      {zh:'这是作者称自己的文章。“拙”就是“笨、不好”的意思，“作”指“作品”。',tr:'Yazarın kendi yazısına verdiği addır. “拙” “sakar, iyi değil”, “作” ise “eser” anlamına gelir.'},
+      {zh:'可是我觉得这篇文章很好，也很有意思，作者为什么要骂自己呢？',tr:'Ama bence bu makale çok güzel ve çok ilginç; yazar neden kendini yerden yere vuruyor?'},
+      {zh:'那不是骂自己，而是谦词。',tr:'Bu kendini kötülemek değil, alçakgönüllü bir söz (谦词) kullanmaktır.'},
+      {zh:'因为我们中国人认为谦虚是人的一种美德。',tr:'Çünkü biz Çinliler alçakgönüllülüğü insanın bir erdemi sayarız.'},
+      {zh:'有一句流传至今的成语叫“满招损，谦受益”。',tr:'Günümüze kadar gelen bir deyim vardır: “Kendini beğenmek zarar getirir, alçakgönüllülük fayda sağlar.”'},
+      {zh:'谈到自己或自己的东西时常常要用谦词。至于对别人，则要用敬词，表示礼貌。',tr:'Kendinden veya kendi şeylerinden söz ederken çoğu zaman alçakgönüllü sözler kullanılır; karşı taraf için ise saygı sözleri kullanılır.'},
+      {zh:'称别人的文章要说“大作”；称对方要用“您”；问对方姓名要用“贵姓”。',tr:'Başkasının yazısına “büyük eser” (大作) denir; karşı tarafa “siz” (您) denir; adını sorarken “saygıdeğer soyadınız” (贵姓) kullanılır.'},
+      {zh:'中国人听到别人的赞美，总是说“哪里，哪里”“一点儿也不行”。',tr:'Çinliler başkalarından övgü aldıklarında hep “ne mümkün, ne mümkün”, “hiç iyi değilim” derler.'},
+      {zh:'请客人吃饭，虽然准备了丰盛可口的饭菜，可还是要对客人说“没什么菜”。',tr:'Misafire yemek verirken zengin ve lezzetli hazırlık yapılsa bile misafire “özel bir şey hazırlamadık” denir.'},
+      {zh:'总之，在日常交往中，中国人总是以自谦、敬人为准则，不能自我吹捧。',tr:'Kısacası günlük ilişkilerde Çinliler kendini küçültmeyi ve başkasına saygı göstermeyi ilke edinir; kendini övmezler.'},
+      {zh:'分明是作者一个人写的文章，说的也是他个人的观点，但他总是说“我们认为”。',tr:'Makaleyi açıkça tek başına yazmış ve kendi görüşünü bildirmiş olsa da hep “biz düşünüyoruz” der.'},
+      {zh:'要是一个人对一件事情没有自信，一般不会多说。',tr:'Bir kişi bir konuda kendine güvenmiyorsa genellikle fazla konuşmaz.'},
+      {zh:'朋友之间是直截了当的，不需要这么客气，你对我用“鄙人”这个词自称，反而不好。',tr:'Arkadaşlar arasında açık ve doğrudan konuşulur, bu kadar kibarlığa gerek yok; bana karşı “bazı kişi” (鄙人) demen tersine tuhaf kaçar.'}
+    ]},
+    { title: 'C12 · 初为妻子的时候', items: [
+      {zh:'刚结婚的时候，我看着自己的新家，看着书架上静静放着的一排排书。',tr:'Yeni evlendiğimde yeni evime, kitaplıkta sessizce duran sıra sıra kitaplara bakıyordum.'},
+      {zh:'有些是熟悉的，那是上大学到工作以后我自己买起来的。',tr:'Bazıları tanıdıktı; üniversiteden işe girdikten sonra kendim almıştım.'},
+      {zh:'休假的那几天，我独自坐在家里，环视四处，感到不习惯。',tr:'İzinli olduğum o günlerde evde tek başıma oturup etrafıma baktım ve yadırgadım.'},
+      {zh:'我不习惯的，是一个新的角色：我变成了别人的妻子。',tr:'Alışamadığım şey yeni bir rolldü: Birinin karısı olmuştum.'},
+      {zh:'小时候我渴望变成一个男孩儿。',tr:'Çocukluğumda erkek çocuk olmayı çok isterdim.'},
+      {zh:'有一次他们不知从哪儿搞来一支气枪，说是去打麻雀。',tr:'Bir kez nereden buldularsa bir havalı tüfek edinip serçe avına gideceklerini söylediler.'},
+      {zh:'他们像一阵风一样下楼去了，留下我一个人在家里哇哇地哭。',tr:'Rüzgâr gibi aşağı koştular; beni evde baş başa ağlarken bıraktılar.'},
+      {zh:'上中学上大学的时候，我总是悄悄地和男孩子比高低，比学习成绩，比办事情能力。',tr:'Lise ve üniversitede hep sessizce erkeklerle boy ölçüşür, notları ve iş yapma becerisini kıyaslarım.'},
+      {zh:'那时妻子这个词，对我是太遥远了。',tr:'O zamanlar “kadın / eş” sözcüğü bana çok uzaktı.'},
+      {zh:'但爱情忽然来了，像大海的波涛不可阻挡，接着，结婚也成了事实。',tr:'Ama aşk birden geldi, deniz dalgaları gibi durdurulamazdı; ardından evlilik de gerçek oldu.'},
+      {zh:'结婚以前我从来没有做过饭，现在我必须进厨房。',tr:'Evlenmeden önce hiç yemek yapmamıştım; şimdi mutfağa girmem gerekiyor.'},
+      {zh:'吃晚饭的时候，丈夫一再说我是个好妻子，可我闻着自己衣袖上的油烟味儿想：“这是我吗？”',tr:'Akşam yemeğinde kocam iyi bir eş olduğumu tekrar tekrar söyledi; ama kollarımdaki yemek kokusunu alıp “Bu ben miyim?” diye düşündüm.'},
+      {zh:'别人家的电视机早关上了，街对面的夜市也都收了摊，他还没回来。',tr:'Komşuların televizyonu çoktan kapanmış, karşıdaki gece pazarı da dağılmıştı; o hâlâ dönmemişti.'},
+      {zh:'我慢慢地从着急到生气，终于愤怒起来。',tr:'Yavaş yavaş endişeden öfkeye geçtim ve sonunda öfkelendim.'},
+      {zh:'回到家门口，我想丈夫一定会着急地抓住我的手问：到哪儿去了？',tr:'Evin kapısına vardığımda kocamın endişeyle elimi tutup “Nereye gittin?” diye soracağını düşündüm.'},
+      {zh:'我打开家门，丈夫并没有回家。',tr:'Kapıyı açtım; kocam eve dönmemişti.'},
+      {zh:'下班回到家饿着肚子看一眼厨房，想，该丈夫做做饭了。',tr:'İşten aç karnına eve gelip mutfağa bir göz attım ve “Artık kocam yemek yapsın” diye düşündüm.'}
+    ]},
+    { title: 'C13 · 骑车游中国的老人', items: [
+      {zh:'一对老夫妻，骑自行车游览了26个省市，走了53000多里。',tr:'Yaşlı bir çift bisikletle 26 eyalet ve şehri gezdi, 53 bin lidan fazla yol aldı.'},
+      {zh:'他叫郑中元，66岁，原来是甘肃省天水地区的一位普通干部。',tr:'Adı Zheng Zhongyuan, 66 yaşında; eskiden Gansu eyaletinin Tianshui bölgesinde sıradan bir memurdu.'},
+      {zh:'她说：“我们早就想去旅行，但工作太忙，不可能出去。”',tr:'Kadın şöyle dedi: “Gezmek istiyorduk ama işimiz çok yoğundu, çıkmamız mümkün değildi.”'},
+      {zh:'前年我和老头子都退休了，我们就开始准备旅行的事。',tr:'Önceki yıl hem ben hem ihtiyar emekli olduk ve gezinti hazırlığına başladık.'},
+      {zh:'最初我们打算坐飞机。后来想坐火车，甚至连步行都想过了。',tr:'En başta uçakla gitmeyi düşündük; sonra treni, hatta yürümeyi bile düşündük.'},
+      {zh:'这样既锻炼了身体又可以一路游玩，而又比步行快得多。',tr:'Böylece hem bedenimizi çalıştırıyor hem yol boyunca geziyor, hem de yürümekten çok daha hızlı gidiyorduk.'},
+      {zh:'我们有五个儿子，两个女儿，十个孙子。',tr:'Beş oğlumuz, iki kızımız ve on torunumuz var.'},
+      {zh:'他们说我们老了，应该在家里休息，并且说路上一定会遇到很多困难。',tr:'Yaşlandığımızı, evde dinlenmemiz gerektiğini ve yolda mutlaka pek çok zorlukla karşılaşacağımızı söylediler.'},
+      {zh:'他们想让我们知难而退。但是我们还不老，我们也不怕困难，我们要知难而进。',tr:'Zorluğu görüp geri çekilmemizi istediler. Ama henüz yaşlı değiliz, zorluktan korkmuyoruz; zorluğa rağmen ilerleyeceğiz.'},
+      {zh:'兰州东郊的东岗坡是我们一定要经过的地方，这是一个有90里长的大坡。',tr:'Lanzhou’nun doğu banliyösündeki Donggang yokuşundan geçmemiz gerekiyordu; bu 90 li uzunluğunda büyük bir yokuştu.'},
+      {zh:'不能骑车，我和老郑推着车走，越走坡越陡，我们也越累。',tr:'Bisiklete binemiyorduk; eşimle bisikleti iterek yürüdük, yokuş yükseldikçe daha da yorulduk.'},
+      {zh:'不到一小时我们就浑身是汗，连衣服都湿透了。',tr:'Bir saatten kısa sürede ter içinde kaldık, kıyafetlerimiz sırılsıklam oldu.'},
+      {zh:'万事开头难，当时我们实在走不动了，是继续前进呢，还是回家？',tr:'Her işin başı zordur; o anda gerçekten yürüyemiyorduk. Devam mı edelim, yoksa eve mi dönelim?'},
+      {zh:'我们决定前进。',tr:'İlerlemeye karar verdik.'},
+      {zh:'一路上，我们遇到了很多很多困难，但是我们互相鼓励，互相帮助，互相关心。',tr:'Yol boyunca çok çok zorlukla karşılaştık ama birbirimizi yüreklendirdik, yardım ettik ve özen gösterdik.'},
+      {zh:'有的地方要爬山，我们推着带有几十斤行李的自行车一步步地爬。',tr:'Bazı yerlerde dağ tırmanmak gerekti; onlarca kilo yüklü bisikleti adım adım iterek çıktık.'},
+      {zh:'有一次在陕西连着下了几天大雨，农村的小路全是泥，无法骑车。',tr:'Bir kez Shaanxi’de üst üste birkaç gün şiddetli yağmur yağdı, köy yolları çamur deryasına döndü, bisiklete binmek imkânsızlaştı.'},
+      {zh:'我们就扛着自行车，你拉着我，我拉着你前进。',tr:'Bisikleti omuzlayıp birbirimizi çekerek ilerledik.'},
+      {zh:'在贵州的时候，我不习惯那里的气候，病了，我的老伴日夜照顾我。',tr:'Guizhou’da iklimi alışamadığım için hastalandım; eşim gece gündüz benimle ilgilendi.'},
+      {zh:'这次我们用两年零八个月的时间骑了53000里路。我们胜利了。',tr:'Bu kez iki yıl sekiz ayda 53 bin li bisiklet sürdük. Başardık.'},
+      {zh:'以后我们还打算去新疆、青海和西藏。',tr:'Bundan sonra Sincan, Qinghai ve Tibet’e de gitmeyi planlıyoruz.'}
+    ]},
+    { title: 'C14 · 爸妈，请相信我一次', items: [
+      {zh:'一回家，听到爸妈的唠叨，心里就很烦！',tr:'Eve döner dönmez annemin babamın dırdırını duyunca içim sıkılıyor!'},
+      {zh:'我现在很少回家，就是不愿意再和他们吵架了。',tr:'Şimdi eve pek gitmiyorum; çünkü onlarla tekrar tartışmak istemiyorum.'},
+      {zh:'一位声音低低的小伙子通过晚报的热线电话，向记者倾诉着自己的烦恼。',tr:'Sesi kısık bir genç, akşam gazetesinin telefon hattından gazeteciye dertlerini anlattı.'},
+      {zh:'小伙子名叫兵兵，今年19岁。',tr:'Gencin adı Bingbing, bu yıl 19 yaşında.'},
+      {zh:'由于交上了一些坏朋友，犯了错误。',tr:'Kötü arkadaşlar edindiği için bir hata yaptı.'},
+      {zh:'自从我犯错以后，爸妈就开始不停地唠叨了，有时话说得很难听。',tr:'Hata yaptıktan sonra annem babam durmadan dırdır etmeye başladı; bazen çok ağır sözler söylüyorlar.'},
+      {zh:'我脾气不好，听上几句就急，经常忍不住会和爸妈吵起来。',tr:'Huysuzum, birkaç söz duyunca sinirleniyorum ve hep dayanamayıp annem babamla tartışıyorum.'},
+      {zh:'爸妈年纪都大了，我真的不想让他们再生气，唉……',tr:'Annem babam artık yaşlandı; gerçekten onları bir daha üzmek istemiyorum, ah…'},
+      {zh:'我是家中的老小，上面有一个哥哥、一个姐姐，他们都很优秀，工作都很好。',tr:'Evde en küçüğüm; bir ağabeyim ve bir ablam var, ikisi de çok başarılı ve iyi işlerde çalışıyor.'},
+      {zh:'姐姐还是一个单位的领导呢。',tr:'Ablam üstelik bir kurumun yöneticisi.'},
+      {zh:'也许就是爸妈、哥姐对我太溺爱，才养成了我现在这样的坏脾气。',tr:'Belki de ailemin ve kardeşlerimin bana aşırı düşkünlüğü şimdi bu kötü huylumu oluşturdu.'},
+      {zh:'可是我真的有很多话想说给爸妈听，就是不知道如何开口啊。',tr:'Ama annem babama gerçekten söyleyecek çok şeyim var; sadece nasıl başlayacağımı bilmiyorum.'},
+      {zh:'为了证明我不会一错再错，我专门学了厨师手艺，又到北京去闯了几个月。',tr:'Aynı hatayı tekrarlamayacağımı kanıtlamak için özel olarak aşçılık öğrendim ve birkaç ay Pekin’de şansımı denedim.'},
+      {zh:'开了眼界，长了见识。',tr:'Görüşüm açıldı, tecrübe kazandım.'},
+      {zh:'回来后，我就想开个饭馆挣点钱，让爸妈过几天好日子。',tr:'Dönünce bir lokanta açıp biraz para kazanmayı, annem babama birkaç gün rahat ettirmeyi istedim.'},
+      {zh:'他们说我脾气太坏，什么事也做不成。',tr:'Huylarımın çok kötü olduğunu, hiçbir işi başaramayacağımı söylediler.'},
+      {zh:'我气不过，又和他们大吵了一架。',tr:'Buna dayanamayıp yine onlarla büyük bir tartışmaya girdim.'},
+      {zh:'现在我听从家里的安排，帮亲戚开车，虽然我会好好干，但我还是想干一番自己的事业。',tr:'Şimdi ailenin düzenine uyup bir akrabamın şoförlüğünü yapıyorum; elimden geleni yapacağım ama yine de kendi işimi kurmak istiyorum.'},
+      {zh:'我真的很想和爸妈好好谈谈，希望得到他们的支持，希望他们能理解我、相信我。',tr:'Annem babamla gerçekten düzgün konuşmak, desteğini almak, beni anlamalarını ve bana güvenmelerini istiyorum.'}
+    ]},
+    { title: 'C15 · 人情和关系 · 内外有别', items: [
+      {zh:'王大伟，您好！吃过了？',tr:'Wang Dawei, merhaba! Yemek yediniz mi?'},
+      {zh:'嘿，你刚才这是中国式的打招呼。进步真快啊！',tr:'Hey, az önceki Çin tarzı selamlaşmaydı. Gerçekten çok ilerledin!'},
+      {zh:'本来打算去人民剧场听音乐会，但没有买到票。',tr:'Aslında Halk Tiyatrosu’na konser dinlemeye gitmeyi planlamıştım ama bilet bulamadım.'},
+      {zh:'去晚了，票都卖完了。',tr:'Geç gittim, biletlerin hepsi tükenmişti.'},
+      {zh:'我姐姐的朋友是人民剧场的经理，她每次都有多余的票。',tr:'Ablamın arkadaşı Halk Tiyatrosu’nun müdürü; her zaman fazla bileti oluyor.'},
+      {zh:'我去问她要两张。',tr:'Ben gidip ondan iki bilet isteyeceğim.'},
+      {zh:'在中国，你跟人家有“关系”，那么办事就会得到照应，很难办的事可以变得比较容易。',tr:'Çin’de insanlarla “ilişkin / bağlantın” olursa işlerinde kayırılırsın; çok zor işler daha kolay hâle gelebilir.'},
+      {zh:'别人办件事要花十天半个月的，而你要是认识人，可能几天就行了。',tr:'Başkası bir işi on-on beş günde halledebilirken tanıdığın biri varsa birkaç günde bitmesi mümkün.'},
+      {zh:'有关系不但不会吃亏，反而得到好处。',tr:'İlişki olması zarar vermekle kalmaz, tersine avantaj sağlar.'},
+      {zh:'那里排了很长的队。方明找了在银行工作的朋友小李，一会儿工夫就办好了。',tr:'Orada uzun bir kuyruk vardı. Fang Ming bankada çalışan arkadaşı Xiao Li’yi buldu ve iş bir anda halledildi.'},
+      {zh:'方明对小李连个招呼都没打，到了他的办公室后，只叫了他一声。',tr:'Fang Ming Xiao Li’ye selam bile vermedi; ofisine gidip sadece adını çağırdı.'},
+      {zh:'朋友间的关系不一样，交际的方式也不一样。',tr:'Arkadaşlar arasındaki ilişki farklı olduğu için iletişim biçimi de farklıdır.'},
+      {zh:'关系有亲有疏、交情有深有浅。',tr:'İlişkiler yakın veya uzak, dostluk derin veya yüzeysel olabilir.'},
+      {zh:'关系越亲密就越随便，不用客气，该说什么说什么。',tr:'İlişki ne kadar yakınsa o kadar serbest olunur; kibarlığa gerek kalmaz, ne gerekiyorsa doğrudan söylenir.'},
+      {zh:'而关系越疏远就越客气，需要说什么也不一定直接说。',tr:'İlişki ne kadar uzaksa o kadar nazik davranılır; söylenecek şey doğrudan söylenmeyebilir.'},
+      {zh:'这大概就叫“内外有别”吧。',tr:'Buna herhâlde “iç ile dış ayrıdır” (内外有别) denir.'},
+      {zh:'我觉得这样做对那些排队的人不公平。',tr:'Bence bu, kuyrukta bekleyen insanlara karşı adil değil.'},
+      {zh:'一般的人只要自己能够解决的问题，就不去麻烦朋友。',tr:'Genellikle insanlar kendi çözebileceği bir sorun için arkadaşını rahatsız etmez.'},
+      {zh:'因为中国人讲究“礼尚往来”，收到礼物或受到照顾都认为是应该回报的。',tr:'Çünkü Çinliler “karşılıklı nezaket” ilkesine önem verir; hediye almak veya iyilik görmek karşılığını vermeyi gerektirir.'},
+      {zh:'所以一般的人都不愿意欠人情，以免还不清这人情债。',tr:'Bu yüzden genellikle kimse iyilik borcu altında kalmak istemez; bu borcu ödeyememekten çekinir.'},
+      {zh:'朋友之间的请客送礼是为了加强联系、维持友谊。',tr:'Arkadaşlar arasında yemek ısmarlamak ve hediye vermek bağları güçlendirmek, dostluğu sürdürmek içindir.'},
+      {zh:'陌生人之间请客送礼多半是请的一方求另一方帮忙。',tr:'Yabancılar arasında ikram ve hediye çoğunlukla bir tarafın diğerinden yardım istemesi içindir.'},
+      {zh:'不愿意帮忙的人应该拒绝，愿意帮忙的人才能接受。',tr:'Yardım etmek istemeyen kişi reddetmeli, yardım etmeye gönüllü olan kişi kabul etmelidir.'},
+      {zh:'所以朋友之间不应该送太贵的礼物，免得朋友感到不舒服。',tr:'Bu yüzden arkadaşlar arasında çok pahalı hediye verilmemeli; yoksa arkadaş rahatsız olabilir.'},
+      {zh:'我有一位亲戚中年丧夫，孩子又小，很可怜。',tr:'Orta yaşında kocasını kaybetmiş, çocuğu da küçük olan bir akrabam var; çok acınasıydı.'},
+      {zh:'大家都用送钱的方式表示慰问。',tr:'Herkes para göndererek başsağlığı diledi.'},
+      {zh:'这对一个在当时需要用钱办丧事、照顾孩子的中年农村妇女来说，确实是很大的经济帮助。',tr:'O dönemde cenaze ve çocuk bakımı için paraya ihtiyacı olan orta yaşlı bir köylü kadın için bu gerçekten büyük bir maddi destekti.'},
+      {zh:'如果你收到礼物马上就还，有时会让人感到太见外了。',tr:'Hediye alır almaz hemen karşılığını verirsen bu, karşı tarafa gereğinden fazla yabancılaşmış gibi gelebilir.'},
+      {zh:'这礼物就等于是大家给的无息贷款哪！',tr:'Bu hediyeler adeta herkesin verdiği faizsiz kredi gibi!'},
+      {zh:'中国人相互交往的这个传统确实有互助的意义。',tr:'Çinlilerin birbiriyle ilişkisindeki bu geleneğin gerçekten karşılıklı dayanışma anlamı var.'}
+    ]}
+  ];
+
+  const MARKED_GROUPS = [
+    { title: "C9 · İşaretlenen 1", items: [
+      {zh:"而是", tr:"Değil de, aksine (不是……而是…… kalıbı)"},
+      {zh:"谦虚", tr:"Alçakgönüllü, mütevazı"},
+      {zh:"流传", tr:"Nesilden nesile aktarılmak, yayılmak"},
+      {zh:"至于", tr:"…e gelince, …ise; o dereceye varmak"},
+      {zh:"赞美", tr:"Övmek, methiye"},
+    ]},
+    { title: "C9 · İşaretlenen 2", items: [
+      {zh:"丰盛", tr:"Bol ve zengin (sofra, yemek)"},
+      {zh:"之类", tr:"…gibi, …türü şeyler, vb."},
+      {zh:"以……为……", tr:"…i …olarak almak / kabul etmek"},
+      {zh:"优势", tr:"Avantaj, üstünlük"},
+      {zh:"似乎", tr:"Sanki, görünüşe göre, …gibi"},
+    ]},
+    { title: "C9 · İşaretlenen 3", items: [
+      {zh:"分明", tr:"1) Apaçık, besbelli 2) Net, açık"},
+      {zh:"有限", tr:"Sınırlı, kısıtlı"},
+      {zh:"归", tr:"Ait olmak, …e bağlanmak; dönmek"},
+      {zh:"参考", tr:"Başvurmak, referans almak, faydalanmak"},
+      {zh:"把握", tr:"1) Güvence, kesinlik 2) Kavramak, tutmak"},
+    ]},
+    { title: "C9 · İşaretlenen 4", items: [
+      {zh:"若", tr:"Eğer, şayet; …gibi, sanki"},
+      {zh:"反而", tr:"Tam tersine, aksine"},
+    ]},
+    { title: "C12 · İşaretlenen 1", items: [
+      {zh:"熟悉", tr:"Tanıdık, aşina"},
+      {zh:"独自", tr:"Tek başına, yalnız"},
+      {zh:"环视四处", tr:"Etrafa bakınmak, çevreyi gözden geçirmek"},
+      {zh:"角色", tr:"Rol"},
+      {zh:"气枪", tr:"Havalı tüfek"},
+    ]},
+    { title: "C12 · İşaretlenen 2", items: [
+      {zh:"麻雀", tr:"Serçe"},
+      {zh:"哇哇", tr:"Avaz avaz (ağlama sesi)"},
+      {zh:"悄悄", tr:"Sessizce, gizlice"},
+      {zh:"比高低", tr:"Boy ölçüşmek, yarışmak"},
+      {zh:"男女平等", tr:"Kadın-erkek eşitliği"},
+    ]},
+    { title: "C12 · İşaretlenen 3", items: [
+      {zh:"女权运动", tr:"Kadın hakları hareketi"},
+      {zh:"理", tr:"İlgilenmek, aldırış etmek; yüz vermek"},
+      {zh:"波涛", tr:"Dalgalar, büyük dalgalar"},
+      {zh:"不可阻挡", tr:"Önüne geçilemez, durdurulamaz"},
+      {zh:"醒悟", tr:"Aymak, farkına varmak"},
+    ]},
+    { title: "C12 · İşaretlenen 4", items: [
+      {zh:"衣袖", tr:"Kol yeniri, elbise kolu"},
+      {zh:"纯", tr:"Saf, tamamen"},
+      {zh:"愤怒", tr:"Öfke, hiddet"},
+      {zh:"昏昏欲睡", tr:"Uykulu, uyuklamak üzere"},
+      {zh:"末班车", tr:"Son sefer, son otobüs"},
+    ]},
+    { title: "C13 · İşaretlenen 1", items: [
+      {zh:"名山大川", tr:"Ünlü dağlar ve büyük nehirler"},
+      {zh:"步行", tr:"Yürümek, yaya olarak"},
+      {zh:"知难而退", tr:"Zorluk karşısında geri adım atmak"},
+      {zh:"知难而进", tr:"Zorluğun üstüne gitmek, yılmamak"},
+      {zh:"坡", tr:"Yokuş, eğim"},
+    ]},
+    { title: "C13 · İşaretlenen 2", items: [
+      {zh:"陡", tr:"Dik (yokuş)"},
+      {zh:"浑身是汗", tr:"Ter içinde kalmak"},
+      {zh:"湿透", tr:"Sırılsıklam olmak"},
+      {zh:"万事开头难", tr:"Her işin başı zordur"},
+      {zh:"克服", tr:"Üstesinden gelmek, yenmek"},
+    ]},
+    { title: "C13 · İşaretlenen 3", items: [
+      {zh:"泥", tr:"Çamur"},
+      {zh:"扛", tr:"Omzuna alıp taşımak"},
+      {zh:"胜利", tr:"Zafer, başarı"},
+      {zh:"大陆", tr:"Anakara"},
+    ]},
+    { title: "C14 · İşaretlenen 1", items: [
+      {zh:"唠叨", tr:"Sürekli nasihat etmek, yakınmak"},
+      {zh:"倾诉", tr:"İçini dökmek."},
+      {zh:"犯", tr:"Yanlış yapmak, suç işlemek"},
+      {zh:"溺爱", tr:"Aşırı düşkünlük, şımartmak"},
+      {zh:"闯", tr:"Yeni bir yere gidip şansını denemek"},
+    ]},
+    { title: "C14 · İşaretlenen 2", items: [
+      {zh:"开了眼界，长了见识", tr:"Ufkunu açmak, deneyim kazanmak"},
+      {zh:"支持", tr:"Desteklemek, destek"},
+      {zh:"没完没了", tr:"Bitmek bilmeyen, sonu olmayan"},
+      {zh:"相处", tr:"İyi geçinmek, birlikte geçinmek"},
+    ]},
+    { title: "C15 · İşaretlenen 1", items: [
+      {zh:"人情", tr:"İnsanlık borcu, hatır; iyilik; hediye"},
+      {zh:"周末", tr:"Hafta sonu"},
+      {zh:"多余", tr:"Fazladan, gereksiz, artan"},
+      {zh:"碰钉子", tr:"Geri çevrilmek, engelle karşılaşmak"},
+      {zh:"吃亏", tr:"Zarar görmek, kaybetmek"},
+    ]},
+    { title: "C15 · İşaretlenen 2", items: [
+      {zh:"办理", tr:"Yapmak, işlemek, halletmek"},
+      {zh:"排队", tr:"Sıraya girmek, kuyruk olmak"},
+      {zh:"铁哥们儿", tr:"Çok yakın erkek arkadaş, kanka"},
+      {zh:"亲", tr:"Yakın, samimi"},
+      {zh:"疏", tr:"Uzak, mesafeli, soğuk"},
+    ]},
+    { title: "C15 · İşaretlenen 3", items: [
+      {zh:"公平", tr:"Adil, hakça"},
+      {zh:"走后门", tr:"Torpil yapmak, arka kapıyı kullanmak"},
+      {zh:"回报", tr:"Karşılık vermek; intikam almak"},
+      {zh:"以免", tr:"...olmasın diye, önlemek için"},
+      {zh:"陌生", tr:"Yabancı, tanıdık olmayan"},
+    ]},
+    { title: "C15 · İşaretlenen 4", items: [
+      {zh:"维持", tr:"Sürdürmek, korumak"},
+      {zh:"花费", tr:"Harcamak; masraf"},
+      {zh:"多半", tr:"Çoğunlukla; muhtemelen"},
+      {zh:"同等", tr:"Eşit, aynı değerde"},
+      {zh:"免得", tr:"...mesin diye, önlemek için"},
+    ]},
+    { title: "C15 · İşaretlenen 5", items: [
+      {zh:"简直", tr:"Adeta, neredeyse, gerçekten"},
+      {zh:"负担", tr:"Yük, sorumluluk; yüklenmek"},
+      {zh:"吃不消", tr:"Dayanamamak, kaldıramamak"},
+      {zh:"亲眼", tr:"Kendi gözüyle"},
+      {zh:"慰问", tr:"Başsağlığı dilemek, teselli etmek"},
+    ]},
+    { title: "C15 · İşaretlenen 6", items: [
+      {zh:"总共", tr:"Toplam, hepsi"},
+      {zh:"见外", tr:"Yabancı saymak, fazla resmiyet göstermek"},
+      {zh:"类似", tr:"Benzer, andıran"},
+      {zh:"看不起", tr:"Küçümsemek, hor görmek"},
+    ]},
+  ];
+
+  const WORD_GROUPS = [
+    { title: 'C9 · 1', items: [
+      {zh:'拙作',tr:'mütevazı eserim (kendi eserim için alçakgönüllü ifade)'},
+      {zh:'谦词',tr:'alçakgönüllü söz / kendini küçültme ifadesi'},
+      {zh:'敬词',tr:'saygı sözü / karşı tarafı yüceltme ifadesi'},
+      {zh:'美德',tr:'erdem, güzel ahlak'},
+      {zh:'满招损，谦受益',tr:'kendini beğenmek zarar getirir, alçakgönüllülük fayda sağlar'}
+    ]},
+    { title: 'C9 · 2', items: [
+      {zh:'大作',tr:'büyük eseriniz (başkasının eseri için saygı ifadesi)'},
+      {zh:'贵姓',tr:'saygıdeğer soyadınız'},
+      {zh:'令尊 / 令堂',tr:'saygıdeğer babanız / anneniz'},
+      {zh:'鄙人',tr:'bu fakir / ben (eskiden kullanılan alçakgönüllü özne)'},
+      {zh:'丰盛',tr:'zengin ve bol (sofra)'}
+    ]},
+    { title: 'C9 · 3', items: [
+      {zh:'多多指点',tr:'lütfen bolca yol gösterin / eleştirin'},
+      {zh:'自谦',tr:'kendini küçültmek, alçakgönüllü olmak'},
+      {zh:'敬人',tr:'başkasına saygı göstermek'},
+      {zh:'吹捧',tr:'aşırı övmek, göklere çıkarmak'},
+      {zh:'淡化',tr:'önemini azaltmak, geri plana itmek'}
+    ]},
+    { title: 'C9 · 4', items: [
+      {zh:'归功于',tr:'...-e bağlamak, başarıyı ...-in payı saymak'},
+      {zh:'集体',tr:'topluluk, grup'},
+      {zh:'自信',tr:'kendine güven'},
+      {zh:'把握',tr:'emin olma, güven duyma'},
+      {zh:'误会',tr:'yanlış anlaşılma'}
+    ]},
+    { title: 'C9 · 5', items: [
+      {zh:'直截了当',tr:'açık ve doğrudan, dolambaçsız'},
+      {zh:'不安',tr:'huzursuz, rahatsız'},
+      {zh:'流传至今',tr:'günümüze kadar gelmiş, nesilden nesile aktarılmış'},
+      {zh:',',tr:'virgül'},
+      {zh:'自我夸奖',tr:'kendini övmek'}
+    ]},
+    { title: 'C12 · 1', items: [
+      {zh:'书架',tr:'kitaplık, kitap rafı'},
+      {zh:'环视',tr:'etrafına bakınmak'},
+      {zh:'不习惯',tr:'alışamamak, yadırgamak'},
+      {zh:'角色',tr:'rol (sosyal rol)'},
+      {zh:'渴望',tr:'çok istemek, özlemek'}
+    ]},
+    { title: 'C12 · 2', items: [
+      {zh:'气枪',tr:'havalı tüfek'},
+      {zh:'麻雀',tr:'serçe'},
+      {zh:'瞪起眼睛',tr:'gözlerini dikmek (kızgınlıkla bakmak)'},
+      {zh:'哇哇地哭',tr:'hıçkıra hıçkıra ağlamak'},
+      {zh:'恨',tr:'nefret etmek, çok üzülmek'}
+    ]},
+    { title: 'C12 · 3', items: [
+      {zh:'悄悄',tr:'sessizce, gizlice'},
+      {zh:'比高低',tr:'üstünlük kıyaslamak, boy ölçüşmek'},
+      {zh:'男女平等',tr:'cinsiyet eşitliği'},
+      {zh:'女权运动',tr:'kadın hakları hareketi'},
+      {zh:'遥远',tr:'çok uzak (zamanca da)'}
+    ]},
+    { title: 'C12 · 4', items: [
+      {zh:'骄傲',tr:'gururlu, övüngen'},
+      {zh:'生气',tr:'kızmak, sinirlenmek'},
+      {zh:'不再理他',tr:'artık onunla konuşmamak / ilgilenmemek'},
+      {zh:'波涛',tr:'deniz dalgaları'},
+      {zh:'不可阻挡',tr:'durdurulamaz'}
+    ]},
+    { title: 'C12 · 5', items: [
+      {zh:'醒悟',tr:'uyanmak, gerçeği kavramak'},
+      {zh:'油烟味儿',tr:'yemek / yağ dumanı kokusu'},
+      {zh:'衣袖',tr:'kol (giysi kolu)'},
+      {zh:'聚会',tr:'toplantı, buluşma'},
+      {zh:'昏昏欲睡',tr:'uykuya dalmak üzere, uykulu'}
+    ]},
+    { title: 'C12 · 6', items: [
+      {zh:'收摊',tr:'tezgâhını toplamak (pazar kapanmak)'},
+      {zh:'平息',tr:'durulmak, yatışmak'},
+      {zh:'愤怒',tr:'öfke, kızgınlık'},
+      {zh:'冷冷地',tr:'soğukça, soğuk bir tavırla'},
+      {zh:'自由',tr:'özgürlük'}
+    ]},
+    { title: 'C13 · 1', items: [
+      {zh:'老夫妻',tr:'yaşlı karı koca'},
+      {zh:'游览',tr:'gezmek, dolaşıp görmek'},
+      {zh:'省市',tr:'eyalet ve şehirler'},
+      {zh:'普通干部',tr:'sıradan memur'},
+      {zh:'老伴',tr:'eş (yaşlı çiftte karı/koca)'}
+    ]},
+    { title: 'C13 · 2', items: [
+      {zh:'名山大川',tr:'ünlü dağlar ve büyük nehirler'},
+      {zh:'退休',tr:'emekli olmak'},
+      {zh:'最初',tr:'en başta, ilk olarak'},
+      {zh:'甚至',tr:'hatta'},
+      {zh:'步行',tr:'yürüyerek gitmek'}
+    ]},
+    { title: 'C13 · 3', items: [
+      {zh:'孙子',tr:'torun (erkek); torunlar'},
+      {zh:'反对',tr:'karşı çıkmak'},
+      {zh:'困难',tr:'zorluk, güçlük'},
+      {zh:'知难而退',tr:'zorluğu görüp geri çekilmek'},
+      {zh:'知难而进',tr:'zorluğa rağmen ilerlemek'}
+    ]},
+    { title: 'C13 · 4', items: [
+      {zh:'东郊',tr:'doğu banliyösü'},
+      {zh:'大坡',tr:'büyük yokuş'},
+      {zh:'陡',tr:'dik (yokuş)'},
+      {zh:'浑身是汗',tr:'ter içinde kalmak'},
+      {zh:'湿透',tr:'sırılsıklam olmak'}
+    ]},
+    { title: 'C13 · 5', items: [
+      {zh:'万事开头难',tr:'her işin başı zordur'},
+      {zh:'继续前进',tr:'ilerlemeye devam etmek'},
+      {zh:'笑话',tr:'alay etmek, güler geçmek'},
+      {zh:'互相鼓励',tr:'birbirini yüreklendirmek'},
+      {zh:'克服',tr:'aşmak, üstesinden gelmek'}
+    ]},
+    { title: 'C13 · 6', items: [
+      {zh:'行李',tr:'bagaj, yük'},
+      {zh:'一步步',tr:'adım adım'},
+      {zh:'扛',tr:'omuza almak, taşımak'},
+      {zh:'气候',tr:'iklim'},
+      {zh:'照顾',tr:'bakmak, ilgilenmek'}
+    ]},
+    { title: 'C13 · 7', items: [
+      {zh:'胜利',tr:'zafer, başarı'},
+      {zh:'风光',tr:'manzara, doğa güzelliği'},
+      {zh:'大陆',tr:'ana kıta (Çin ana karası)'},
+      {zh:'两年零八个月',tr:'iki yıl sekiz ay'},
+      {zh:'退休生活',tr:'emeklilik yaşamı'}
+    ]},
+    { title: 'C14 · 1', items: [
+      {zh:'唠叨',tr:'dırdır etmek, söylenip durmak'},
+      {zh:'心烦',tr:'içi sıkılmak, canı sıkkın olmak'},
+      {zh:'吵架',tr:'tartışmak, kavga etmek'},
+      {zh:'热线电话',tr:'telefon hattı (danışma/iletişim hattı)'},
+      {zh:'倾诉',tr:'dertlerini dökmek, içini boşaltmak'}
+    ]},
+    { title: 'C14 · 2', items: [
+      {zh:'烦恼',tr:'sıkıntı, dert'},
+      {zh:'犯错误',tr:'hata işlemek, yanlış yapmak'},
+      {zh:'难听',tr:'kulağa hoş gelmeyen, ağır (söz)'},
+      {zh:'脾气',tr:'huysuzluk, mizaç'},
+      {zh:'忍不住',tr:'dayanamamak, kendini tutamamak'}
+    ]},
+    { title: 'C14 · 3', items: [
+      {zh:'老小',tr:'en küçük çocuk'},
+      {zh:'优秀',tr:'üstün, başarılı'},
+      {zh:'领导',tr:'yönetici, amir'},
+      {zh:'溺爱',tr:'aşırı şımartarak sevmek'},
+      {zh:'养成',tr:'alışkanlık/huy kazandırmak, oluşturmak'}
+    ]},
+    { title: 'C14 · 4', items: [
+      {zh:'开口',tr:'söz başlamak, ağzını açmak'},
+      {zh:'一错再错',tr:'hatayı tekrar tekrar işlemek'},
+      {zh:'专门',tr:'özel olarak, bilerek'},
+      {zh:'厨师手艺',tr:'aşçılık becerisi / mesleği'},
+      {zh:'闯',tr:'şansını denemek, yola çıkmak'}
+    ]},
+    { title: 'C14 · 5', items: [
+      {zh:'开眼界',tr:'görüşünü genişletmek, yeni şeyler görmek'},
+      {zh:'长见识',tr:'tecrübe ve bilgi kazanmak'},
+      {zh:'好日子',tr:'rahat / güzel günler'},
+      {zh:'气不过',tr:'içine sindirememek'},
+      {zh:'大吵一架',tr:'büyük bir tartışma yapmak'}
+    ]},
+    { title: 'C14 · 6', items: [
+      {zh:'听从',tr:'söze uymak, dinlemek'},
+      {zh:'安排',tr:'düzenleme, ayarlama'},
+      {zh:'亲戚',tr:'akraba'},
+      {zh:'一番事业',tr:'bir iş / kariyer kurma çabası'},
+      {zh:'苦笑',tr:'acı acı gülümsemek'}
+    ]},
+    { title: 'C15 · 1', items: [
+      {zh:'打招呼',tr:'selamlaşmak, selam vermek'},
+      {zh:'进步',tr:'ilerleme kaydetmek'},
+      {zh:'本来',tr:'aslında, başlangıçta'},
+      {zh:'音乐会',tr:'konser'},
+      {zh:'多余',tr:'fazla, artık'}
+    ]},
+    { title: 'C15 · 2', items: [
+      {zh:'经理',tr:'müdür'},
+      {zh:'关系',tr:'ilişki, bağlantı'},
+      {zh:'照应',tr:'kayırmak, gözetmek, kolaylık sağlamak'},
+      {zh:'碰钉子',tr:'reddedilmek, ters yanıt almak'},
+      {zh:'吃亏',tr:'zarar görmek, kayba uğramak'}
+    ]},
+    { title: 'C15 · 3', items: [
+      {zh:'办理',tr:'işlem yapmak, halledmek'},
+      {zh:'换汇',tr:'döviz bozdurma / değiştirme'},
+      {zh:'排队',tr:'kuyruğa girmek'},
+      {zh:'工夫',tr:'zaman, kısa süre'},
+      {zh:'铁哥们儿',tr:'çok yakın / can ciğer arkadaş'}
+    ]},
+    { title: 'C15 · 4', items: [
+      {zh:'亲疏',tr:'yakınlık ve uzaklık derecesi'},
+      {zh:'交情',tr:'dostluk, ahbaplık'},
+      {zh:'深浅',tr:'derinlik / samimiyet derecesi'},
+      {zh:'随便',tr:'serbest, kurala bağlı olmayan'},
+      {zh:'内外有别',tr:'iç (yakın) ile dış (uzak) arasında ayrım vardır'}
+    ]},
+    { title: 'C15 · 5', items: [
+      {zh:'公平',tr:'adil'},
+      {zh:'内外一致',tr:'yakın-uzak ayrımı yapmamak, herkese eşit davranmak'},
+      {zh:'走后门',tr:'arkadan / tanıdık aracılığıyla iş çevirmek'},
+      {zh:'礼尚往来',tr:'nezaketin karşılıklı olması, karşılıklı hediyeleşme'},
+      {zh:'人情债',tr:'iyilik borcu, minnet borcu'}
+    ]},
+    { title: 'C15 · 6', items: [
+      {zh:'欠人情',tr:'iyilik borcu altına girmek'},
+      {zh:'还不清',tr:'ödeyememek, borcu kapatamamak'},
+      {zh:'加强联系',tr:'bağlantıyı güçlendirmek'},
+      {zh:'维持友谊',tr:'dostluğu sürdürmek'},
+      {zh:'拒绝',tr:'reddetmek'}
+    ]},
+    { title: 'C15 · 7', items: [
+      {zh:'不好意思',tr:'utanç / mahcubiyet duymak; çekinmek'},
+      {zh:'回报',tr:'karşılığını vermek, iyiliğe iyilikle karşılık vermek'},
+      {zh:'免得',tr:'...-mesin diye, ...-mekten kaçınarak'},
+      {zh:'负担',tr:'yük, sorumluluk (maddi/manevi)'},
+      {zh:'吃不消',tr:'altından kalkamamak, dayanamamak'}
+    ]},
+    { title: 'C15 · 8', items: [
+      {zh:'丧夫',tr:'kocasını kaybetmek (dul kalmak)'},
+      {zh:'慰问',tr:'başsağlığı dilemek, teselli etmek'},
+      {zh:'礼钱',tr:'hediye / yardım parası'},
+      {zh:'相当',tr:'eşdeğer olmak, denk gelmek'},
+      {zh:'无息贷款',tr:'faizsiz kredi'}
+    ]}
+  ];
+
+  const CONN_GROUPS = [
+    { title: 'C9 · Bağlaçlar', items: [
+      {zh:'那不是骂自己，而是谦词。',tr:'Bu kendini kötülemek değil, alçakgönüllü bir söz kullanmaktır. (不是……而是……)'},
+      {zh:'因为中国人认为谦虚是人的一种美德，所以不能自己夸自己。',tr:'Çinliler alçakgönüllülüğü bir erdem saydığı için kendini övemezsin. (因为……所以……)'},
+      {zh:'自满会给人带来损失，而谦虚却能带来好处。',tr:'Kendini beğenmek zarar getirir, oysa alçakgönüllülük fayda sağlar. (……而……)'},
+      {zh:'至于对别人，则要用敬词，表示礼貌。',tr:'Karşı tarafa gelince, nezaket göstermek için saygı sözleri kullanılır. (至于……则……)'},
+      {zh:'虽然准备了丰盛可口的饭菜，可还是要对客人说“没什么菜”。',tr:'Zengin ve lezzetli yemekler hazırlanmış olsa da misafire “özel bir şey yok” denir. (虽然……可……)'},
+      {zh:'若是不知道这种语言表达上的差别，在相互来往时就会产生很大的误会。',tr:'Bu anlatım farkını bilmezsen iletişimde büyük yanlış anlaşılmalar ortaya çıkar. (若是……就……)'},
+      {zh:'朋友之间是直截了当的，不需要这么客气，你对我用“鄙人”反而不好。',tr:'Arkadaş arasında açık konuşulur; “鄙人” demen tersine tuhaf kaçar. (……反而……)'}
+    ]},
+    { title: 'C12 · Bağlaçlar', items: [
+      {zh:'有些是熟悉的，有些是不熟悉的。',tr:'Bazıları tanıdık, bazıları tanıdık değil. (有些……有些……)'},
+      {zh:'小时候我想跟着大哥和二哥出去玩，可是二哥不让我去。',tr:'Çocukken ağabeylerimle dışarı çıkmak isterdim, ama ikinci ağabeyim izin vermedi. (……可是……)'},
+      {zh:'我们女同学在一起，谈男女平等，谈女权运动。',tr:'Kız arkadaşlarımızla bir araya gelip hem cinsiyet eşitliğini hem kadın hakları hareketini konuşurduk. (……，……)'},
+      {zh:'但爱情忽然来了，像大海的波涛不可阻挡，接着结婚也成了事实。',tr:'Ama aşk birden geldi, durdurulamaz dalgalar gibi; ardından evlilik de gerçekleşti. (但……接着……)'},
+      {zh:'直到我在这陌生的家里看着书架的时候，才醒悟到真正重要的时刻到了。',tr:'Yabancı evde kitaplığa bakana kadar gerçekten önemli anın geldiğini kavramadım. (直到……才……)'},
+      {zh:'我慢慢地从着急到生气，终于愤怒起来。',tr:'Yavaş yavaş endişeden öfkeye geçtim ve sonunda öfkelendim. (从……到……，终于……)'},
+      {zh:'要是那样，我就冷冷地说：大家都有会朋友的自由。',tr:'Öyle olsaydı soğukça “Herkesin arkadaşlarıyla görüşme özgürlüğü var” derdim. (要是……就……)'},
+      {zh:'虽然我会好好干，但我还是想干一番自己的事业。',tr:'Elimden geleni yapacağım ama yine de kendi işimi kurmak istiyorum. (虽然……但……)'}
+    ]},
+    { title: 'C13 · Bağlaçlar', items: [
+      {zh:'这样既锻炼了身体又可以一路游玩。',tr:'Böylece hem bedenimizi çalıştırıyor hem yol boyunca geziyoruz. (既……又……)'},
+      {zh:'最初我们打算坐飞机，后来想坐火车，甚至想过步行，最后还是决定骑自行车。',tr:'Önce uçak, sonra tren, hatta yürümeyi düşündük; sonunda bisiklete karar verdik. (最初……后来……甚至……最后……)'},
+      {zh:'这样既锻炼了身体，而又比步行快得多。',tr:'Böylece hem spor yapıyor hem de yürümekten çok daha hızlı gidiyoruz. (既……而又……)'},
+      {zh:'他们想让我们知难而退，但是我们不怕困难，要知难而进。',tr:'Zorluğu görüp geri çekilmemizi istediler; ama biz zorluktan korkmuyor, ilerliyoruz. (……但是……)'},
+      {zh:'越走坡越陡，我们也越累。',tr:'Yokuş yükseldikçe biz de daha çok yorulduk. (越……越……)'},
+      {zh:'是继续前进呢，还是回家？',tr:'Devam mı edelim, yoksa eve mi dönelim? (是……还是……)'},
+      {zh:'前进，那么前面的困难一定更多；要是回家，我们的目的没有达到。',tr:'Devam edersek önümüzde daha çok zorluk var; eve dönersek amacımıza ulaşamayız. (要是……那么……)'},
+      {zh:'他们一路上互相鼓励，互相帮助，所有的困难都被我们克服了。',tr:'Yol boyunca birbirimizi yüreklendirip yardımlaştık ve tüm zorlukları aştık. (互相……互相……)'},
+      {zh:'过去常常生病，现在身体比过去健康多了。',tr:'Eskiden sık sık hastalanırdık; şimdi sağlığımız eskisinden çok daha iyi. (过去……现在……比……多了)'}
+    ]},
+    { title: 'C14 · Bağlaçlar', items: [
+      {zh:'我现在很少回家，就是不愿意再和他们吵架了。',tr:'Eve pek gitmiyorum; çünkü bir daha tartışmak istemiyorum. (……就是……)'},
+      {zh:'由于交上了一些坏朋友，他犯了错误。',tr:'Kötü arkadaşlar edindiği için hata yaptı. (由于……)'},
+      {zh:'自从我犯错以后，爸妈就开始不停地唠叨了。',tr:'Hata yaptıktan sonra annem babam durmadan dırdır etmeye başladı. (自从……以后……)'},
+      {zh:'爸妈年纪都大了，我真的不想让他们再生气。',tr:'Anne babam yaşlandı, bu yüzden onları bir daha üzmek istemiyorum. (……，所以……)'},
+      {zh:'也许就是爸妈、哥姐对我太溺爱，才养成了我现在这样的坏脾气。',tr:'Belki de ailemin aşırı düşkünlüğü bu kötü huylumu oluşturdu. (也许就是……才……)'},
+      {zh:'可是我真的有很多话想说给爸妈听，就是不知道如何开口。',tr:'Ama söyleyecek çok şeyim var; yalnızca nasıl başlayacağımı bilmiyorum. (可是……就是……)'},
+      {zh:'为了证明我不会一错再错，我专门学了厨师手艺。',tr:'Aynı hatayı tekrarlamayacağımı kanıtlamak için aşçılık öğrendim. (为了……)'},
+      {zh:'虽然我会好好干，但我还是想干一番自己的事业。',tr:'Elimden geleni yapacağım, ama yine de kendi işimi kurmak istiyorum. (虽然……但……)'}
+    ]},
+    { title: 'C15 · Bağlaçlar', items: [
+      {zh:'本来打算去听音乐会，但没有买到票。',tr:'Konsere gitmeyi planlamıştım ama bilet alamadım. (本来……但……)'},
+      {zh:'我姐姐的朋友是经理，所以她每次都有多余的票。',tr:'Ablamın arkadaşı müdür olduğu için her zaman fazla bileti oluyor. (……所以……)'},
+      {zh:'在中国，你跟人家有“关系”，那么办事就会得到照应。',tr:'Çin’de bağlantın olursa işlerinde kayırılırsın. (……那么……)'},
+      {zh:'别人办件事要花十天半个月的，而你要是认识人，可能几天就行了。',tr:'Başkası on-on beş gün harcar, oysa tanıdığın varsa birkaç gün yeter. (……而……要是……就……)'},
+      {zh:'有关系不但不会吃亏，反而得到好处。',tr:'Bağlantı olması zarar vermekle kalmaz, tersine avantaj sağlar. (不但……反而……)'},
+      {zh:'关系越亲密就越随便，而关系越疏远就越客气。',tr:'İlişki yakınlaştıkça serbestlik artar; uzaklaştıkça kibarlık artar. (越……越……而……越……越……)'},
+      {zh:'因为中国人讲究“礼尚往来”，所以一般的人都不愿意欠人情。',tr:'Çinliler karşılıklı nezakete önem verdiği için kimse iyilik borcu altına girmek istemez. (因为……所以……)'},
+      {zh:'以免还不清这人情债。',tr:'Bu iyilik borcunu ödeyememekten çekinir. (以免……)'},
+      {zh:'如果你觉得不好意思拒绝别人却又不能帮忙，就应该回报同等的礼物。',tr:'Reddetmeye çekinirsen ama yardım da edemezsen eşdeğer bir hediye vermelisin. (如果……却……就……)'},
+      {zh:'应该送对方需要的并且也还得起的礼物，免得朋友感到不舒服。',tr:'Karşı tarafın ihtiyaç duyduğu ve karşılığını verebileceği hediyeyi vermeli, böylece arkadaş rahatsız olmamalı. (……并且……免得……)'},
+      {zh:'尽管以后要还礼，但可以慢慢地还。',tr:'İleride karşılığını vermek gerekse de yavaş yavaş verilebilir. (尽管……但……)'},
+      {zh:'如果你收到礼物马上就还，有时会让人感到太见外了。',tr:'Hediyeyi alır almaz hemen karşılığını verirsen karşı taraf bunu aşırı yabancılık sayabilir. (如果……就……)'}
+    ]}
+  ];
+
+  const SENT = SENT_GROUPS.flatMap(g => g.items);
+  const MARKED = MARKED_GROUPS.flatMap(g => g.items);
+  const WORDS = WORD_GROUPS.flatMap(g => g.items);
+  const CONN = CONN_GROUPS.flatMap(g => g.items);
+
+  const STOP = new Set(['bir','bir','ve','veya','ile','için','bu','şu','o','da','de','ki','ne','gibi','çok','daha','ama','fakat','ancak','yani','hem','her','hiç','sen','ben','o','biz','siz','onlar','ise','olarak','sonra','önce','gibi','kadar','o','the','a','an','of','to','in','and','or','for','is','are','was','were','be','been','with','that','this','it','as','at','by','on','from','not','but','his','her','their','you','we','they','he','she','has','have','had','will','would','can','could','should','do','did','does','so','if','than','then','when','who','which','what','my','your','our','its','into','out','up','down','over','about','also','there','here','very','just','only','more','most','some','any','all','no','nor','yet','still','because','while','although','though','however','therefore','thus','such','each','every','both','either','neither','one','two','three','four','five']);
+  function norm(s){ return String(s||'').toLowerCase().replace(/[.,!?;:()\[\]"'“”‘’…—–/\\\-]+/g,' ').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/\s+/g,' ').trim(); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  function keysOf(tr){ return norm(tr).split(/[^a-z0-9]+/).filter(w=>w.length>3 && !STOP.has(w)); }
+  function matchOf(val,tr){ const v=norm(val),ks=keysOf(tr); let hits=0,seen={}; ks.forEach(k=>{if(!seen[k]&&v.indexOf(k)>=0){seen[k]=1;hits++;}}); return {hits,total:ks.length}; }
+  function wordOk(val,ref){ const v=norm(val); if(!v) return false; const r=norm(ref); if(v===r||r.indexOf(v)>=0) return true; const vt=v.split(/[^a-z0-9]+/).filter(x=>x.length>=3&&!STOP.has(x)); const rt=r.split(/[^a-z0-9]+/).filter(x=>x.length>=3); return vt.some(x=>rt.some(y=>y.indexOf(x)>=0||x.indexOf(y)>=0)); }
+  function chunk(arr,n){ const out=[]; for(let i=0;i<arr.length;i+=n) out.push(arr.slice(i,i+n)); return out; }
+
+  const DONE = {sent:{},marked:{},word:{},conn:{}};
+  const GI = {};
+
+  function progHtml(kind,total){ return '<div class="p-prog" id="fp-prog-'+kind+'"><div class="p-track"><span class="p-fill"></span></div><span class="p-count">0 / '+total+' tamamlandı</span></div>'; }
+  function updateProg(kind){
+    const el=document.getElementById('fp-prog-'+kind); if(!el) return;
+    const total=kind==='sent'?SENT.length:kind==='marked'?MARKED.length:kind==='word'?WORDS.length:CONN.length;
+    const done=Object.keys(DONE[kind]).length;
+    const fill=el.querySelector('.p-fill'), cnt=el.querySelector('.p-count');
+    if(fill) fill.style.width=(total?(done/total*100):0)+'%';
+    if(cnt) cnt.textContent=done+' / '+total+' tamamlandı';
+  }
+  function updateChips(cid){
+    document.querySelectorAll('#'+cid+' .p-chip').forEach(chip=>{
+      const grp=document.querySelector('#'+cid+' .grp[data-gi="'+chip.dataset.gi+'"]'); if(!grp) return;
+      const items=grp.querySelectorAll('.p-item').length, done=grp.querySelectorAll('.p-item.ok').length;
+      chip.classList.toggle('done', items>0 && done===items);
+      chip.classList.toggle('partial', done>0 && done<items);
+    });
+  }
+  function setFb(kind,idx,ok,m){
+    const fb=document.getElementById('fp-'+kind+'-fb-'+idx); if(!fb) return;
+    const detail=m&&m.total?' · '+m.hits+'/'+m.total+' anahtar kelime':'';
+    fb.innerHTML=ok?'<span class="p-ok">✓ Doğru'+detail+'</span>':'<span class="p-bad">✗ Eksik'+detail+' — referansla karşılaştır</span>';
+  }
+  function setRef(kind,idx,open){
+    const ref=document.getElementById('fp-'+kind+'-ref-'+idx); if(!ref) return;
+    ref.classList.toggle('show',!!open);
+    const card=document.getElementById('fp-item-'+kind+'-'+idx), btn=card?card.querySelector('.p-reveal'):null;
+    if(btn){ btn.textContent=open?'Referansı gizle':'Referansı göster'; btn.setAttribute('aria-expanded',open?'true':'false'); }
+  }
+  function mark(kind,idx,ok){
+    const card=document.getElementById('fp-item-'+kind+'-'+idx); if(!card) return;
+    card.classList.toggle('ok',!!ok); card.classList.toggle('bad',!ok);
+    if(ok) DONE[kind][idx]=1; else delete DONE[kind][idx];
+    updateProg(kind); updateChips('fp-'+kind);
+  }
+  function groupHtml(cid,g,gi,kind,flat){
+    const isWord=kind==='word'||kind==='marked';
+    let h='<div class="grp" data-container="'+cid+'" data-gi="'+gi+'" style="display:'+(gi===0?'block':'none')+'">';
+    h+='<div class="p-grp-head"><b>'+esc(g.title)+'</b><span>'+g.items.length+(isWord?' kelime':' cümle')+'</span><button type="button" class="p-clear" onclick="fpClear(\''+cid+'\','+gi+')">Temizle</button></div>';
+    g.items.forEach(s=>{
+      const idx=flat.indexOf(s);
+      h+='<div class="p-item'+(isWord?' p-word':'')+'" id="fp-item-'+kind+'-'+idx+'" data-kind="'+kind+'" data-idx="'+idx+'">';
+      if(isWord){
+        h+='<div class="p-word-row"><span class="p-term" lang="zh">'+esc(s.zh)+'</span><input type="text" id="fp-'+kind+'-in-'+idx+'" placeholder="Türkçe karşılığı..." autocomplete="off" spellcheck="false"></div>'
+          +'<div class="p-actions"><button type="button" class="p-check" onclick="fpCheck(\''+kind+'\','+idx+')">Kontrol</button><button type="button" class="p-reveal" aria-expanded="false" onclick="fpReveal(\''+kind+'\','+idx+',this)">Referansı göster</button></div>';
+      } else {
+        h+='<div class="p-item-head"><span class="p-src">'+esc(g.title.split('·')[0].trim())+'</span><div class="p-zh" lang="zh">'+esc(s.zh)+'</div></div>'
+          +'<textarea id="fp-'+kind+'-in-'+idx+'" rows="2" placeholder="Türkçe çevirini yaz..."></textarea>'
+          +'<div class="p-actions"><button type="button" class="p-check" onclick="fpCheck(\''+kind+'\','+idx+')">Kontrol</button><button type="button" class="p-reveal" aria-expanded="false" onclick="fpReveal(\''+kind+'\','+idx+',this)">Referansı göster</button></div>';
+      }
+      h+='<div class="p-fb" id="fp-'+kind+'-fb-'+idx+'"></div><div class="p-ref" id="fp-'+kind+'-ref-'+idx+'"><b>Referans:</b> '+esc(s.tr)+'</div></div>';
+    });
+    return h+'</div>';
+  }
+  function render(cid,groups,flat,kind){
+    const el=document.getElementById(cid); if(!el) return;
+    const isWord=kind==='word'||kind==='marked', total=flat.length;
+    let h='<div class="p-toolbar"><div class="p-meta"><span class="p-pill">'+groups.length+' grup</span><span class="p-pill">'+total+(isWord?' kelime':' cümle')+'</span>'+(isWord?'<span class="p-pill">5\'erli</span>':'')+'</div>'+progHtml(kind,total)+'</div>';
+    h+='<div class="p-nav"><button type="button" class="p-arrow" onclick="fpStep(\''+cid+'\',-1)" aria-label="Önceki grup">‹</button><div class="p-chips">';
+    groups.forEach((g,gi)=>{ const lbl=/^Grup /.test(g.title)?'G'+g.title.replace(/[^0-9]/g,''):g.title; h+='<button type="button" class="p-chip'+(gi===0?' active':'')+'" data-gi="'+gi+'" onclick="fpShowGrp(\''+cid+'\','+gi+')">'+esc(lbl)+'</button>'; });
+    h+='</div><button type="button" class="p-arrow" onclick="fpStep(\''+cid+'\',1)" aria-label="Sonraki grup">›</button><span class="p-pos" id="pos-'+cid+'">1 / '+groups.length+'</span></div>';
+    groups.forEach((g,gi)=>{ h+=groupHtml(cid,g,gi,kind,flat); });
+    el.innerHTML=h; GI[cid]=0; updateProg(kind); updateChips(cid);
+  }
+  window.fpShowGrp=function(cid,gi){
+    document.querySelectorAll('#'+cid+' .grp').forEach(d=>{ d.style.display=d.getAttribute('data-gi')===String(gi)?'block':'none'; });
+    GI[cid]=gi;
+    const total=document.querySelectorAll('#'+cid+' .grp').length, pos=document.getElementById('pos-'+cid);
+    if(pos) pos.textContent=(gi+1)+' / '+total;
+    document.querySelectorAll('#'+cid+' .p-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.gi===String(gi)));
+    const chip=document.querySelector('#'+cid+' .p-chip[data-gi="'+gi+'"]');
+    if(chip&&chip.parentElement){ const box=chip.parentElement, target=chip.offsetLeft-box.clientWidth/2+chip.offsetWidth/2; box.scrollTo({left:target<0?0:target,behavior:'smooth'}); }
+  };
+  window.fpStep=function(cid,dir){
+    const total=document.querySelectorAll('#'+cid+' .grp').length; if(!total) return;
+    let cur=(GI[cid]||0)+dir; if(cur<0) cur=total-1; if(cur>=total) cur=0;
+    window.fpShowGrp(cid,cur);
+  };
+  window.fpClear=function(cid,gi){
+    const grp=document.querySelector('#'+cid+' .grp[data-gi="'+gi+'"]'); if(!grp) return;
+    grp.querySelectorAll('textarea,input').forEach(t=>{t.value='';});
+    grp.querySelectorAll('.p-item').forEach(card=>{ card.classList.remove('ok','bad'); const kind=card.dataset.kind, idx=card.dataset.idx;
+      const fb=document.getElementById('fp-'+kind+'-fb-'+idx); if(fb) fb.textContent='';
+      setRef(kind,idx,false);
+    });
+    const kind=cid.replace('fp-',''); DONE[kind]={};
+    document.querySelectorAll('#'+cid+' .p-item.ok').forEach(c=>DONE[kind][c.dataset.idx]=1);
+    updateProg(kind); updateChips(cid);
+  };
+  window.fpReveal=function(kind,idx){
+    const ref=document.getElementById('fp-'+kind+'-ref-'+idx);
+    if(ref) setRef(kind,idx,!ref.classList.contains('show'));
+  };
+  window.fpCheck=function(kind,idx){
+    const el=document.getElementById('fp-'+kind+'-in-'+idx); if(!el) return;
+    let ok=false,m=null;
+    if(kind==='marked'||kind==='word'){
+      const arr=kind==='marked'?MARKED:WORDS; ok=wordOk(el.value,arr[idx].tr);
+      const fb=document.getElementById('fp-'+kind+'-fb-'+idx);
+      if(fb) fb.innerHTML=ok?'<span class="p-ok">✓ Doğru</span>':'<span class="p-bad">✗ Tekrar dene — referansa bak</span>';
+    } else {
+      const arr=kind==='sent'?SENT:CONN; m=matchOf(el.value,arr[idx].tr);
+      ok=m.total?(m.hits>=Math.max(1,Math.min(2,m.total))):el.value.trim().length>0;
+      setFb(kind,idx,ok,m);
+    }
+    setRef(kind,idx,true); mark(kind,idx,ok);
+  };
+  function init(){
+    render('fp-sent',SENT_GROUPS,SENT,'sent');
+    render('fp-marked',MARKED_GROUPS,MARKED,'marked');
+    const wordGroups=chunk(WORDS,5).map((items,i)=>({title:'Grup '+(i+1),items}));
+    render('fp-word',wordGroups,WORDS,'word');
+    render('fp-conn',CONN_GROUPS,CONN,'conn');
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Enter') return;
+      const t=e.target; if(!t||!t.id) return;
+      const m=t.id.match(/^fp-(word|marked)-in-(\d+)$/);
+      if(m&&!e.shiftKey){ e.preventDefault(); if(t.value.trim()) window.fpCheck(m[1],+m[2]); const grp=t.closest('.grp'), inputs=grp?grp.querySelectorAll('input'):[]; for(let i=0;i<inputs.length;i++){ if(inputs[i]===t&&inputs[i+1]){ inputs[i+1].focus(); break; } } return; }
+      const s=t.id.match(/^fp-(sent|conn)-in-(\d+)$/);
+      if(s&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); window.fpCheck(s[1],+s[2]); }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+
+
+<script>
+/* Explicit reveal buttons must always show Turkish, even if "Türkçeyi gizle" was left on. */
+(function () {
+  const REVEAL_SEL = '.pbtn, .p-reveal, .p-check, .cwp-toggle, #edabcPracticeToggle, '
+    + '[onclick*="tog("], [onclick*="eveal"], [onclick*="heck"]';
+  function ensureTurkishVisible() {
+    if (!document.body.classList.contains('hide-turkish')) return;
+    if (typeof window.toggleTurkish === 'function') {
+      window.toggleTurkish();
+    } else {
+      document.body.classList.remove('hide-turkish');
+      try { localStorage.setItem('cv.turkish', '0'); } catch (_) {}
+      const b = document.getElementById('toggleTurkishBtn');
+      if (b) {
+        b.classList.remove('on');
+        b.dataset.tip = 'Türkçeyi gizle';
+        b.setAttribute('aria-label', 'Türkçeyi gizle');
+      }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    const t = e.target;
+    if (t && t.closest && t.closest(REVEAL_SEL)) ensureTurkishVisible();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)
+        && e.target && e.target.closest && e.target.closest('.p-item')) {
+      ensureTurkishVisible();
+    }
+  }, true);
+  window.ensureTurkishVisible = ensureTurkishVisible;
+})();
+</script>
+
 </body>
 </html>
