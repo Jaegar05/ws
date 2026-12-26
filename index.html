@@ -258,6 +258,87 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
+
+        /* Final Sınav Takvimi (sidebar) */
+        #master-sidebar .final-panel {
+            margin: 14px 12px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: #1c1c1c;
+            overflow: hidden;
+        }
+        #master-sidebar .final-panel > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 11px 12px;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid transparent;
+            user-select: none;
+        }
+        #master-sidebar .final-panel > summary::-webkit-details-marker { display: none; }
+        #master-sidebar .final-panel > summary::after { content: '⌄'; font-size: 1rem; transition: transform .2s; }
+        #master-sidebar .final-panel[open] > summary { border-bottom-color: var(--border-color); }
+        #master-sidebar .final-panel[open] > summary::after { transform: rotate(180deg); }
+        #master-sidebar .final-panel .final-hint {
+            font-weight: 400;
+            font-size: .72rem;
+            color: var(--text-secondary);
+        }
+        #master-sidebar .final-panel .exam-list { padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+        #master-sidebar .final-panel .exam-item {
+            display: block;
+            padding: 8px 9px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: #232323;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+        #master-sidebar .final-panel .exam-item:hover {
+            background: #2c2c2c;
+            border-color: var(--accent-color);
+        }
+        #master-sidebar .final-panel .exam-top,
+        #master-sidebar .final-panel .exam-bottom {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        #master-sidebar .final-panel .exam-date {
+            font-size: .74rem;
+            font-weight: 700;
+            color: var(--highlight-text);
+            white-space: nowrap;
+        }
+        #master-sidebar .final-panel .exam-time {
+            font-size: .74rem;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        #master-sidebar .final-panel .exam-course {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #master-sidebar .final-panel .exam-meta {
+            font-size: .72rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        #master-sidebar.collapsed .final-panel { display: none; }
+        @media (max-width: 480px) {
+            #master-sidebar .final-panel { margin: 12px 10px; }
+        }
     </style>
 </head>
 <body>
@@ -299,6 +380,44 @@
             <a onclick="switchPortal(event, 'p9')" title="9. AÜ AÖS Soru Bankası">
                 <i>🏛️</i><span>9. AÜ AÖS Soru Bankası</span>
             </a>
+            <details class="final-panel" id="final-takvim" open>
+                <summary><span>📅 Final Sınav Takvimi</span><span class="final-hint">8 sınav</span></summary>
+                <div class="exam-list">
+                    <div class="final-hint" style="padding:2px 4px 4px;">Tarih / Gün · Saat — Ders — Salon · Hoca</div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p6')" title="Çeviri — 164 / İmge">
+                <div class="exam-top"><span class="exam-date">28.12.26 · Pazartesi</span><span class="exam-time">09.00-10.00</span></div>
+                <div class="exam-bottom"><span class="exam-course">Çeviri</span><span class="exam-meta">164 · İmge</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p7')" title="HSK Hazırlık — 179 / Ecem">
+                <div class="exam-top"><span class="exam-date">29.12.26 · Salı</span><span class="exam-time">10.30-11.15</span></div>
+                <div class="exam-bottom"><span class="exam-course">HSK Hazırlık</span><span class="exam-meta">179 · Ecem</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p1')" title="Dinleme Anlama — 179 / Adila">
+                <div class="exam-top"><span class="exam-date">30.12.26 · Çarşamba</span><span class="exam-time">10.30-11.30</span></div>
+                <div class="exam-bottom"><span class="exam-course">Dinleme Anlama</span><span class="exam-meta">179 · Adila</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p8')" title="Günlük Konuşma — DD Kütüphanesi / Maierhaba">
+                <div class="exam-top"><span class="exam-date">31.12.26 · Perşembe</span><span class="exam-time">09.00-12.30</span></div>
+                <div class="exam-bottom"><span class="exam-course">Günlük Konuşma</span><span class="exam-meta">DD Kütüphanesi · Maierhaba</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p2')" title="Okuma Anlama — 164 / Ertuğrul">
+                <div class="exam-top"><span class="exam-date">04.01.27 · Pazartesi</span><span class="exam-time">09.30-10.30</span></div>
+                <div class="exam-bottom"><span class="exam-course">Okuma Anlama</span><span class="exam-meta">164 · Ertuğrul</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p5')" title="Yazılı Anlatım — 179 / Lihua">
+                <div class="exam-top"><span class="exam-date">05.01.27 · Salı</span><span class="exam-time">11.30-12.30</span></div>
+                <div class="exam-bottom"><span class="exam-course">Yazılı Anlatım</span><span class="exam-meta">179 · Lihua</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p4')" title="Sözlü Anlatım — DD Kütüphanesi / Maierhaba">
+                <div class="exam-top"><span class="exam-date">06.01.27 · Çarşamba</span><span class="exam-time">09.00-12.30</span></div>
+                <div class="exam-bottom"><span class="exam-course">Sözlü Anlatım</span><span class="exam-meta">DD Kütüphanesi · Maierhaba</span></div>
+            </div>
+            <div class="exam-item" role="button" tabindex="0" onclick="openExamPortal(event, 'p3')" title="UA örgütler ve BM — 101 / Derya">
+                <div class="exam-top"><span class="exam-date">06.01.27 · Çarşamba</span><span class="exam-time">15.30-16.05</span></div>
+                <div class="exam-bottom"><span class="exam-course">UA örgütler ve BM</span><span class="exam-meta">101 · Derya</span></div>
+            </div>
+                </div>
+            </details>
         </nav>
     </div>
 
@@ -347,6 +466,42 @@
             event.currentTarget.classList.add('active');
             if (window.matchMedia('(max-width: 900px)').matches) closeMobileSidebar();
         }
+
+
+        function openExamPortal(event, portalId) {
+            document.querySelectorAll('.portal-frame').forEach(frame => {
+                frame.classList.remove('active');
+            });
+            document.getElementById(portalId).classList.add('active');
+
+            document.querySelectorAll('#master-sidebar nav > a').forEach(link => {
+                link.classList.remove('active');
+            });
+            var target = document.querySelector('#master-sidebar nav > a[onclick*="\'' + portalId + '\'"]');
+            if (target) target.classList.add('active');
+            if (window.matchMedia('(max-width: 900px)').matches) closeMobileSidebar();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('exam-item')) {
+                e.preventDefault();
+                e.target.click();
+            }
+        });
+
+        // Final Sınav Takvimi açık/kapalı durumunu hatırla
+        (function () {
+            const panel = document.getElementById('final-takvim');
+            const key = 'index_final_takvim_open_v1';
+            if (!panel) return;
+            try {
+                const saved = localStorage.getItem(key);
+                if (saved !== null) panel.open = saved === '1';
+            } catch (e) {}
+            panel.addEventListener('toggle', () => {
+                try { localStorage.setItem(key, panel.open ? '1' : '0'); } catch (e) {}
+            });
+        })();
 
         window.addEventListener('resize', () => {
             if (!window.matchMedia('(max-width: 900px)').matches) closeMobileSidebar();
