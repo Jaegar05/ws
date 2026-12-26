@@ -55,10 +55,10 @@
         #app *:not(i):not(svg) {
             font-family: "StudyKaiTi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
         }
-        /* Yazı boyutu denetimi: yalnızca Çince metinleri ölçekler, Türkçe arayüz sabit kalır. */
+        /* Yazı boyutu: yalnızca Çince metinleri ölçekler, Türkçe arayüz sabit kalır. */
         :root {
-            --hsk-cjk-base: 30px;
-            --hsk-cjk-scale: 1;
+            --hsk-cjk-scale: 1.25;
+            --hsk-cjk-zoom: 1;
         }
         /* Çince metinler: KaiTi, istisnasız. */
         #app .font-kaiti,
@@ -67,42 +67,27 @@
         #app .hq-cjk *:not(i):not(svg) {
             font-family: KaiTi, "楷体", STKaiti, serif !important;
         }
-        #app .hq-cjk {
-            font-size: calc(var(--hsk-cjk-base) * var(--hsk-cjk-scale)) !important;
-            line-height: 1.6;
+        /* 125% = özgün normal Çince boyutu; kaydırıcı yalnızca Çince öğeleri ölçekler. */
+        #app .hq-cjk:not(.hq-cjk .hq-cjk) { zoom: var(--hsk-cjk-zoom, 1); }
+        .hq-font-panel {
+            position: absolute; right: 0; top: calc(100% + 8px); width: 240px;
+            background: #111827; border: 1px solid #374151; border-radius: 12px;
+            padding: 14px 15px 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); z-index: 60;
         }
-        #app .hq-cjk *:not(i):not(svg) { font-size: inherit !important; }
-        .hsk-font-wrap { position: relative; }
-        .hsk-font-pop {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            width: 236px;
-            background: #111827;
-            border: 1px solid #374151;
-            border-radius: 14px;
-            padding: 14px 15px 12px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-            z-index: 60;
+        .hq-font-panel-head {
+            display: flex; justify-content: space-between; align-items: center;
+            color: #f3f4f6; font-size: 13px; font-weight: 700; margin-bottom: 10px;
         }
-        .hsk-font-pop-head {
-            display: flex; align-items: baseline; justify-content: space-between;
-            margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #f3f4f6;
-        }
-        .hsk-font-pop-head span { color: #34d399; font-variant-numeric: tabular-nums; }
-        .hsk-font-pop input[type="range"] {
-            width: 100%; height: 22px; accent-color: #10b981; cursor: pointer; background: transparent;
-        }
-        .hsk-font-pop-scale {
-            display: flex; justify-content: space-between;
-            font-size: 10px; color: #9ca3af; margin-top: 2px;
-        }
-        .hsk-font-pop-reset {
+        .hq-font-panel-head span { color: #34d399; font-variant-numeric: tabular-nums; }
+        .hq-font-panel input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
+        .hq-font-panel-scale { display: flex; justify-content: space-between; font-size: 10px; color: #9ca3af; margin-top: 2px; }
+        .hq-font-pop-hint { font-size: 11px; color: #9ca3af; margin-top: 8px; line-height: 1.4; }
+        .hq-font-panel-reset {
             margin-top: 10px; width: 100%; padding: 7px 10px; border-radius: 9px;
             border: 1px solid #374151; background: #1f2937; color: #d1d5db;
             font: inherit; font-size: 12px; cursor: pointer; transition: all 0.15s;
         }
-        .hsk-font-pop-reset:hover { color: #34d399; border-color: rgba(52, 211, 153, 0.45); }
+        .hq-font-panel-reset:hover { color: #34d399; border-color: rgba(52, 211, 153, 0.45); }
         .hq-wordbank-sticky {
             top: calc(var(--hsk-sticky-top, 4.25rem) + 0.75rem);
         }
@@ -184,18 +169,19 @@
                         <span class="text-red-300 font-semibold">· {{ totalWrong }} yanlış</span>
                     </div>
 
-                    <div class="hsk-font-wrap" id="hskFontWrap">
-                        <button type="button" @click.stop="toggleFontPanel" id="hskFontBtn"
-                            class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 px-3 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-1.5 shrink-0"
+                    <div class="relative" id="hskFontWrap">
+                        <button type="button" id="hskFontBtn" @click.stop="toggleFontPanel"
+                            class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 px-3 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 shrink-0"
                             title="Yazı boyutu" aria-label="Yazı boyutu" :aria-expanded="fontPanelOpen ? 'true' : 'false'">
-                            <i class="fa-solid fa-text-height text-gray-400"></i><span>Aa</span>
+                            <i class="fa-solid fa-text-height text-gray-400"></i><span>Aa</span><span class="hidden sm:inline text-xs">Yazı boyutu</span>
                         </button>
-                        <div v-show="fontPanelOpen" class="hsk-font-pop" role="dialog" aria-label="Çince yazı boyutu">
-                            <div class="hsk-font-pop-head"><b>Çince yazı boyutu</b><span>{{ cjkFontScale }}%</span></div>
-                            <input type="range" id="hskCjkFontRange" min="100" max="200" step="5" :value="cjkFontScale"
-                                @input="applyCjkFontScale($event.target.value)" aria-label="Çince yazı boyutu yüzdesi">
-                            <div class="hsk-font-pop-scale"><span>100%</span><span>150%</span><span>200%</span></div>
-                            <button type="button" class="hsk-font-pop-reset" @click="setCjkFontScale(100)">Varsayılana dön</button>
+                        <div v-show="fontPanelOpen" class="hq-font-panel" role="dialog" aria-label="Çince yazı boyutu">
+                            <div class="hq-font-panel-head"><b>Çince yazı boyutu</b><span>{{ Math.round(cjkFontScale * 100) }}%</span></div>
+                            <input type="range" min="100" max="260" step="5" :value="Math.round(cjkFontScale * 100)"
+                                @input="setCjkFontScale($event.target.value / 100)" aria-label="Çince yazı boyutu yüzdesi">
+                            <div class="hq-font-panel-scale"><span>100%</span><span>180%</span><span>260%</span></div>
+                            <div class="hq-font-pop-hint">Yalnızca Çince (hanzi) metinler büyür/küçülür; Türkçe arayüz sabit kalır.</div>
+                            <button type="button" class="hq-font-panel-reset" @click="setCjkFontScale(1.25)">Varsayılan boyut</button>
                         </div>
                     </div>
 
@@ -549,11 +535,52 @@
                         </span>
                         <i :class="infoFinalOpen ? 'fa-chevron-up' : 'fa-chevron-down'" class="fa-solid text-gray-500 text-sm shrink-0"></i>
                     </button>
-                    <div v-show="infoFinalOpen" class="space-y-3 pt-5">
-                        <p class="text-sm font-semibold text-gray-200">Kapsam HSK51006-51007</p>
-                        <p class="text-sm leading-relaxed text-gray-300">1 - Kelime bölümü için son iki kelime quizindeki kelimelere odaklanın. - ? Puan</p>
-                        <p class="text-sm leading-relaxed text-gray-300">2 - Sorularda metinler aynı olacak ama sorular farklı olacak. - ? Puan</p>
-                        <p class="text-sm leading-relaxed text-gray-300">3 - Ödev olan bölüm: HSK 3.0 5.seviye konuşma sorularının yanıtlanmış ve teslim edilmiş hali. - 20 puan</p>
+                    <div v-show="infoFinalOpen" class="space-y-4 pt-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-800/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                                <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold flex items-center space-x-2">
+                                    <i class="fa-solid fa-layer-group text-red-400"></i>
+                                    <span>Kapsam</span>
+                                </div>
+                                <div class="text-lg font-bold text-gray-100 font-kaiti">HSK 51006 – 51007</div>
+                                <div class="text-[13px] text-gray-400">Vize ile aynı iki testin kapsamı; puan dağılımı aşağıdaki bölümlerde belirtilmiştir.</div>
+                            </div>
+
+                            <div class="bg-gray-800/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                                <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold flex items-center space-x-2">
+                                    <i class="fa-solid fa-chart-pie text-red-400"></i>
+                                    <span>Genel Bilgi</span>
+                                </div>
+                                <div class="text-[13px] text-gray-300 leading-relaxed">Metinler <strong class="text-gray-100">aynı</strong> kalacak, <strong class="text-gray-100">sorular farklı</strong> olacak.</div>
+                                <div class="text-[13px] text-gray-300 leading-relaxed">Ödev bölümü değerlendirmeye dâhildir.</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-800/80 flex items-start space-x-3">
+                                <i class="fa-solid fa-book text-red-400 text-xl mt-0.5 shrink-0"></i>
+                                <div>
+                                    <h3 class="font-bold text-gray-200">1. Kelime Bölümü <span class="text-xs font-normal text-gray-400 ml-1">? puan</span></h3>
+                                    <p class="text-[13px] text-gray-300 mt-0.5">Son iki kelime quizindeki (<strong class="text-gray-100">HSK51006</strong> ve <strong class="text-gray-100">HSK51007</strong>) kelimelere odaklanın.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-800/80 flex items-start space-x-3">
+                                <i class="fa-solid fa-file-lines text-red-400 text-xl mt-0.5 shrink-0"></i>
+                                <div>
+                                    <h3 class="font-bold text-gray-200">2. Soru Bölümü <span class="text-xs font-normal text-gray-400 ml-1">? puan</span></h3>
+                                    <p class="text-[13px] text-gray-300 mt-0.5">Sorulardaki metinler aynı olacak; <strong class="text-gray-100">sorular farklı</strong> gelebilir.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-emerald-950/30 p-4 rounded-xl border border-emerald-800/50 flex items-start space-x-3">
+                                <i class="fa-solid fa-microphone text-emerald-400 text-xl mt-0.5 shrink-0"></i>
+                                <div>
+                                    <h3 class="font-bold text-emerald-200">3. Ödev Bölümü <span class="text-xs font-normal text-emerald-300/70 ml-1">20 puan</span></h3>
+                                    <p class="text-[13px] text-gray-300 mt-0.5"><strong class="text-gray-100">HSK 3.0 5. seviye</strong> konuşma sorularının yanıtlanmış ve teslim edilmiş hâli.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 </div>
@@ -1255,7 +1282,7 @@
                                     </div>
                                     <div v-else class="bg-red-950/50 border border-red-700/60 text-red-200 rounded-lg px-4 py-2.5 text-sm">
                                         <div class="font-semibold"><i class="fa-solid fa-circle-xmark mr-1.5"></i>Yanlış</div>
-                                        <div class="mt-1 text-gray-300">Doğru cevap: <span class="font-kaiti text-emerald-300 text-base">{{ memoryQuizCurrent.item.answer }}</span></div>
+                                        <div class="mt-1 text-gray-300">Doğru cevap: <span class="font-kaiti hq-cjk text-emerald-300 text-base">{{ memoryQuizCurrent.item.answer }}</span></div>
                                     </div>
                                     <button @click="nextMemoryQuiz" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-lg transition">
                                         {{ memoryQuizIndex + 1 >= memoryQuizQueue.length ? 'Sonuçları Gör' : 'Sonraki Soru' }}
@@ -1291,8 +1318,8 @@
                                 <div class="divide-y divide-gray-800/60 max-h-80 overflow-y-auto">
                                     <div v-for="r in memoryQuizResults.filter(x => !x.correct)" :key="r.id" class="px-4 py-3 space-y-1">
                                         <div class="text-xs text-gray-500">{{ r.item.exam }} · Soru {{ r.item.num }}</div>
-                                        <div class="text-sm text-gray-300 font-kaiti line-clamp-2">{{ r.item.prompt || r.item.context.slice(0, 90) }}</div>
-                                        <div class="text-sm text-emerald-300 font-kaiti">→ {{ r.item.answer }}</div>
+                                        <div class="text-sm text-gray-300 font-kaiti hq-cjk line-clamp-2">{{ r.item.prompt || r.item.context.slice(0, 90) }}</div>
+                                        <div class="text-sm text-emerald-300 font-kaiti hq-cjk">→ {{ r.item.answer }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1318,10 +1345,10 @@
                                         <td class="px-2 sm:px-4 py-2.5 font-semibold text-gray-200 whitespace-nowrap">{{ item.exam }}</td>
                                         <td class="px-2 sm:px-4 py-2.5 font-mono text-gray-400">{{ item.num }}</td>
                                         <td class="px-2 sm:px-4 py-2.5 max-w-[320px]">
-                                            <div class="font-kaiti text-[15px] text-gray-200 line-clamp-2">{{ item.prompt || item.context }}</div>
+                                            <div class="font-kaiti hq-cjk text-[15px] text-gray-200 line-clamp-2">{{ item.prompt || item.context }}</div>
                                             <div class="text-[11px] text-gray-500 mt-1 line-clamp-2">{{ (item.optionsList || []).join(' · ') }}</div>
                                         </td>
-                                        <td class="px-2 sm:px-4 py-2.5 font-kaiti text-emerald-300 text-[16px]">{{ item.answer }}</td>
+                                        <td class="px-2 sm:px-4 py-2.5 font-kaiti hq-cjk text-emerald-300 text-[16px]">{{ item.answer }}</td>
                                         <td class="px-2 sm:px-4 py-2.5 text-center">
                                             <span class="px-2 py-0.5 rounded border text-[11px] font-bold" :class="memoryStatusClass(item.id)">{{ memoryStatusLabel(item.id) }}</span>
                                         </td>
@@ -1512,7 +1539,7 @@
                         <div class="divide-y divide-gray-800/60">
                             <div v-for="w in vocabFilteredWords.slice(0, vocabListLimit)" :key="'list-' + w.zh" class="px-4 py-3 flex flex-wrap items-center gap-3 hover:bg-gray-800/40 transition">
                                 <div class="w-16 shrink-0">
-                                    <div class="font-kaiti text-2xl text-gray-100">{{ w.zh }}</div>
+                                    <div class="font-kaiti hq-cjk text-2xl text-gray-100">{{ w.zh }}</div>
                                     <div class="text-[11px] text-gray-500">{{ w.pinyin }}</div>
                                 </div>
                                 <div class="flex-1 min-w-[150px] text-sm text-gray-300">{{ w.tr }}</div>
@@ -1541,11 +1568,11 @@
                                 </div>
                                 <div class="min-w-0">
                                     <h2 class="text-xl sm:text-2xl font-bold text-gray-100 font-kaiti">HSK51007 Kelime Quizi</h2>
-                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed">
+                                    <p class="text-base text-gray-300 mt-1.5 leading-relaxed">
                                         Ad Soyad: <strong class="text-white">Arda Yavuz</strong> | Tarih: <strong class="text-white">21 / 12 / 2026</strong> | Puan:
                                         <strong class="text-emerald-300 font-mono">{{ hqCheckedAny ? hqScore : '_____' }}</strong> / 100
                                     </p>
-                                    <p class="text-sm text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
+                                    <p class="text-base text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
                                         Bu quiz, H51007 numaralı HSK 5 sınavının dinleme, okuma ve yazma bölümlerinden seçilmiş 60 adet orta seviye kelimeden oluşmaktadır.
                                     </p>
                                 </div>
@@ -1616,7 +1643,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <button v-for="opt in q.options" :key="opt.key" type="button" @click="hqSetAnswer(q.num, opt.key)"
                                         :class="[
-                                            'w-full text-left px-3 py-2.5 rounded-lg border text-sm sm:text-[15px] leading-snug transition flex items-start gap-2',
+                                            'w-full text-left px-3 py-2.5 rounded-lg border text-[13px] sm:text-sm leading-snug transition flex items-start gap-2',
                                             hqState(q.num) === 'correct' && opt.key === q.answer ? 'bg-emerald-950/60 border-emerald-600 text-emerald-200' :
                                             hqState(q.num) === 'wrong' && hqAnswers[q.num] === opt.key ? 'bg-red-950/60 border-red-600 text-red-200' :
                                             hqState(q.num) === 'wrong' && opt.key === q.answer ? 'bg-emerald-950/40 border-emerald-700 text-emerald-300' :
@@ -1629,8 +1656,8 @@
                                         <i v-else-if="hqState(q.num) === 'wrong' && hqAnswers[q.num] === opt.key" class="fa-solid fa-xmark ml-auto text-red-400 shrink-0"></i>
                                     </button>
                                 </div>
-                                <p v-if="hqState(q.num) === 'correct'" class="text-sm text-emerald-300">✅ Doğru! +2 puan</p>
-                                <p v-else-if="hqState(q.num) === 'wrong'" class="text-sm text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> {{ hqOptionText(q, q.answer) }}</p>
+                                <p v-if="hqState(q.num) === 'correct'" class="text-[13px] text-emerald-300">✅ Doğru! +2 puan</p>
+                                <p v-else-if="hqState(q.num) === 'wrong'" class="text-[13px] text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> {{ hqOptionText(q, q.answer) }}</p>
                             </div>
                         </div>
                     </div>
@@ -1649,7 +1676,7 @@
 
                         <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
                             <div class="px-4 py-3 border-b border-gray-800 text-sm font-semibold text-gray-400 uppercase tracking-wider">Anlamlar / A–J</div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 px-4 py-3 text-sm text-gray-300">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 px-4 py-3 text-[13px] text-gray-300">
                                 <div v-for="opt in hqMatchOptions" :key="'hq-opt-' + opt.key"><strong class="text-sky-300">{{ opt.key }})</strong> {{ opt.text }}</div>
                             </div>
                         </div>
@@ -1672,7 +1699,7 @@
                                     </select>
                                     <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-sm px-3 py-2 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">Kontrol Et</button>
                                 </div>
-                                <div class="text-sm leading-snug">
+                                <div class="text-[13px] leading-snug">
                                     <span v-if="hqState(q.num) === 'correct'" class="text-emerald-300">✅ Doğru! +1 puan</span>
                                     <span v-else-if="hqState(q.num) === 'wrong'" class="text-red-300">❌ Yanlış! Doğru: <strong>{{ q.answer }})</strong> {{ hqMatchOptionText(q.answer) }}</span>
                                     <span v-else class="text-gray-500">Doğru anlamı seçin</span>
@@ -1700,7 +1727,7 @@
                                     class="px-3 sm:px-4 py-3 space-y-2 transition"
                                     :class="hqState(q.num) === 'correct' ? 'bg-emerald-950/20' : hqState(q.num) === 'wrong' ? 'bg-red-950/20' : hqDragOverNum === q.num ? 'bg-violet-950/25 ring-2 ring-violet-500/50' : ''">
                                     <div class="flex items-start justify-between gap-3">
-                                        <p class="text-sm sm:text-[15px] leading-loose text-gray-200 min-w-0">
+                                        <p class="text-[13px] sm:text-sm leading-loose text-gray-200 min-w-0">
                                             <span class="text-emerald-300 tabular-nums">{{ q.num }}.</span>
                                             <span class="hq-cjk">{{ q.before }}</span>
                                             <input :value="hqAnswers[q.num] || ''" @input="hqSetAnswer(q.num, $event.target.value)" @keyup.enter="hqCheck(q.num)"
@@ -1713,23 +1740,26 @@
                                         </p>
                                         <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-sm px-3 py-2 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">Kontrol Et</button>
                                     </div>
-                                    <p v-if="hqState(q.num) === 'correct'" class="text-sm text-emerald-300">✅ Doğru! +1.5 puan</p>
-                                    <p v-else-if="hqState(q.num) === 'wrong'" class="text-sm text-red-300">❌ Yanlış! Doğru cevap: <strong class="font-kaiti hq-cjk text-lg">{{ hqCorrectAnswer(q.num) }}</strong></p>
+                                    <p v-if="hqState(q.num) === 'correct'" class="text-[13px] text-emerald-300">✅ Doğru! +1.5 puan</p>
+                                    <p v-else-if="hqState(q.num) === 'wrong'" class="text-[13px] text-red-300">❌ Yanlış! Doğru cevap: <strong class="font-kaiti hq-cjk text-lg">{{ hqCorrectAnswer(q.num) }}</strong></p>
                                 </div>
                             </div>
 
                             <div class="bg-gray-900 border border-emerald-800/40 rounded-xl p-3 sm:p-4 space-y-2 sticky hq-wordbank-sticky max-h-[calc(100vh-7rem)] overflow-y-auto">
                                 <div class="text-sm font-semibold text-emerald-300 uppercase tracking-wider">Kelime Kutusu</div>
                                 <p class="text-sm text-gray-400 leading-snug">Kelimeleri cümlelerdeki boşluklara sürükleyiniz.</p>
-                                <div class="flex flex-wrap gap-2">
-                                    <span v-for="w in hqWordBox" :key="'hq-box-' + w.zh" draggable="true"
-                                        @dragstart="hqDragStart($event, w.zh)" @dragend="hqDragEnd"
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-gray-800 border border-gray-700 cursor-grab active:cursor-grabbing select-none transition hover:border-violet-500 hover:bg-violet-950/40"
-                                        :class="hqDraggingWord === w.zh ? 'border-violet-500 bg-violet-950/50' : ''"
-                                        :title="'Sürükle: ' + w.zh">
-                                        <span class="font-kaiti hq-cjk text-[22px] text-gray-100">{{ w.zh }}</span>
-                                        <span class="text-xs text-gray-400">{{ w.pinyin }}</span>
-                                    </span>
+                                <div class="flex flex-wrap gap-2 min-h-[44px]">
+                                    <template v-for="w in hqWordBox" :key="'hq-box-' + w.zh">
+                                        <span v-if="!hqIsWordUsed(w.zh)" draggable="true"
+                                            @dragstart="hqDragStart($event, w.zh)" @dragend="hqDragEnd"
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-gray-800 border border-gray-700 cursor-grab active:cursor-grabbing select-none transition hover:border-violet-500 hover:bg-violet-950/40"
+                                            :class="hqDraggingWord === w.zh ? 'border-violet-500 bg-violet-950/50' : ''"
+                                            :title="'Sürükle: ' + w.zh">
+                                            <span class="font-kaiti hq-cjk text-[22px] text-gray-100">{{ w.zh }}</span>
+                                            <span class="text-xs text-gray-400">{{ w.pinyin }}</span>
+                                        </span>
+                                    </template>
+                                    <span v-if="hqAllWordsUsed()" class="text-[13px] text-emerald-300/90 self-center">Tüm kelimeler yerleştirildi. Değiştirmek için soldaki boşluğu temizleyin.</span>
                                 </div>
                             </div>
                         </div>
@@ -1782,11 +1812,11 @@
                                 </div>
                                 <div class="min-w-0">
                                     <h2 class="text-xl sm:text-2xl font-bold text-gray-100 font-kaiti">HSK51006 Kelime Quizi</h2>
-                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed">
+                                    <p class="text-base text-gray-300 mt-1.5 leading-relaxed">
                                         Ad Soyad: <strong class="text-white">Arda Yavuz</strong> | Tarih: <strong class="text-white">21 / 12 / 2026</strong> | Puan:
                                         <strong class="text-emerald-300 font-mono">{{ q6CheckedAny ? q6Score : '_____' }}</strong> / 100
                                     </p>
-                                    <p class="text-sm text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
+                                    <p class="text-base text-gray-400 mt-1.5 max-w-3xl leading-relaxed">
                                         Süre: 45–60 dakika | Soru sayısı: 50 | Her soru: 2 puan.<br>
                                         Yönerge: Her soruda yalnızca bir doğru cevap vardır. Doğru seçeneği işaretleyiniz.
                                     </p>
@@ -1837,7 +1867,7 @@
                                     class="bg-gray-900 border rounded-xl p-4 space-y-3"
                                     :class="q6State(q.num) === 'correct' ? 'border-emerald-700/60' : q6State(q.num) === 'wrong' ? 'border-red-700/60' : 'border-gray-800'">
                                     <div class="flex items-start justify-between gap-3">
-                                        <div class="min-w-0 text-sm sm:text-[15px] leading-loose text-gray-200">
+                                        <div class="min-w-0 text-[13px] sm:text-sm leading-loose text-gray-200">
                                             <span class="font-bold text-indigo-300 tabular-nums">{{ q.num }}.</span>
                                             <span v-if="q.before" class="hq-cjk">{{ q.before }} </span>
                                             <span class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ q.focus }}</span>
@@ -1850,7 +1880,7 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <button v-for="opt in q.options" :key="opt.key" type="button" @click="q6SetAnswer(q.num, opt.key)"
                                             :class="[
-                                                'w-full text-left px-3 py-2.5 rounded-lg border text-sm sm:text-[15px] leading-snug transition flex items-start gap-2',
+                                                'w-full text-left px-3 py-2.5 rounded-lg border text-[13px] sm:text-sm leading-snug transition flex items-start gap-2',
                                                 q6State(q.num) === 'correct' && opt.key === q.answer ? 'bg-emerald-950/60 border-emerald-600 text-emerald-200' :
                                                 q6State(q.num) === 'wrong' && q6Answers[q.num] === opt.key ? 'bg-red-950/60 border-red-600 text-red-200' :
                                                 q6State(q.num) === 'wrong' && opt.key === q.answer ? 'bg-emerald-950/40 border-emerald-700 text-emerald-300' :
@@ -1863,8 +1893,8 @@
                                             <i v-else-if="q6State(q.num) === 'wrong' && q6Answers[q.num] === opt.key" class="fa-solid fa-xmark ml-auto text-red-400 shrink-0"></i>
                                         </button>
                                     </div>
-                                    <p v-if="q6State(q.num) === 'correct'" class="text-sm text-emerald-300">✅ Doğru! +2 puan</p>
-                                    <p v-else-if="q6State(q.num) === 'wrong'" class="text-sm text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> <span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span></p>
+                                    <p v-if="q6State(q.num) === 'correct'" class="text-[13px] text-emerald-300">✅ Doğru! +2 puan</p>
+                                    <p v-else-if="q6State(q.num) === 'wrong'" class="text-[13px] text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> <span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span></p>
                                 </div>
                             </div>
                         </div>
@@ -3656,7 +3686,7 @@
                     infoVizeOpen: true,
                     infoFinalOpen: true,
                     fontPanelOpen: false,
-                    cjkFontScale: 100,
+                    cjkFontScale: 1.75,
                     paletteActive: null,
                     showSummary: false,
                     userAnswers: {},
@@ -3971,9 +4001,9 @@
                 this.rebuildMemoryDeck();
                 this.startVocabRound();
                 try {
-                    const savedFont = Number(localStorage.getItem('hsk5_cjk_font_scale_v1'));
-                    this.applyCjkFontScale(savedFont || 100);
-                } catch (e) { this.applyCjkFontScale(100); }
+                    const saved = parseFloat(localStorage.getItem('hsk5_cjk_font_scale_v2'));
+                    this.setCjkFontScale(saved >= 1 && saved <= 2.6 ? saved : 1.25);
+                } catch (e) { this.applyCjkFontScale(); }
                 document.addEventListener('keydown', this.memoryKeydown);
                 document.addEventListener('click', this.onFontDocClick);
                 document.addEventListener('keydown', this.onFontEscape);
@@ -4052,13 +4082,17 @@
                 onFontEscape(e) {
                     if (e.key === 'Escape' && this.fontPanelOpen) this.fontPanelOpen = false;
                 },
-                applyCjkFontScale(value) {
-                    const v = Math.max(100, Math.min(200, Math.round((Number(value) || 100) / 5) * 5));
-                    this.cjkFontScale = v;
-                    document.documentElement.style.setProperty('--hsk-cjk-scale', String(v / 100));
-                    try { localStorage.setItem('hsk5_cjk_font_scale_v1', String(v)); } catch (e) {}
+                setCjkFontScale(v) {
+                    const n = Math.min(2.6, Math.max(1, Math.round((Number(v) || 1.25) * 20) / 20));
+                    this.cjkFontScale = n;
+                    this.applyCjkFontScale();
+                    try { localStorage.setItem('hsk5_cjk_font_scale_v2', String(n)); } catch (e) {}
                 },
-                setCjkFontScale(value) { this.applyCjkFontScale(value); },
+                applyCjkFontScale() {
+                    const n = this.cjkFontScale || 1.25;
+                    document.documentElement.style.setProperty('--hsk-cjk-scale', String(n));
+                    document.documentElement.style.setProperty('--hsk-cjk-zoom', String((n / 1.25).toFixed(3)));
+                },
                 skipAudio(sec) {
                     const a = this.$refs.examAudio;
                     if (!a) return;
@@ -4250,6 +4284,12 @@
                 hqState(num) {
                     if (!this.hqChecked[num]) return '';
                     return this.hqIsCorrect(num) ? 'correct' : 'wrong';
+                },
+                hqIsWordUsed(word) {
+                    return this.hqCloze.some(q => (this.hqAnswers[q.num] || '').trim() === word);
+                },
+                hqAllWordsUsed() {
+                    return this.hqWordBox.length > 0 && this.hqWordBox.every(w => this.hqIsWordUsed(w.zh));
                 },
                 hqDragStart(ev, word) {
                     this.hqDraggingWord = word;
