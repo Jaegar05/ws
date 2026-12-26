@@ -24,6 +24,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --bg: #080c11;
   --bg-soft: #0c1219;
   --panel: rgba(18, 26, 36, 0.78);
@@ -1020,7 +1021,9 @@ body.sidebar-collapsed .scroll-progress { left: 78px; }
 .quiz-select:focus { border-color: var(--jade); box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.1); }
 .quiz-select.is-correct { border-color: rgba(52, 211, 153, 0.55); background-color: rgba(52, 211, 153, 0.08); color: #b9fbe3; }
 .quiz-select.is-wrong { border-color: rgba(248, 113, 113, 0.55); background-color: rgba(248, 113, 113, 0.08); color: #ffd0d0; }
-.quiz-select option { background: #121a24; color: #e4effa; font-family: var(--font-cjk); }
+select, .quiz-select { color-scheme: dark; }
+.quiz-select option { background-color: #121a24; background: #121a24; color: #e4effa; font-family: var(--font-cjk); }
+.quiz-select option:checked { background-color: #1f3b4a; color: #e9f0f7; }
 
 .cloze-line { font-family: var(--font-cjk); font-size: 1.02rem; line-height: 2.15; color: #e4effa; margin: 4px 0; }
 .cloze-line .quiz-select { margin: 0 3px; vertical-align: baseline; }
@@ -1580,20 +1583,115 @@ body.font-xl { font-size: 19px; }
 }
 
     
-/* Collapsible exam sections */
-.exam-section{border:1px solid var(--line);border-radius:18px;background:var(--white);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
-.exam-section summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#fcfefd 0%,#f7fbf9 100%)}
-.exam-section summary::-webkit-details-marker{display:none}
-.exam-section summary .sum-left{display:flex;align-items:center;gap:12px;min-width:0}
-.exam-section summary .sum-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(58,122,96,.1);color:var(--jade);flex-shrink:0}
-.exam-section summary .sum-tag.gold{background:rgba(180,83,9,.1);color:var(--gold)}
-.exam-section summary .sum-title{font-weight:700;color:var(--ink)}
-.exam-section summary .sum-meta{font-size:13px;color:var(--muted);text-align:right}
-.exam-section summary::after{content:'▾';font-size:16px;color:var(--muted);transition:transform .2s ease;flex-shrink:0;margin-left:8px}
-.exam-section:not([open]) summary::after{transform:rotate(-90deg)}
-.exam-section .exam-body{padding:20px;border-top:1px solid var(--line)}
-.exam-hero-chips .hero-chip.gold{color:#fcd34d;border-color:rgba(252,211,77,.25)}
-@media (max-width:700px){.exam-section summary{flex-wrap:wrap}.exam-section summary .sum-meta{width:100%;text-align:left}}
+/* Sınav Bilgileri — dark tema */
+.exam-hero {
+  position: relative; padding: 34px 36px 30px; border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(700px 300px at 88% -20%, rgba(79, 209, 197, 0.16), transparent 65%),
+    linear-gradient(145deg, #101923, #0b1118 70%);
+  overflow: hidden; margin-bottom: 22px; box-shadow: var(--shadow);
+}
+.exam-hero::after {
+  content: "考"; position: absolute; right: 34px; top: 4px;
+  font-family: var(--font-cjk); font-size: 10rem; line-height: 1;
+  color: rgba(79, 209, 197, 0.06); pointer-events: none;
+}
+.exam-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--jade); font-weight: 700; margin-bottom: 12px;
+}
+.exam-hero h1 {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.12; font-weight: 750;
+  margin-bottom: 10px;
+  background: linear-gradient(120deg, #ffffff 10%, #bffcf4 55%, #f6c177 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.exam-hero .lead { color: var(--muted); font-size: 0.94rem; max-width: 720px; }
+.exam-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.exam-hero-chips .hero-chip {
+  font-size: 0.74rem; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(8, 12, 17, 0.45); color: #cfe0ef;
+}
+.exam-hero-chips .hero-chip b { color: var(--jade); font-weight: 700; }
+.exam-hero-chips .hero-chip.gold { color: #fcd34d; border-color: rgba(252, 211, 77, 0.3); }
+.exam-hero-chips .hero-chip.gold b { color: #fcd34d; }
+
+.exam-section {
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+  box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden;
+}
+.exam-section summary {
+  list-style: none; cursor: pointer; padding: 15px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: linear-gradient(180deg, #182534 0%, #121b26 100%);
+}
+.exam-section summary::-webkit-details-marker { display: none; }
+.exam-section summary .sum-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.exam-section summary .sum-tag {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 999px;
+  background: rgba(79, 209, 197, 0.12); color: var(--jade); flex-shrink: 0;
+}
+.exam-section summary .sum-tag.gold { background: rgba(246, 193, 119, 0.13); color: var(--amber); }
+.exam-section summary .sum-title { font-weight: 700; color: var(--text); }
+.exam-section summary .sum-meta { font-size: 13px; color: var(--muted); text-align: right; }
+.exam-section summary::after {
+  content: '▾'; font-size: 16px; color: var(--muted);
+  transition: transform 0.2s ease; flex-shrink: 0; margin-left: 8px;
+}
+.exam-section:not([open]) summary::after { transform: rotate(-90deg); }
+.exam-section .exam-body { padding: 20px; border-top: 1px solid var(--line); background: var(--card); }
+
+.exam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.exam-card { padding: 15px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card-2); }
+.exam-card-label {
+  display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.exam-card-main { font-size: 1.22rem; font-weight: 750; color: var(--text); line-height: 1.25; }
+.exam-card-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+.exam-scope, .exam-breakdown {
+  padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(18, 26, 36, 0.55); margin-bottom: 14px;
+}
+.exam-scope h3, .exam-breakdown h3 {
+  display: flex; align-items: baseline; gap: 10px;
+  font-size: 0.98rem; color: var(--text); margin-bottom: 10px;
+}
+.exam-scope h3 .zh, .exam-breakdown h3 .zh { font-family: var(--font-cjk); color: var(--jade); }
+.exam-scope h3 .tr, .exam-breakdown h3 .tr { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.scope-note { color: var(--text); font-size: 0.88rem; line-height: 1.7; margin-bottom: 12px; }
+.scope-note strong { color: var(--jade); font-weight: 700; }
+.exam-source-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.exam-source, .exam-steps .step {
+  display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(8, 12, 17, 0.35);
+}
+.exam-source .n, .exam-steps .step .n {
+  width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center;
+  border-radius: 9px; font-size: 0.72rem; font-weight: 800; font-family: var(--font-mono);
+  background: rgba(79, 209, 197, 0.12); border: 1px solid rgba(79, 209, 197, 0.25); color: var(--jade);
+}
+.exam-source.new .n {
+  background: rgba(246, 193, 119, 0.12); border-color: rgba(246, 193, 119, 0.3); color: var(--amber);
+}
+.exam-source b, .exam-steps .step b { display: block; font-size: 0.84rem; color: var(--text); }
+.exam-source small, .exam-steps .step small {
+  display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.5; margin-top: 2px;
+}
+.exam-breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.exam-stat {
+  text-align: center; padding: 12px 8px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(8, 12, 17, 0.35);
+}
+.exam-stat-value { display: block; font-size: 1.35rem; font-weight: 800; color: var(--jade); line-height: 1.2; }
+.exam-stat-label { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+.exam-steps { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width:900px){.exam-grid,.exam-breakdown-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.exam-section summary{flex-wrap:wrap}.exam-section summary .sum-meta{width:100%;text-align:left}.exam-source-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3764,7 +3862,7 @@ body.font-xl { font-size: 19px; }
                 <div class="section-header">二、根据课文内容，判断正误</div>
                 <div class="quiz-item">
                     <div class="quiz-question">1. “我”得肺病几个月了，自己却不知道。</div>
-                    <span class="tf-btn-group"><button class="tf-btn" onclick="checkTF(this, true)">✓ Doğru</button><button class="tf-btn" onclick="checkTF(this, false)">✗ Yanlış</button></span>
+                    <span class="tf-btn-group"><button class="tf-btn" onclick="checkTF(this, false)">✓ Doğru</button><button class="tf-btn" onclick="checkTF(this, false)">✗ Yanlış</button></span>
                 </div>
                 <div class="quiz-item">
                     <div class="quiz-question">2. “我”有心脏病。</div>
@@ -3784,7 +3882,7 @@ body.font-xl { font-size: 19px; }
                 </div>
                 <div class="quiz-item">
                     <div class="quiz-question">6. 药店店员不认识医生开的药方。</div>
-                    <span class="tf-btn-group"><button class="tf-btn" onclick="checkTF(this, true)">✓ Doğru</button><button class="tf-btn" onclick="checkTF(this, false)">✗ Yanlış</button></span>
+                    <span class="tf-btn-group"><button class="tf-btn" onclick="checkTF(this, false)">✓ Doğru</button><button class="tf-btn" onclick="checkTF(this, false)">✗ Yanlış</button></span>
                 </div>
                 <div class="quiz-item">
                     <div class="quiz-question">7. 药店没有“我”需要的东西。</div>
@@ -3845,10 +3943,10 @@ body.font-xl { font-size: 19px; }
                     </div>
                 </div>
                 <div class="quiz-item">
-                    <div class="quiz-question">5. “我”为什么没看处方就直接去了药店？ <span class="answer-key">( B )</span></div>
+                    <div class="quiz-question">5. “我”为什么没看处方就直接去了药店？ <span class="answer-key">( A )</span></div>
                     <div class="quiz-options">
-                        <button onclick="checkAnswer(this, false)">A. 想快点儿拿到药</button>
-                        <button onclick="checkAnswer(this, true)">B. 相信医生开的药</button>
+                        <button onclick="checkAnswer(this, true)">A. 想快点儿拿到药</button>
+                        <button onclick="checkAnswer(this, false)">B. 相信医生开的药</button>
                         <button onclick="checkAnswer(this, false)">C. 药店要下班了</button>
                         <button onclick="checkAnswer(this, false)">D. 想早一点儿回家</button>
                     </div>
