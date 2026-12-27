@@ -836,6 +836,15 @@
         }
         .info-tips strong { color: var(--text-main); font-weight: 600; }
 
+        /* ===== Final Pratiği havuz / sekmeler ===== */
+        .fp-setbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:2px 0 14px; padding:9px 12px; border-radius:10px; background:rgba(79,209,197,.06); border:1px solid rgba(79,209,197,.18); }
+        .fp-setinfo { font-size:.82rem; color:var(--text-secondary); font-weight:600; }
+        .fp-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+        .fp-tab.active { background:rgba(79,209,197,.2); border-color:var(--accent-color); color:#fff; }
+        .fp-full-text { padding:14px 16px; border-radius:12px; background:rgba(255,255,255,.025); border:1px solid var(--border-color); margin-bottom:16px; }
+        .fp-match .pr-term { cursor:pointer; }
+        .fp-match .pr-term.wrong { border-color:#ef6f6c; background:rgba(239,111,108,.14); }
+
         /* ===== Sınav Pratiği ===== */
         .pr-hero {
             display: grid;
@@ -3240,10 +3249,15 @@ body.hide-turkish .module-subtitle,
 body.hide-turkish .hero p { display: none !important; }
 body.hide-turkish .text-grid { grid-template-columns: 1fr; }
 
-body.focus-mode #sidebar { display: none; }
-body.focus-mode .scroll-progress { left: 0; }
-body.focus-mode .topbar { padding-left: 20px; }
-body.focus-mode #main { width: min(1320px, 100%); }
+/* Odak modu: yalnızca sayfa içeriği görünür; Alt+F ile geri dönülür */
+body.focus-mode #sidebar,
+body.focus-mode #sidebar-backdrop,
+body.focus-mode .topbar,
+body.focus-mode .scroll-progress,
+body.focus-mode #toastStack,
+body.focus-mode #helpModal { display: none !important; }
+body.focus-mode #content { width: 100%; scroll-padding-top: 24px; }
+body.focus-mode #main { width: min(1320px, 100%); margin: 0 auto; }
 
 body.font-lg { font-size: 17.5px; }
 body.font-xl { font-size: 19px; }
@@ -4175,84 +4189,21 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
                 </div>
             </div>
 
-            <div class="info-card" style="margin:16px 0;">
-                <h3><span class="ico">📋</span> Final sınavı bölüm tablosu</h3>
-                <div style="overflow-x:auto;margin-top:12px;">
-                    <table class="vocab-table" style="min-width:760px;">
-                        <thead><tr><th>Bölüm</th><th>Soru Tipi</th><th>İçerik / Kapsam</th><th>Tahmini Puan</th><th>Notlar</th></tr></thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>1. Eşleştirme</strong></td>
-                                <td>Kelime eşleştirme</td>
-                                <td>İşlenen metinlerden <strong>eş anlamlı</strong> kelime eşleştirme (çapraz eşleştirme)</td>
-                                <td>~5–10 puan</td>
-                                <td>İlk sınavdaki mantığa benzer.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>2. Kısa Paragraflar</strong></td>
-                                <td>Klasik / kısa cevap</td>
-                                <td>İşlenen <strong>3 metin</strong> (A/B şeklinde kısa paragraflar gibi); metin başına <strong>2 soru</strong> (5'er puandan ~30 puan)</td>
-                                <td>~30 puan</td>
-                                <td>Vizedeki tarza yakın.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>3. Tam Metin Testi</strong></td>
-                                <td>Çoktan seçmeli</td>
-                                <td>İşlenen metinlerden <strong>1 tanesinin neredeyse tamamı</strong> verilip altından test soruları</td>
-                                <td><em>Bölüm dağılımına dahil</em></td>
-                                <td>Hoca “çok kolay” demiş; 4. nottaki “60 puan” ifadesi muhtemelen 3. ve 4. kısmın toplamına/tahminine işaret ediyor.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>4. HSK Bölümü</strong></td>
-                                <td>Çoktan seçmeli</td>
-                                <td><strong>HSK 5 – 5.5</strong> seviyesinde okuma/sorular (uzun görünüyor ama aynı tarz)</td>
-                                <td><em>Bölüm dağılımına dahil</em></td>
-                                <td>1. notta 3 HSK / 1 zor / 1–2 kolay denmiş, 2. ve 4. notta 2 HSK metin/blok olarak geçmiş.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                        <div class="fp-overview" style="margin:16px 0 10px 0;">
+                <div class="fp-stat"><b>4</b><span>Bölüm</span></div>
+                <div class="fp-stat"><b>~100</b><span>Toplam puan</span></div>
+                <div class="fp-stat"><b>M6–M11</b><span>Sorumlu metinler</span></div>
+                <div class="fp-stat"><b>Yok</b><span>Ölçü birimi / boşluk doldurma</span></div>
+            </div>
+            <div class="info-grid" style="margin-bottom:10px;">
+                <div class="info-card"><h3><span class="ico">1</span> Eş Anlamlı Eşleştirme</h3><p><strong>~5–10 puan.</strong> İşlenen metinlerdeki eş anlamlı kelimeleri çapraz eşleştirirsiniz. İlk sınavdaki mantığa benzer.</p></div>
+                <div class="info-card"><h3><span class="ico">2</span> Kısa Paragraflar</h3><p><strong>~30 puan.</strong> İşlenen <strong>3 metin</strong>den (A/B gibi) kısa paragraflar gelir; her metinden <strong>2 soru</strong>, her soru <strong>5 puan</strong>.</p></div>
+                <div class="info-card"><h3><span class="ico">3</span> Tam Metin + Test</h3><p>İşlenen <strong>1 metnin neredeyse tamamı</strong> verilir; metinle ilgili çoktan seçmeli sorular sorulur (vize tarzına benzer).</p></div>
+                <div class="info-card"><h3><span class="ico">4</span> HSK 5–5.5 Okuma</h3><p>HSK 5 / 5.5 düzeyinde okuma parçası ve sorular. Bu pratikte HSK 5–5.5 düzeyinde daha zorlayıcı sorular kullanılır.</p></div>
             </div>
 
-            <div class="info-grid">
-                <article class="info-item">
-                    <div class="info-item-top"><span class="info-num">01</span><span class="info-pts">5–10 puan</span></div>
-                    <h4>Eşleştirme</h4>
-                    <p>M6–M11 metinlerinden eş anlamlı Çince kelime çiftlerini iki sütun arasında eşleştir.</p>
-                    <div class="info-meta"><span>10 çift</span><span>eş anlamlı</span><span>~5 dk</span></div>
-                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-match')">Bu bölümü çalış →</a>
-                </article>
-                <article class="info-item">
-                    <div class="info-item-top"><span class="info-num">02</span><span class="info-pts">30 puan</span></div>
-                    <h4>Kısa Paragraflar</h4>
-                    <p>3 işlenmiş metinden kısa paragraflar; her metin altında 2 soru, her soru 5 puan.</p>
-                    <div class="info-meta"><span>3 paragraf</span><span>6 soru</span><span>~20 dk</span></div>
-                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-short')">Bu bölümü çalış →</a>
-                </article>
-                <article class="info-item">
-                    <div class="info-item-top"><span class="info-num">03</span><span class="info-pts">20 puan</span></div>
-                    <h4>Tam Metin Testi</h4>
-                    <p>M9 «马先生其人» metninin tamamı ve altında doğrudan metne dayalı kolay sorular.</p>
-                    <div class="info-meta"><span>1 tam metin</span><span>5 soru</span><span>~15 dk</span></div>
-                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-full')">Bu bölümü çalış →</a>
-                </article>
-                <article class="info-item">
-                    <div class="info-item-top"><span class="info-num">04</span><span class="info-pts">40 puan</span></div>
-                    <h4>HSK 5 – 5.5 Bölümü</h4>
-                    <p>İşlenen metinlerin kelime ve kalıplarından HSK 5 / 5.5 seviyesinde okuma ve dil bilgisi soruları.</p>
-                    <div class="info-meta"><span>10 soru</span><span>HSK 5–5.5</span><span>~20 dk</span></div>
-                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-hsk')">Bu bölümü çalış →</a>
-                </article>
-            </div>
-
-            <div class="info-tips">
-                <h4>Finale hazırlık notları</h4>
-                <ul>
-                    <li>Kapsam <strong>M6–M11</strong>: 从“古代”到“现代”, “打”来“打”去, 我的理想家庭, 马先生其人, 孤独的追花人, 旅行经历. <strong>M12 finalde yok.</strong></li>
-                    <li>Finalde <strong>ölçü birimleri</strong> ve <strong>boşluk doldurma</strong> bölümleri çıkarıldı; vizedeki bu iki bölüme çalışmak gerekmiyor.</li>
-                    <li>Tam metin testinde soruların cevabı <strong>doğrudan metnin içinde</strong>; hocanın “çok kolay” demesi bu yüzden.</li>
-                    <li>HSK bölümü uzun görünse de aynı tarz: kelime, bağlaç ve kısa okuma parçaları.</li>
-                </ul>
+            <div class="fp-overview" style="margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(79,209,197,.06); border:1px solid rgba(79,209,197,.18); color:var(--text-secondary); font-size:.86rem; line-height:1.7;">
+                <strong style="color:var(--text-main);">Kapsam M6–M11:</strong> 从“古代”到“现代” · “打”来“打”去 · 我的理想家庭 · 马先生其人 · 孤独的追花人 · 旅行经历 (<strong>M12 finalde yok</strong>). Finalde <strong>ölçü birimleri</strong> ve <strong>boşluk doldurma</strong> yoktur; tam metin testinde sorular doğrudan metne dayanır. Her bölüm için aşağıda havuzlu, yenilenebilir <strong>Final Pratiği</strong> hazırdır.
             </div>
         </div>
 
@@ -4263,7 +4214,7 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
                 <div>
                     <p class="pr-kicker">M6–M11 · 4 bölüm · ölçü birimi ve boşluk doldurma yok</p>
                     <h3>100 puanlık final denemesi</h3>
-                    <p class="pr-desc">Bölümler finaldeki sırayla: eş anlamlı eşleştirme, 3 kısa paragraf (metin başına 2 soru), 1 tam metin testi ve HSK 5–5.5 soruları. Cevabı işaretlediğinde doğru/yanlış ve kısa açıklama görünür; puanlar sağdaki toplamda birleşir.</p>
+                    <p class="pr-desc">Bölümler finaldeki sırayla: eş anlamlı eşleştirme, 3 kısa paragraf (metin başına 2 soru × 5 puan), M6–M11 için ayrı ayrı tam metin testi (5 soru × 4 puan) ve HSK 5–5.5 soruları (10 × 4 puan). Kısa paragraf metinleri sabittir; sorular ve eşleştirme setleri <b>Yeni soru seti</b> ile havuzdan yenilenir. Cevabı işaretlediğinde doğru/yanlış ve kısa açıklama görünür; puanlar sağdaki toplamda birleşir.</p>
                     <button class="pr-reset-all" onclick="fpResetAll()">Final pratiğini sıfırla</button>
                 </div>
                 <div class="pr-total">
@@ -4283,312 +4234,41 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
 
             <!-- BÖLÜM 1: EŞ ANLAMLI EŞLEŞTİRME -->
             <section class="pr-sec" id="fp-match">
-                <header class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 · “çarpmaz” / çapraz eşleştirme · Çince ↔ Çince</p></div><span class="pr-sec-pts">10 puan</span></header>
+                <header class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 önemli kelimeleri · çapraz eşleştirme · Çince ↔ Çince</p></div><span class="pr-sec-pts">10 puan</span></header>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Doğru eşleşme yeşile döner; yanlış deneme kısa süre kırmızı gösterilir ve tekrar denenebilir. <b data-fp-score="match">0 / 10</b> puan.</p>
-                    <div class="pr-match fp-match">
-                        <div class="pr-col">
-                            <p class="pr-col-label">Çince</p>
-                            <div class="pr-col-list" data-side="l">
-                                <button class="pr-term" data-side="l" data-pair="p0">有名</button>
-                                <button class="pr-term" data-side="l" data-pair="p1">常常</button>
-                                <button class="pr-term" data-side="l" data-pair="p2">好像</button>
-                                <button class="pr-term" data-side="l" data-pair="p3">特别</button>
-                                <button class="pr-term" data-side="l" data-pair="p4">方式</button>
-                                <button class="pr-term" data-side="l" data-pair="p5">清楚</button>
-                                <button class="pr-term" data-side="l" data-pair="p6">突然</button>
-                                <button class="pr-term" data-side="l" data-pair="p7">帮忙</button>
-                                <button class="pr-term" data-side="l" data-pair="p8">漂亮</button>
-                                <button class="pr-term" data-side="l" data-pair="p9">观念</button>
-                            </div>
-                        </div>
-                        <div class="pr-col">
-                            <p class="pr-col-label">Çince (eş anlamlı)</p>
-                            <div class="pr-col-list" data-side="r">
-                                <button class="pr-term" data-side="r" data-pair="p6">忽然</button>
-                                <button class="pr-term" data-side="r" data-pair="p3">非常</button>
-                                <button class="pr-term" data-side="r" data-pair="p1">经常</button>
-                                <button class="pr-term" data-side="r" data-pair="p9">观点</button>
-                                <button class="pr-term" data-side="r" data-pair="p0">著名</button>
-                                <button class="pr-term" data-side="r" data-pair="p8">美丽</button>
-                                <button class="pr-term" data-side="r" data-pair="p2">似乎</button>
-                                <button class="pr-term" data-side="r" data-pair="p5">明白</button>
-                                <button class="pr-term" data-side="r" data-pair="p7">帮助</button>
-                                <button class="pr-term" data-side="r" data-pair="p4">方法</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetMatch()">Bu bölümü sıfırla</button></div>
+                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Kelimenin üzerine gelince metin ve Türkçe ipucu görünür. <b data-fp-score="match">0 / 10</b> puan.</p>
+                    <div id="fp-match-body"></div>
                 </div>
             </section>
 
             <!-- BÖLÜM 2: KISA PARAGRAFLAR -->
             <section class="pr-sec" id="fp-short">
-                <header class="pr-sec-head"><span class="pr-sec-num">02</span><div><h3>Kısa Paragraflar</h3><p class="pr-sec-sub">3 işlenen metin (A / B / C) · metin başına 2 soru × 5 puan</p></div><span class="pr-sec-pts">30 puan</span></header>
+                <header class="pr-sec-head"><span class="pr-sec-num">02</span><div><h3>Kısa Paragraflar</h3><p class="pr-sec-sub">3 işlenen metin (A / B / C) · metin başına 2 soru × 5 puan · soru havuzu</p></div><span class="pr-sec-pts">30 puan</span></header>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Her kısa paragrafı okuyup altındaki iki soruyu cevapla. Cevap doğrudan paragrafın içindedir. <b data-fp-score="short">0 / 30</b> puan.</p>
-
-                    <article class="pr-passage">
-                        <p class="pr-passage-label">A · M6 从“古代”到“现代”</p>
-                        <p class="pr-passage-text">如果可以回到百年以前的中国，你就会看到，那个时候的中国和现在大不一样。人们读的书主要是儒家的经典，获得知识和消息的途径主要是刻印的书本、道听途说的见闻以及父老乡亲传授的经验；人们的社会生活主要是在大家族和家乡中进行。自从19世纪近代西方文明进入中国，现代的中国似乎与传统的中国有了“断裂”。今天，生活在现代中国的人既要了解现代中国，也应该了解传统的中国，因为现代中国毕竟是从古代中国延续下来的。</p>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">A1</span> 百年以前的中国，人们获得知识和消息的主要途径是什么？</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="1"><b>A</b><span>刻印的书本、见闻和长辈的经验</span></button>
-                                <button class="pr-opt" data-ok="0"><b>B</b><span>报纸、广播和电视</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>电子邮件和传真</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>休闲杂志和电脑书籍</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“获得知识和消息的途径主要不是报纸、广播、电视……而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验”。</p></div>
-                        </div>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">A2</span> 作者为什么认为今天的人也应该了解传统的中国？</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="1"><b>A</b><span>因为现代中国是从古代中国延续下来的</span></button>
-                                <button class="pr-opt" data-ok="0"><b>B</b><span>因为古代中国比现代中国更富有</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>因为传统的生活完全没有变化</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>因为西方文明没有进入中国</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“现代中国毕竟是从古代中国延续下来的，这就像一条河流，如果不了解它的源头，就很难确定它未来的流向。”</p></div>
-                        </div>
-                    </article>
-
-                    <article class="pr-passage" style="margin-top:22px;">
-                        <p class="pr-passage-label">B · M9 马先生其人</p>
-                        <p class="pr-passage-text">马先生的表，我想大概是一个装饰品。不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。照说他该三步当作两步赶到观音岩，可是如果你到三点的时候出去，就会看见马先生在门口与一位老太婆，或是两个小学生聊天儿呢！路上每遇到一位熟人，就要谈至少十分钟的话。如果遇上打架吵嘴的，他得过去劝；遇上某处起火，他得帮着去救；有人追赶小偷，他必然得加入，非捉到不可。所以，我们与友人定约会的时候，如果说随便什么时间都行，我们就说“马先生的时间吧”！</p>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">B1</span> 马先生总是迟到，主要原因是：</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="1"><b>A</b><span>路上爱跟人聊天、劝架、救火、追小偷，忘了时间</span></button>
-                                <button class="pr-opt" data-ok="0"><b>B</b><span>他的表走得很慢</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>他根本不想去开会或吃饭</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>他住在很远的地方</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“他的表并不慢”；路上遇到熟人就谈，遇上打架就劝、起火就救、追小偷也加入。</p></div>
-                        </div>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">B2</span> “马先生的时间”在文中的意思是：</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="0"><b>A</b><span>非常准确的时间</span></button>
-                                <button class="pr-opt" data-ok="1"><b>B</b><span>随便什么时间都行，不确定的时间</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>早上三点钟</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>晚上七点吃饭的时间</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“如果说随便什么时间都行……我们就说‘马先生的时间吧’！”</p></div>
-                        </div>
-                    </article>
-
-                    <article class="pr-passage" style="margin-top:22px;">
-                        <p class="pr-passage-label">C · M10 孤独的追花人</p>
-                        <p class="pr-passage-text">养蜂人的生活听起来确实很浪漫，他们和蜜蜂交朋友，跟鲜花做邻居，生活在广阔的大自然中，收获的是甜蜜。可是，现实生活中的养蜂人并不总那么浪漫，他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水。为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。每逢搬家，他们先得把蜜蜂装进蜂箱，把蜂箱搬到有路的地方，再装上汽车或火车赶到新的地方。除了搬家，养蜂人最累的是取蜜；忙起来以后，常常为了取蜜而几天几夜睡不了觉。</p>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">C1</span> 养蜂人为什么总是处在移动中？</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="1"><b>A</b><span>一个地区的花期大概只有二十来天，需要赶花期</span></button>
-                                <button class="pr-opt" data-ok="0"><b>B</b><span>他们不喜欢在一个地方长期生活</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>蜂箱太重，汽车拉不动</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>为了躲避熊</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。”</p></div>
-                        </div>
-                        <div class="pr-mcq" data-fp-sec="short" data-pts="5">
-                            <p class="pr-q-text"><span class="pr-q-no">C2</span> 根据这段短文，养蜂人最累的事情是什么？</p>
-                            <div class="pr-opts">
-                                <button class="pr-opt" data-ok="0"><b>A</b><span>跟鲜花做邻居</span></button>
-                                <button class="pr-opt" data-ok="1"><b>B</b><span>取蜜，忙起来几天几夜睡不了觉</span></button>
-                                <button class="pr-opt" data-ok="0"><b>C</b><span>给熊写信</span></button>
-                                <button class="pr-opt" data-ok="0"><b>D</b><span>在花园里打太极拳</span></button>
-                            </div>
-                            <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“除了搬家，养蜂人最累的是取蜜……有时会为了取蜜而几天几夜睡不了觉。”</p></div>
-                        </div>
-                    </article>
+                    <p class="pr-inst">Kısa paragraflar sabittir; altındaki sorular her metin için 6'lı havuzdan 3 set hâlinde yenilenir. Cevap doğrudan paragrafın içindedir. <b data-fp-score="short">0 / 30</b> puan.</p>
+                    <div id="fp-short-body"></div>
                 </div>
             </section>
 
-            <!-- BÖLÜM 3: TAM METİN TESTİ -->
+            <!-- BÖLÜM 3: TAM METİN TESTİ (M6–M11 ayrı ayrı) -->
             <section class="pr-sec" id="fp-full">
-                <header class="pr-sec-head"><span class="pr-sec-num">03</span><div><h3>Tam Metin Testi · 马先生其人 (M9)</h3><p class="pr-sec-sub">İşlenen bir metnin neredeyse tamamı · 5 soru × 4 puan</p></div><span class="pr-sec-pts">20 puan</span></header>
+                <header class="pr-sec-head"><span class="pr-sec-num">03</span><div><h3>Tam Metin Testi · M6–M11</h3><p class="pr-sec-sub">Her metin ayrı seçilir · neredeyse tam metin + 5 soru × 4 puan · 8'lik soru havuzu</p></div><span class="pr-sec-pts">20 puan</span></header>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Metni dikkatle oku ve altındaki soruları cevapla; soruların cevabı doğrudan metinde. <b data-fp-score="full">0 / 20</b> puan.</p>
-                    <p class="pr-passage-text">马先生的表，我想大概是一个装饰品。不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。
-
-来重庆，他多半是住在白象街的作家书屋。不管有没有要说的，反正他都要谈到夜里两三点钟。如果不是别人都困得不出一声了，他还想不起来上床去。如果有人陪着他谈，他能一直坐到第二天夜里两点钟。一般来说，表、月亮、太阳，都不能让他注意到时间。
-
-比如说吧，下午三点他要到观音岩去开会，到两点半他还毫无动静。“老兄，不是三点有会吗？该走了吧？”有人这样提醒他，他马上戴上帽子，提起那有茶碗口粗的木棒，向外走。“七点吃饭。早回来呀！”大家告诉他。他回答一声“一定回来”，就匆匆地走出去。
-
-照说他该三步当作两步赶到观音岩，可是如果你到三点的时候出去，就会看见马先生在门口与一位老太婆，或是两个小学生，聊天儿呢！就是不是这样，他在五点以前也不会走到观音岩。路上每遇到一位熟人，就要谈至少十分钟的话。如果遇上打架吵嘴的，他得过去劝，也许别人被劝开了，而他则与另一位劝架的打了起来！遇上某处起火，他得帮着去救。有人追赶小偷，他必然得加入，非捉到不可。看见某种新东西，他得过去问问价钱，不管买与不买。看到电影海报，他连忙去借电话，问还有票没有——这样，他从白象街到观音岩，可以走一天，幸而他记得开会那件事，所以只走了两三个钟头。
-
-到了开会的地方，就是大家已经散了会，他也得坐两个小时。他跟谁都谈得来，都谈得有趣，很亲切，很细腻。如果有人刚买一条绳子，他马上拿过来练习跳绳——五十岁了啊！
-
-七点，他想起来回白象街吃饭这件事，回来的路上，又照样劝架，救人，追贼，问物价，打电话——至早，他在八点半左右走到目的地。满头大汗，三步当作两步走的。他走了进来，饭早已开过来了。
-
-所以，我们与友人定约会的时候，如果说随便什么时间都行，不管早晨还是晚上，反正我一天不出门，你什么时候来也可以，我们就说“马先生的时间吧”！
-
-（选自老舍的《马宗融先生的时间观念》，有改动）</p>
-
-                    <div class="pr-mcq" data-fp-sec="full" data-pts="4" style="margin-top:18px;">
-                        <p class="pr-q-text"><span class="pr-q-no">1</span> 马先生的表是“一个装饰品”，这句话的意思是：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>他的表很漂亮，只用来装饰</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>表并不慢，但他不按表上的时间行动</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>他的表经常停</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>他没有手表</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。”</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="full" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">2</span> 下午三点要到观音岩开会，马先生两点半的时候在做什么？</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>已经在会议室等大家了</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>正在收拾桌子准备出门</span></button>
-                            <button class="pr-opt" data-ok="1"><b>C</b><span>还毫无动静，被别人提醒后才戴上帽子出门</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>正在白象街吃饭</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“到两点半他还毫无动静……有人这样提醒他，他马上戴上帽子……向外走。”</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="full" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">3</span> 从白象街到观音岩，马先生走了两三个钟头，主要因为：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>路上堵车</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>他走错了方向</span></button>
-                            <button class="pr-opt" data-ok="1"><b>C</b><span>一路上跟熟人聊天、劝架、救火、追小偷、问价钱、借电话</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>他坐错了公共汽车</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">文中列举了聊天、劝架、救火、追小偷、问价钱、借电话等一路上的事。</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="full" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">4</span> 他到开会的地方时，情况怎样？</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>会议刚刚开始</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>大家已经散了会，他还坐了两个小时</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>会议室里一个人也没有，他马上回家了</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>他刚好赶上七点吃饭</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“到了开会的地方，就是大家已经散了会，他也得坐两个小时。”</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="full" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">5</span> 他回到白象街吃饭的时候：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>七点准时到了，大家一起吃饭</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>八点半左右才到，饭早已开过来了</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>半路上想起开会，又去了观音岩</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>决定不吃饭，直接上床睡觉</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“至早，他在八点半左右走到目的地……他走了进来，饭早已开过来了。”</p></div>
-                    </div>
+                    <p class="pr-inst">Bir metin seç (M6–M11), neredeyse tamamını oku ve 5 soruyu cevapla. Her metnin 8 soruluk havuzu ve 2 farklı sorusu vardır; <b>Yeni soru seti</b> ile diğer sorulara geçebilirsin. <b data-fp-score="full">0 / 20</b> puan.</p>
+                    <div class="fp-tabs" id="fp-full-tabs"></div>
+                    <div id="fp-full-body" style="margin-top:14px;"></div>
                 </div>
             </section>
 
             <!-- BÖLÜM 4: HSK 5–5.5 -->
             <section class="pr-sec" id="fp-hsk">
-                <header class="pr-sec-head"><span class="pr-sec-num">04</span><div><h3>HSK 5 – 5.5 Bölümü</h3><p class="pr-sec-sub">Kelime, bağlaç ve kısa okuma · 10 soru × 4 puan</p></div><span class="pr-sec-pts">40 puan</span></header>
+                <header class="pr-sec-head"><span class="pr-sec-num">04</span><div><h3>HSK 5 – 5.5 Bölümü</h3><p class="pr-sec-sub">Kelime ayırtımı, bağlaç, kısa okuma ve çıkarım · 10 soru × 4 puan · 20'lik havuz</p></div><span class="pr-sec-pts">40 puan</span></header>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">M6–M11 metinlerinin kelime ve kalıplarıyla HSK 5 / 5.5 düzeyinde sorular. <b data-fp-score="hsk">0 / 40</b> puan.</p>
-
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">1</span> 他____很有经验，____思想很保守。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="1"><b>A</b><span>虽然……但是</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>因为……所以</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>不但……而且</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>只要……就</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“有经验” ve “思想保守” zıt anlamlı iki durum: 虽然…但是…</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">2</span> 人们获得知识的途径____报纸、广播，____刻印的书本和长辈的经验。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>不但……而且</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>不是……而是</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>一边……一边</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>越……越</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">M6’dan: 不是 A 而是 B = “A değil, B”.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">3</span> 这个爱好____费时费钱，____弄得家里到处都是花。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="1"><b>A</b><span>不仅……还</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>虽然……但是</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>除非……否则</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>与其……不如</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">İki olumsuz/ek bilgiyi birleştirir: 不仅…还… = “sadece … değil, ayrıca …”.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">4</span> 今天的中国与一百年前相比，____发生了很大的变化。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="1"><b>A</b><span>已经</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>将要</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>正在</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>刚刚</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">Tamamlanmış değişim: 已经……了.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">5</span> 为了赶花期，养蜂人不得不经常搬家。句中“赶花期”的意思是：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>花开得比别人早</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>赶上花开放的时间去采蜜</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>把花种在路边</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>不让花枯萎</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">M10: 一个地区的花期大概只有二十来天，所以养蜂人要跟着花期移动。</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">6</span> 他一面说，一面慢慢地走回家。这里的“一面……一面……”表示：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>先……然后……</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>两个动作同时进行</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>虽然……但是……</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>只有……才……</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">“一面说，一面走” = konuşurken aynı anda yürümek.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">7</span> 下面哪个词与“计较”的意思最接近？</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>放弃</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>庆祝</span></button>
-                            <button class="pr-opt" data-ok="1"><b>C</b><span>认真对待、在细节上争辩</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>忘记</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">计较 = 对事情认真理论、算计；‘不计较’ = takıntı yapmamak.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">8</span> 丽江迷人的少数民族文化一直____着他，所以一有时间他就去。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="1"><b>A</b><span>吸引</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>羡慕</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>节省</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>抱怨</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">M11: “丽江，那里迷人的少数民族文化一直吸引着我。” 吸引 = çekmek, ilgisini çekmek.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">9</span> ____有了汽车、火车、飞机等现代化的交通工具，____一天就能行几千里路。</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="1"><b>A</b><span>因为……所以</span></button>
-                            <button class="pr-opt" data-ok="0"><b>B</b><span>虽然……但是</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>不但……而且</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>除非……否则</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">M11: modern ulaşım araçlarının olması → bir günde binlerce kilometre; neden-sonuç ilişkisi.</p></div>
-                    </div>
-                    <div class="pr-mcq" data-fp-sec="hsk" data-pts="4">
-                        <p class="pr-q-text"><span class="pr-q-no">10</span> 对普通人来说，过去从北京到天津就算“出远门儿了”。这说明当时：</p>
-                        <div class="pr-opts">
-                            <button class="pr-opt" data-ok="0"><b>A</b><span>北京和天津之间距离特别远</span></button>
-                            <button class="pr-opt" data-ok="1"><b>B</b><span>交通和空间观念与今天大不相同</span></button>
-                            <button class="pr-opt" data-ok="0"><b>C</b><span>人们不喜欢去天津</span></button>
-                            <button class="pr-opt" data-ok="0"><b>D</b><span>天津不属于中国</span></button>
-                        </div>
-                        <div class="pr-feedback"><p class="pr-verdict"></p><p class="pr-tip">M6: 交通落后、社会生活限于家乡，所以人们对地理远近的观念和今天大不相同。</p></div>
-                    </div>
+                    <p class="pr-inst">M6–M11 kelime ve kalıplarından HSK 5 / 5.5 düzeyinde daha zorlayıcı sorular; iki ayrı 10'luk set hâlinde. <b data-fp-score="hsk">0 / 40</b> puan.</p>
+                    <div id="fp-hsk-body"></div>
                 </div>
             </section>
         </div>
-
 
         <!-- MODULE 1 -->
         <div id="m1" class="module">
@@ -6452,6 +6132,7 @@ function toggleTurkish() {
   function toggleFocus() {
     document.body.classList.toggle('focus-mode');
     var on = document.body.classList.contains('focus-mode');
+    if (on) { closeHelp(); closeMobileSidebar(); closeFontPanel(); }
     var btn = $('#focusBtn');
     if (btn) {
       btn.classList.toggle('on', on);
@@ -6459,7 +6140,7 @@ function toggleTurkish() {
       btn.setAttribute('aria-pressed', String(on));
       btn.dataset.tip = on ? 'Odak modundan çık' : 'Odak modu';
     }
-    toast(on ? 'Odak modu açık: menü gizlendi.' : 'Odak modu kapandı.', 'info');
+    toast(on ? 'Odak modu açık: yalnızca içerik (Alt+F ile çık).' : 'Odak modu kapandı.', 'info');
   }
 
   var fontScale = 100;
@@ -6602,6 +6283,7 @@ function toggleTurkish() {
   function initKeyboard() {
     document.addEventListener('keydown', function (e) {
       var tag = (e.target.tagName || '').toLowerCase();
+if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFocus(); }
       if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
 
       if (e.key === 'Escape') {
@@ -6613,7 +6295,6 @@ function toggleTurkish() {
       if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); nextModule(1); }
       if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); nextModule(-1); }
       if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); toggleTurkish(); }
-      if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFocus(); }
     });
   }
 
@@ -6680,161 +6361,444 @@ function toggleTurkish() {
 
 </script>
 <script>
-/* ===== Final Pratiği (M6–M11, 4 bölüm) ===== */
-var fpSel = null;
-var FP_KEYS = { match: 10, short: 30, full: 20, hsk: 40 };
+/* ===== Final Pratiği (M6–M11, 4 bölüm · havuz + rotasyon) ===== */
+var FP_MATCH_PAIRS = [
+  {id:'p01', l:'途径', r:'渠道', m:'yol, vasıta', s:'M6'},
+  {id:'p02', l:'观念', r:'看法', m:'kavram, görüş', s:'M6'},
+  {id:'p03', l:'毕竟', r:'终究', m:'sonuçta, nihayetinde', s:'M6'},
+  {id:'p04', l:'陌生', r:'生疏', m:'yabancı, alışılmamış', s:'M6'},
+  {id:'p05', l:'淡薄', r:'淡漠', m:'ilgisi azalmak, uzaklaşmak', s:'M6'},
+  {id:'p06', l:'延续', r:'持续', m:'devam etmek, sürmek', s:'M6'},
+  {id:'p07', l:'奢侈', r:'浪费', m:'lüks, israf', s:'M6'},
+  {id:'p08', l:'逐渐', r:'渐渐', m:'yavaş yavaş', s:'M6'},
+  {id:'p09', l:'本义', r:'原意', m:'asıl / ilk anlam', s:'M7'},
+  {id:'p10', l:'变化多端', r:'千变万化', m:'çok değişken', s:'M7'},
+  {id:'p11', l:'毫无关联', r:'毫无关系', m:'hiç ilgisi yok', s:'M7'},
+  {id:'p12', l:'不尽然', r:'不一定', m:'her zaman doğru değil', s:'M7'},
+  {id:'p13', l:'交往', r:'来往', m:'ilişki kurmak, görüşmek', s:'M7'},
+  {id:'p14', l:'纠纷', r:'争执', m:'anlaşmazlık, kavga', s:'M7'},
+  {id:'p15', l:'舒服', r:'舒适', m:'rahat, konforlu', s:'M8'},
+  {id:'p16', l:'名贵', r:'珍贵', m:'değerli, nadir', s:'M8'},
+  {id:'p17', l:'费事', r:'麻烦', m:'zahmetli, güç', s:'M8'},
+  {id:'p18', l:'淘气', r:'顽皮', m:'yaramaz, şımarık', s:'M8'},
+  {id:'p19', l:'代替', r:'取代', m:'yerini almak', s:'M8'},
+  {id:'p20', l:'故意', r:'有意', m:'bilerek, kasten', s:'M8'},
+  {id:'p21', l:'提醒', r:'提示', m:'hatırlatmak', s:'M9'},
+  {id:'p22', l:'匆匆', r:'匆忙', m:'aceleyle', s:'M9'},
+  {id:'p23', l:'亲切', r:'和气', m:'samimi, nazik', s:'M9'},
+  {id:'p24', l:'细腻', r:'细致', m:'ince, ayrıntılı', s:'M9'},
+  {id:'p25', l:'随便', r:'任意', m:'keyfî, herhangi', s:'M9'},
+  {id:'p26', l:'广阔', r:'辽阔', m:'geniş, uçsuz bucaksız', s:'M10'},
+  {id:'p27', l:'细心', r:'仔细', m:'dikkatli, özenli', s:'M10'},
+  {id:'p28', l:'临时', r:'暂时', m:'geçici', s:'M10'},
+  {id:'p29', l:'迅速', r:'飞快', m:'çok hızlı', s:'M10'},
+  {id:'p30', l:'孤独', r:'寂寞', m:'yalnız, tenha', s:'M10'},
+  {id:'p31', l:'落后', r:'不发达', m:'geri kalmış', s:'M11'},
+  {id:'p32', l:'普遍', r:'常见', m:'yaygın, sık görülen', s:'M11'},
+  {id:'p33', l:'风景', r:'景色', m:'manzara', s:'M11'},
+  {id:'p34', l:'克服', r:'战胜', m:'üstesinden gelmek', s:'M11'},
+  {id:'p35', l:'目标', r:'目的', m:'amaç, hedef', s:'M11'},
+  {id:'p36', l:'感受', r:'体会', m:'hissetmek, deneyimlemek', s:'M11'}
+];
+var FP_MATCH_SETS = [
+  FP_MATCH_PAIRS.slice(0, 10),
+  FP_MATCH_PAIRS.slice(10, 20),
+  FP_MATCH_PAIRS.slice(20, 30),
+  FP_MATCH_PAIRS.slice(26, 36)
+];
+/* Sağ sütun her sette farklı sırada (çapraz eşleştirme) */
+var FP_MATCH_ORDERS = [
+  [5,2,8,0,6,3,9,1,7,4],
+  [3,9,1,7,4,0,8,2,6,5],
+  [8,4,0,6,2,9,5,1,7,3],
+  [6,1,9,3,7,0,4,8,2,5]
+];
 
-function fpToast(message, type) {
-  var stack = document.getElementById('toastStack');
-  if (!stack) return;
-  var icons = { good: '✅', bad: '⚠️', info: '💡' };
+/* Kısa paragraflar: metinler değişmez, soru havuzu döner */
+var FP_SHORT_PASSAGES = [
+  {
+    key:'A', label:'A · M6 从“古代”到“现代”',
+    text:'如果可以回到百年以前的中国，你就会看到，那个时候的中国和现在大不一样。人们读的书主要是儒家的经典，获得知识和消息的途径主要是刻印的书本、道听途说的见闻以及父老乡亲传授的经验；人们的社会生活主要是在大家族和家乡中进行。自从19世纪近代西方文明进入中国，现代的中国似乎与传统的中国有了“断裂”。今天，生活在现代中国的人既要了解现代中国，也应该了解传统的中国，因为现代中国毕竟是从古代中国延续下来的。',
+    qs:[
+      {q:'百年以前的中国，人们获得知识和消息的主要途径是什么？',o:['刻印的书本、见闻和长辈的经验','报纸、广播和电视','电子邮件和传真','休闲杂志和电脑书籍'],ok:0,tip:'“获得知识和消息的途径主要不是报纸、广播、电视……而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验”。'},
+      {q:'作者为什么认为今天的人也应该了解传统的中国？',o:['因为现代中国是从古代中国延续下来的','因为古代中国比现代中国更富有','因为传统的生活完全没有变化','因为西方文明没有进入中国'],ok:0,tip:'“现代中国毕竟是从古代中国延续下来的，这就像一条河流，如果不了解它的源头，就很难确定它未来的流向。”'},
+      {q:'「道听途说的见闻」中的「道听途说」最接近哪个意思？',o:['亲眼看到的记录','从别人那里听来的、流传的消息','报纸上刊登的新闻','官方发布的通告'],ok:1,tip:'道听途说 = yolda duyup kulaktan kulağa aktarılan, doğruluğu kesin olmayan duyum.'},
+      {q:'文中说百年前人们读的书「主要是儒家的经典」，这说明当时：',o:['读书人只喜欢小说和诗歌','经典及与之相关的课本、范文是主要读物','电脑书籍已经很普及','报纸漫画是最常见的读物'],ok:1,tip:'“人们读的书不是休闲杂志、电脑书籍、报纸漫画，而是儒家的经典，以及和这些经典有关的儿童课本、考试范文”。'},
+      {q:'「现代的中国似乎与传统的中国有了『断裂』」中「断裂」指：',o:['领土被分割','传统与现代之间出现明显的中断与巨变','河流改道','家庭关系完全消失'],ok:1,tip:'19世纪近代西方文明进入后，中国经历两千年来未有的巨变，故有「断裂」之感。'},
+      {q:'「今天人与人可能上下楼住得很近，但公寓式的住房却使人情越来越淡薄」中「淡薄」意为：',o:['味道变淡','关系、感情变得疏远','颜色变浅','身体变弱'],ok:1,tip:'淡薄 = (duygusal bağ, ilgi) zayıflamak, uzaklaşmak; M6 önemli kelimelerindendir.'}
+    ]
+  },
+  {
+    key:'B', label:'B · M9 马先生其人',
+    text:'马先生的表，我想大概是一个装饰品。不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。照说他该三步当作两步赶到观音岩，可是如果你到三点的时候出去，就会看见马先生在门口与一位老太婆，或是两个小学生聊天儿呢！路上每遇到一位熟人，就要谈至少十分钟的话。如果遇上打架吵嘴的，他得过去劝；遇上某处起火，他得帮着去救；有人追赶小偷，他必然得加入，非捉到不可。所以，我们与友人定约会的时候，如果说随便什么时间都行，我们就说“马先生的时间吧”！',
+    qs:[
+      {q:'马先生总是迟到，主要原因是：',o:['路上爱跟人聊天、劝架、救火、追小偷，忘了时间','他的表走得很慢','他根本不想去开会或吃饭','他住在很远的地方'],ok:0,tip:'“他的表并不慢”；路上遇到熟人就谈，遇上打架就劝、起火就救、追小偷也加入。'},
+      {q:'“马先生的时间”在文中的意思是：',o:['非常准确的时间','随便什么时间都行，不确定的时间','早上三点钟','晚上七点吃饭的时间'],ok:1,tip:'“如果说随便什么时间都行……我们就说『马先生的时间吧』！”'},
+      {q:'「马先生的表，我想大概是一个装饰品」这句话暗示：',o:['他的表只用来看时间，从不迟到','他并不按表上的时间安排行动','他的表经常坏掉','他喜欢收集漂亮的手表'],ok:1,tip:'表并不慢，但他总迟到一个多钟头——表对他只是「装饰品」，是作者的幽默说法。'},
+      {q:'「照说他该三步当作两步赶到观音岩」中「三步当作两步」形容：',o:['走得非常慢','走得又快又急','边走边数步数','走路姿势很奇怪'],ok:1,tip:'三步并作两步 = hızlı hızlı, aceleyle yürümek.'},
+      {q:'「有人追赶小偷，他必然得加入，非捉到不可」中「非……不可」表示：',o:['不一定，看情况','一定要、必须','禁止这样做','刚刚发生'],ok:1,tip:'非 V 不可 = mutlaka ... yapmalı / ... olmadan olmaz.'},
+      {q:'从这段文字可以看出马先生怎样的性格？',o:['冷漠、不爱管闲事','热心、爱与人交谈、做事投入而忘了时间','非常守时、讲究效率','脾气火爆、爱吵架'],ok:1,tip:'劝架、救火、追贼、与熟人长谈，都表现出他热心又随性的一面。'}
+    ]
+  },
+  {
+    key:'C', label:'C · M10 孤独的追花人',
+    text:'养蜂人的生活听起来确实很浪漫，他们和蜜蜂交朋友，跟鲜花做邻居，生活在广阔的大自然中，收获的是甜蜜。可是，现实生活中的养蜂人并不总那么浪漫，他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水。为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。每逢搬家，他们先得把蜜蜂装进蜂箱，把蜂箱搬到有路的地方，再装上汽车或火车赶到新的地方。除了搬家，养蜂人最累的是取蜜；忙起来以后，常常为了取蜜而几天几夜睡不了觉。',
+    qs:[
+      {q:'养蜂人为什么总是处在移动中？',o:['一个地区的花期大概只有二十来天，需要赶花期','他们不喜欢在一个地方长期生活','蜂箱太重，汽车拉不动','为了躲避熊'],ok:0,tip:'“为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。”'},
+      {q:'根据这段短文，养蜂人最累的事情是什么？',o:['跟鲜花做邻居','取蜜，忙起来几天几夜睡不了觉','给熊写信','在花园里打太极拳'],ok:1,tip:'“除了搬家，养蜂人最累的是取蜜……有时会为了取蜜而几天几夜睡不了觉。”'},
+      {q:'「赶花期」在文中的意思是：',o:['让花开得更早','赶上花开放的时间去放蜂采蜜','把花种在路边','不让花枯萎'],ok:1,tip:'赶 = 赶上（时机）；花期 = 花开放的一段时间。'},
+      {q:'搬家时，养蜂人把蜜蜂装进「蜂箱」的主要目的是：',o:['给蜜蜂做临时住所并方便运输','用来装蜂蜜出售','用来敲打驱赶熊','测量花的颜色'],ok:0,tip:'蜂箱既装蜜蜂、便于搬到车上，也是蜜蜂临时的「家」。'},
+      {q:'「他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水」这句话说明：',o:['养蜂人只觉得浪漫，从不觉得累','养蜂生活甜苦交织，现实比想象更辛苦','养蜂人从不采蜜','养蜂人讨厌大自然'],ok:1,tip:'「既……也……」「有……更有……」点出浪漫想象与辛苦现实的对比。'},
+      {q:'「蜂箱」要「搬到有路的地方」再装车，是因为：',o:['花开在有路的地方','养蜂停留的地方交通往往不发达，需要先运到车能到的地方','蜜蜂怕走小路','路边的花更多'],ok:1,tip:'M10 原文：停留的地方自然是在农村，而且交通往往最不发达。'}
+    ]
+  }
+];
+
+/* Tam Metin Testi: her metin için neredeyse tam metin + 8'lik soru havuzu */
+var FP_FULL_TEXTS = [
+  {
+    m:'M6', title:'从“古代”到“现代”',
+    text:'如果可以回到百年以前的中国，你就会看到，那个时候的中国和现在大不一样。举几个例子，人们读的书不是休闲杂志、电脑书籍、报纸漫画，而是儒家的经典，以及和这些经典有关的儿童课本、考试范文，当然也有一些小说、散文和诗歌，但是那主要是上层知识分子的读物；人们获得知识和消息的途径主要不是报纸、广播、电视这些现代传媒，而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验；人们的社会生活主要是在大家族和家乡中进行，社交范围一般限于熟人的圈子；人们关于地理远近的观念和今天大不相同，从北京到天津就是出远门儿了。对一般人来说，不断的婚丧嫁娶，加上一些家庭成员的生日和逢年过节祭祀祖先的活动，就是最普通的大日常生活内容。除此之外，佛教与道教同人们的生活隔得并不远，到庙里去祈求佛菩萨保佑家人平安，也是很多人日常生活的重要内容之一。饮食方面呢，无论粗细，传统的米饭、面饼、小菜加上饮茶，都是主要的东西，吃饭是大事，占了生活中的不少时间。\n\n可是，当今天的中国人回头看看这些旧时代的生活时，会觉得有些陌生，有一定的距离了。这是因为今天的中国与那时相比发生了很大的变化，这个变化的开端是 19 世纪末。一般人都同意，自从 19 世纪近代西方文明进入中国，使中国经历了一次两千年来从未有过的巨变，现代的中国似乎与传统的中国有了“断裂”。比方说，今天的汉语已经加入了太多的现代或西方的新词汇，报纸、信件、谈话中有好多“经济”、“自由”、“民主”这些似曾相识却意义不同的旧词，也有“超市”、“网络”、“黑客”这些过去从未有过的新词，口语中也越来越多地有了“一般说来”、“因为所以”、“对我来说”这样的语句，甚至还有“秀”（show）、“酷”（cool）、“WTO”这样的进口词，如果一个一百年以前的人从坟墓中走出来，就会像张艺谋拍的《古今大战秦俑情》中的那个人，完全听不懂我们说的话。\n\n另外，今天的中国已经拥有了太多的现代城市、现代交通、现代通信。过去我们生活的世界，是四合院、园林、农舍，人们从一个地方到另一个地方，要乘牛车马车，所以从广东把荔枝快送到长安，就成为奢侈的话题；而苏轼被贬到海南，也不像今天的旅游节目那么充满浪漫色彩；至于信件，更比不上电子邮件和传真，所以那个时候的中国人关于空间远近、时间快慢的观念，和今天大不相同，今天的人们才真正体会到古人所期望的“天涯若比邻”的感觉。\n\n同样，今天中国的日常生活也已经变得越来越西化了。拿吃来说，吃饭的观念已经不同于过去，麦当劳成了很多年轻人的最爱。再拿住来说，今天人与人可能上下楼住得很近，但公寓式的住房却使人情越来越淡薄。至于大家族，那就更少见了，七姑八姨表兄表弟这些复杂的家庭关系，都已经越来越像田园诗一样遥远了，越来越多的大家庭已经被小家庭所代替，传统中国社会秩序建立的基础，即家族关系、家庭礼仪和伦理观念，正在发生很大的改变。\n\n总之，与过去相比，今天的中国确实发生了巨大的变化。生活在现代中国的人，当然要了解现代中国的事情，但同时也应该了解传统的中国。因为，现代中国毕竟是从古代中国延续下来的，这就像一条河流，如果不了解它的源头，就很难确定它未来的流向。',
+    qs:[
+      {q:'百年前人们「获得知识和消息的途径」主要是：',o:['刻印书本、道听途说的见闻、父老乡亲传授的经验','报纸、广播和电视','电子邮件和传真','休闲杂志与电脑书籍'],ok:0,tip:'“主要不是报纸、广播、电视这些现代传媒，而是一些刻印的书本、道听途说的见闻以及父老乡亲传授的经验”。'},
+      {q:'文中「断裂」指的是：',o:['现代中国与传统中国之间出现明显中断与巨变','地理上的分裂','河流改道','家族关系完全消失'],ok:0,tip:'19世纪近代西方文明进入中国后，中国经历两千年来未有的巨变，故说「似乎与传统的中国有了『断裂』」。'},
+      {q:'下列哪一组全属于文中所说「过去从未有过的新词」？',o:['经济、自由、民主','超市、网络、黑客','儒家、经典、诗歌','米饭、面饼、饮茶'],ok:1,tip:'「经济」「自由」「民主」是似曾相识却意义不同的旧词；「超市」「网络」「黑客」是过去从未有过的新词。'},
+      {q:'「从广东把荔枝快送到长安，就成为奢侈的话题」是为了说明：',o:['古人很喜欢吃荔枝','古代交通不便，远距离运送极难','长安不产水果','荔枝价格一直很贵'],ok:1,tip:'上文说「要乘牛车马车」，故快送荔枝成为奢侈话题，用以对比现代交通。'},
+      {q:'「公寓式的住房却使人情越来越淡薄」中「淡薄」的意思是：',o:['味道变淡','人与人之间的感情、关系变得疏远','颜色不鲜艳','身体越来越弱'],ok:1,tip:'淡薄：指感情、兴趣、关系等变淡；M6 重点词。'},
+      {q:'作者认为「生活在现代中国的人也应该了解传统的中国」，理由是：',o:['传统生活比现代生活更舒适','现代中国毕竟是从古代中国延续下来的','古代中国没有发生变化','西方文明没有影响中国'],ok:1,tip:'结尾以河流为喻：不了解源头，就很难确定未来的流向。'},
+      {q:'「天涯若比邻」在文中用来形容：',o:['古代诗人喜欢远行','现代交通与通信使空间距离感大大缩小','北京到天津仍然很远','电子邮件不如信件'],ok:1,tip:'现代城市、交通、通信发达，才「真正体会到古人所期望的『天涯若比邻』的感觉」。'},
+      {q:'作者提到「一般说来」「因为所以」「对我来说」等语句，意在说明：',o:['汉语语法已经完全变成西方语法','口语表达也受到现代或西方表达方式的影响','百年前的人不会说汉语','这些词是古代经典里的固定格式'],ok:1,tip:'上文总说「今天的汉语已经加入了太多的现代或西方的新词汇」，接着举新词与句式为例。'}
+    ]
+  },
+  {
+    m:'M7', title:'“打”来“打”去',
+    text:'每一种语言里都有一些词语，看似平常，实际上含义却非常复杂。学外语的时候，最难搞通的就是这些词语。\n\n比方说汉语中的“打”字就不简单。“打”这个汉字只有五画，属于不必简化的汉字，谁都认识，然而它却变化多端，难以掌握。\n\n“打”字是提手旁，它最初的含义是“用手或器具撞击物体”，语言学家把这种含义叫“本义”。跟这个本义有关的，有“打人”、“打架”、“打了他一顿”等。\n\n日常生活中有不少和手有关的动作，可以用“打”字来表示，但已经不是它的本义了。比方说“打毛衣”，并不是说跟毛衣过不去，非把它好好儿揍一顿，而是要把毛线织成毛衣。“打行李”的“打”在这个基础上又进了一步，是“用绳子把行李捆起来”的意思。现在我们在饭馆儿吃完饭后把食物包起来带走叫“打包”，大概就跟这个含义有一定的关系。另外，你还可以“打开书”、“打开门”、“打字”、“打电脑”、“打电话”、“打太极拳”，这些词语里“打”的含义各不相同，但都和手有一定的关系。\n\n一些娱乐活动和球类运动，也可以用“打”，比方说，“打桥牌”、“打扑克”、“打麻将”、“打篮球”、“打排球”、“打网球”、“打乒乓球”、“打高尔夫球”等等。这里的“打”，有“玩儿”的意思，但除非是用手玩儿，否则就不能用“打”，所以，足球就不能“打”，而只能“踢”。\n\n有些用“打”的词，看起来似乎和手不沾边儿，比方说，“打招呼”，是“见面互相问候”的意思，“打车”是“乘出租汽车”的意思，这些词语和手有什么关系？但仔细想想，却又不是毫无关联。“打招呼”和“打车”时，人们不是常常要挥一下手打个手势吗？这恐怕就是它们使用“打”的原因吧。\n\n那是不是凡是用手的动作都可以用“打”呢？也不尽然。比方说，同样是用手敲，你可以“打电脑”，却不能“打钢琴”，钢琴只能“弹”；同样是用手拉，你可以“打开抽屉”，却不能“打小提琴”，而只能“拉小提琴”；同样是用手使用一种武器，你可以“打枪”，却只能“射箭”。这到底是为什么？连很多语言学家也感到莫名其妙。\n\n但是“打”的复杂性并不仅限于此。中国人谈到谁家的孩子已经长大时，常常说“已经能打酱油了”，这里的“打”，当然不是打破酱油瓶，而是“到商店去买”的意思。那“买”和“打”是不是同义词呢？当然不是。你不能说“到书店去打书”或“到商场去打衣服”。一般说来，买液体的东西时多用“打”，比方说，“打酱油”、“打醋”、“打酒”、“打油”什么的。那是不是凡是买液体的东西都能用“打”呢？也不尽然。比方说，你很少听到有人说“我到超市打了一瓶可口可乐”。原来，“打”东西的时候，你必须先准备好一个容器，然后到某处把它盛回来。一般来说，“打酱油”、“打醋”都是事先准备好一个瓶子，可是谁见过拿着瓶子到超市去买可口可乐的呢？所以，你拿着饭盒到食堂把饭买回来，叫“打饭”，你拿着热水瓶去水房把热水拎回来，叫“打水”。可见，只要符合了上面说的条件，就可以用“打”，不付钱都没有关系。\n\n“打酱油”的“打”虽然已经和手的关系不太直接，但是毕竟还要用手去“取”和“拿”。“打交道”、“打官司”又不同了。“打交道”是“人和人有来往”的意思；“打官司”是“人和人发生法律纠纷”。这两个“打”都表示“人与人发生某种交涉行为”，看不出和手有什么关系。还有“打坏主意”是“想一个坏主意”，也和手无关。至于“打嗝”、“打哈欠”、“打喷嚏”则完全是一些生理现象，和手毫无关系。这些短语中，为什么要用“打”？恐怕连中国人也说不清楚，只能说“是一种语言习惯”。\n\n《现代汉语词典》中列出的包含“打”的短语多达200多条，实际生活中使用的数目比这还要多。可见，“打”的构词能力极强，的确不简单。',
+    qs:[
+      {q:'语言学家所说的「打」的「本义」是：',o:['用手或器具撞击物体','用绳子捆扎','到商店购买液体','人与人发生交涉'],ok:0,tip:'“『打』字是提手旁，它最初的含义是『用手或器具撞击物体』，语言学家把这种含义叫『本义』”。'},
+      {q:'「打毛衣」中的「打」意思是：',o:['敲打毛衣','把毛线织成毛衣','把毛衣捆起来','买一件毛衣'],ok:1,tip:'“并不是说跟毛衣过不去……而是要把毛线织成毛衣”。'},
+      {q:'「打行李」中的「打」与下面哪个词的意思最接近？',o:['打开','打包','打人','打车'],ok:1,tip:'“『打行李』的『打』……是『用绳子把行李捆起来』的意思”，与「打包」相关。'},
+      {q:'为什么足球不能说「打足球」，只能说「踢足球」？',o:['因为足球不是用手玩儿的运动','因为足球没有球网','因为「打」只能用于球类','因为足球太重'],ok:0,tip:'“这里的『打』，有『玩儿』的意思，但除非是用手玩儿，否则就不能用『打』”。'},
+      {q:'「打酱油」「打饭」「打水」共同需要的条件是：',o:['一定要付钱','事先准备好容器，到某处把东西盛回来','必须在超市买','必须是液体'],ok:1,tip:'“你必须先准备好一个容器，然后到某处把它盛回来……不付钱都没有关系”（如打水）。'},
+      {q:'「打交道」「打官司」中的「打」表示：',o:['用手击打','人与人发生某种交涉行为','生理现象','买东西'],ok:1,tip:'“这两个『打』都表示『人与人发生某种交涉行为』”。'},
+      {q:'下列哪一项属于文中所说的「生理现象」？',o:['打官司','打嗝','打桥牌','打酱油'],ok:1,tip:'“至于『打嗝』、『打哈欠』、『打喷嚏』则完全是一些生理现象”。'},
+      {q:'文末举《现代汉语词典》收200多条含「打」的短语，是为了说明：',o:['「打」字笔画太少','「打」的构词能力极强、含义复杂','词典编得不好','汉语词汇数量很少'],ok:1,tip:'“可见，『打』的构词能力极强，的确不简单。”'}
+    ]
+  },
+  {
+    m:'M8', title:'我的理想家庭',
+    text:'二十多岁的小伙子，谈理想，谈事业，谈爱情，根本不愿意考虑组织家庭。等过了三十，不管理想有没有实现，事业是不是成功，经历的事多了，想法就渐渐变得现实了。虽然了解家庭之累，可人生总不过如此，该经历的都得经历一下，既然不打算独身，就干脆趁早结婚，不管婚后是不是要做牛做马。到了四十，家庭就好像一列火车，不管是穷是富，自己都得老老实实当好火车头。到了这个年纪，如果还有兴趣谈理想，大约只会谈理想的家庭。跟年轻时一比较，好像是换了一个人，真够让自己笑半天的！也说不定有人例外，但我看不多。\n\n明年我就四十了，所以也有资格说说自己的理想家庭了。我的理想家庭要有七间房子：一间是客厅，古玩字画全没有必要，只要几把坐起来舒服的椅子和一两张小桌子。一间书房，书籍自然不少，都是我爱读的。一张书桌，桌上的文具不讲究，可是都很好用。平时桌上老有一两支鲜花插在小瓶子里。两间卧室，我自己单独占一间，里边当然很干净整齐，还要有一张又大又软的床，一躺上去就觉得特别舒服。另有一个房间，是准备留给客人住的。此外，还要有一间厨房，一个卫生间。家里不要电话，不要收音机、录音机，也不要保险箱。缺乏的东西本来很多，不过这几样是故意不要的，有人白送我也不要。\n\n院子必须很大，墙边种着几棵小果树。除了一块长方的平地留着可以打太极拳，其他地方都种着花草—不要那些名贵的、种起来费事的，只要花多、爱长的就行。屋子里至少养一只花猫，院子里至少有一两盆金鱼；树上两三只鸟儿在快乐地歌唱。\n\n下面该说人了。屋子不多，人自然不能很多：一妻一儿一女就正合适。在家里，丈夫管擦地板和窗户，打扫院子，收拾花草，给鱼换水，喂鸟儿；并管出门寄信买书等事情。妻子管做饭，女儿当帮手。女儿最好是十二三岁，不准大也不准小，老是十二三岁。儿子最好是三岁，既会讲话，又胖胖的会淘气。母女除了做饭以外，也做点手工活，照顾小弟弟。平时大件衣服尽量都拿到洗衣店去，小件的就自己洗一洗。\n\n男的没有固定职业；只是每天写点诗或小说，每千字卖上四五十元钱。女的除了做家务就读些书。孩子们不用上学，由父母教他们画画、唱歌、跳舞和写字。等他们长大了，也许能靠画画或写文章卖点钱吃饭；不过这是以后的事，最好暂时不提。\n\n这一家人，因为吃得简单干净，而且从早到晚不闲着，所以身体很健康。因为身体好，喜欢开玩笑，所以心情也不错，不容易生气。除了为小猫上房、小鸟逃走等事着急，大家从不吵架，从不大声。\n\n这个家庭最好是在北京，其次是成都或青岛，最坏也得在苏州。不管在哪儿，一定得在中国—理想的家庭必须在自己的国家。',
+    qs:[
+      {q:'「明年我就四十了，所以也有资格说说自己的理想家庭了」这句话的语气是：',o:['严肃正式','风趣、带一点自嘲','愤怒不满','悲伤遗憾'],ok:1,tip:'前文说四十岁的人才「大约只会谈理想的家庭」，此处顺势自嘲，语气幽默。'},
+      {q:'作者「故意不要」的东西是：',o:['鲜花、书桌和椅子','电话、收音机、录音机、保险箱','花猫、金鱼和鸟','小果树和花草'],ok:1,tip:'“家里不要电话，不要收音机、录音机，也不要保险箱……是故意不要的，有人白送我也不要。”'},
+      {q:'院子里种花草的标准是：',o:['名贵、难种才好','不要名贵费事的，只要花多、爱长就行','只能种果树','不许打太极拳'],ok:1,tip:'“不要那些名贵的、种起来费事的，只要花多、爱长的就行。”'},
+      {q:'按文中的分工，丈夫不必负责哪一项？',o:['擦地板和窗户、打扫院子','收拾花草、给鱼换水、喂鸟','出门寄信买书','做饭并让女儿当帮手'],ok:3,tip:'“妻子管做饭，女儿当帮手”；丈夫管清洁、花草、鱼鸟和寄信买书。'},
+      {q:'「女儿最好是十二三岁，不准大也不准小，老是十二三岁」表现了：',o:['作者严格规定家庭年龄','作者幽默而不切实际的理想化想象','女儿必须退学','十二三岁最能干家务'],ok:1,tip:'「老是十二三岁」显然不可能，体现老舍式的风趣与理想化。'},
+      {q:'文中对孩子们教育的安排是：',o:['送进学校按课程学习','不上学，由父母教画画、唱歌、跳舞和写字','只学做家务','请家庭教师专教数学'],ok:1,tip:'“孩子们不用上学，由父母教他们画画、唱歌、跳舞和写字。”'},
+      {q:'「因为吃得简单干净，而且从早到晚不闲着，所以身体很健康……不容易生气」说明作者认为：',o:['运动越多脾气越坏','简单、勤劳的生活带来健康与好心情','有钱才能身体健康','不吵架就不会生病'],ok:1,tip:'简单饮食 + 不停劳动 → 身体健康 → 心情好、不易生气。'},
+      {q:'文章结尾「一定得在中国—理想的家庭必须在自己的国家」强调：',o:['北京的房子最便宜','作者对祖国的热爱与归属感','只住北京不出行','外国没有好家庭'],ok:1,tip:'先列北京、成都、青岛、苏州，最后落到「必须在自己的国家」，点明家国情怀。'}
+    ]
+  },
+  {
+    m:'M9', title:'马先生其人',
+    text:'马先生的表，我想大概是一个装饰品。不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。\n\n来重庆，他多半是住在白象街的作家书屋。不管有没有要说的，反正他都要谈到夜里两三点钟。如果不是别人都困得不出一声了，他还想不起来上床去。如果有人陪着他谈，他能一直坐到第二天夜里两点钟。一般来说，表、月亮、太阳，都不能让他注意到时间。\n\n比如说吧，下午三点他要到观音岩去开会，到两点半他还毫无动静。“老兄，不是三点有会吗？该走了吧？”有人这样提醒他，他马上戴上帽子，提起那有茶碗口粗的木棒，向外走。“七点吃饭。早回来呀！”大家告诉他。他回答一声“一定回来”，就匆匆地走出去。\n\n照说他该三步当作两步赶到观音岩，可是如果你到三点的时候出去，就会看见马先生在门口与一位老太婆，或是两个小学生，聊天儿呢！就是不是这样，他在五点以前也不会走到观音岩。路上每遇到一位熟人，就要谈至少十分钟的话。如果遇上打架吵嘴的，他得过去劝，也许别人被劝开了，而他则与另一位劝架的打了起来！遇上某处起火，他得帮着去救。有人追赶小偷，他必然得加入，非捉到不可。看见某种新东西，他得过去问问价钱，不管买与不买。看到电影海报，他连忙去借电话，问还有票没有——这样，他从白象街到观音岩，可以走一天，幸而他记得开会那件事，所以只走了两三个钟头。\n\n到了开会的地方，就是大家已经散了会，他也得坐两个小时。他跟谁都谈得来，都谈得有趣，很亲切，很细腻。如果有人刚买一条绳子，他马上拿过来练习跳绳——五十岁了啊！\n\n七点，他想起来回白象街吃饭这件事，回来的路上，又照样劝架，救人，追贼，问物价，打电话——至早，他在八点半左右走到目的地。满头大汗，三步当作两步走的。他走了进来，饭早已开过来了。\n\n所以，我们与友人定约会的时候，如果说随便什么时间都行，不管早晨还是晚上，反正我一天不出门，你什么时候来也可以，我们就说“马先生的时间吧”！\n\n（选自老舍的《马宗融先生的时间观念》，有改动）',
+    qs:[
+      {q:'「马先生的表是『一个装饰品』」这句话的意思是：',o:['他的表很漂亮，只用来装饰','表并不慢，但他不按表上的时间行动','他的表经常停','他没有手表'],ok:1,tip:'“不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。”'},
+      {q:'下午三点要到观音岩开会，马先生两点半的时候在做什么？',o:['已经在会议室等大家了','正在收拾桌子准备出门','还毫无动静，被别人提醒后才戴上帽子出门','正在白象街吃饭'],ok:2,tip:'“到两点半他还毫无动静……有人这样提醒他，他马上戴上帽子……向外走。”'},
+      {q:'从白象街到观音岩走了两三个钟头，主要因为：',o:['路上堵车','他走错了方向','一路上跟熟人聊天、劝架、救火、追小偷、问价钱、借电话','他坐错了公共汽车'],ok:2,tip:'文中列举了聊天、劝架、救火、追小偷、问价钱、借电话等一路上的事。'},
+      {q:'他到开会的地方时，情况怎样？',o:['会议刚刚开始','大家已经散了会，他还坐了两个小时','会议室里一个人也没有，他马上回家了','他刚好赶上七点吃饭'],ok:1,tip:'“到了开会的地方，就是大家已经散了会，他也得坐两个小时。”'},
+      {q:'他回到白象街吃饭的时候：',o:['七点准时到了，大家一起吃饭','八点半左右才到，饭早已开过来了','半路上想起开会，又去了观音岩','决定不吃饭，直接上床睡觉'],ok:1,tip:'“至早，他在八点半左右走到目的地……他走了进来，饭早已开过来了。”'},
+      {q:'「他跟谁都谈得来，都谈得有趣，很亲切，很细腻」表现马先生：',o:['沉默寡言、难以接近','善于交谈、待人亲切而细心','只喜欢和老太婆聊天','说话刻薄、容易吵架'],ok:1,tip:'「谈得来」「亲切」「细腻」刻画出他随和、热情、细腻的性格。'},
+      {q:'「如果有人刚买一条绳子，他马上拿过来练习跳绳——五十岁了啊！」主要说明：',o:['他五十岁还在练习体育比赛','他兴致极高、孩子气、不受年龄束缚','他刚学会跳绳','他想把绳子卖给朋友'],ok:1,tip:'破折号后的「五十岁了啊！」带有善意的调侃，突出他兴之所至、天真随性。'},
+      {q:'「马先生的时间」这个说法流露出作者怎样的态度？',o:['严厉批评他不守时','幽默调侃他毫无时间观念、随性热情','羡慕他自由自在','认为表坏了要修'],ok:1,tip:'全文以夸张、风趣的笔调写「时间观念」，结尾用「马先生的时间」收束，是善意的幽默。'}
+    ]
+  },
+  {
+    m:'M10', title:'孤独的追花人',
+    text:'有一种人从不在一个地方停留很久，每过一段时间他们就搬一次家。他们总是朝着花开的方向移动，哪儿有花，他们就去哪儿。春夏秋冬一年四季，他们总能看到花的美丽，闻到花的香味。为什么他们要过这样的生活呢？——因为他们是养蜂人。\n\n养蜂人的生活听起来确实很浪漫，他们和蜜蜂交朋友，跟鲜花做邻居，生活在广阔的大自然中，收获的是甜蜜。可是，现实生活中的养蜂人并不总那么浪漫，他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水。\n\n为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。他们停留的地方自然是在农村，而且交通往往最不发达。每逢搬家，养蜂人总是非常紧张。他们先得做好搬家的准备，然后把蜜蜂装进蜂箱，接着把蜂箱一个一个地搬到有路、能开车的地方，最后再把它们装上汽车或火车，赶到新的地方。在搬家过程中，他们得非常细心地照顾蜜蜂，不然，很多蜜蜂都会死掉。到了目的地，养蜂人首先得把蜜蜂安排好，然后才能考虑怎么为自己造一个临时的“家”。\n\n除了搬家，养蜂人最累的是取蜜。每逢采蜜期，他们常常吃不好饭、睡不好觉。蜜蜂每天飞出去采蜜十五次左右，蜜多了，他们就要迅速把蜜取出来，不然蜜蜂就会变懒，留在“家”里享受蜂蜜，再也不愿意出去“工作”了。所以忙起来以后，养蜂人常常不得不牺牲吃饭和睡觉时间，有时会为了取蜜而几天几夜睡不了觉。\n\n养蜂人最怕蜜蜂生病，平时他们特别注意蜂箱卫生。每到春天，他们都要给蜜蜂准备加药的糖水，不然蜜蜂很容易生病。在一些地区，养蜂人有时会遇到特殊的“客人”——熊。熊最喜欢偷蜂蜜吃。发现熊来了，他们就大声地敲铁桶，大多数情况下，熊会马上离开，但如果是饿极了，它就会冒着危险当“小偷”。有时熊会趁养蜂人不注意，偷偷地把蜂箱搬到小河边，先把蜂箱敲破，接着再把“手”洗干净，然后便坐下来慢慢享受。每当遇到这样的情况，蜜蜂们会一起围住熊进攻它，但熊一点儿也不害怕，因为它有厚厚的皮和毛作保护。\n\n养蜂人一方面要保护蜜蜂，另一方面还要保护自己——因为他们也很容易受到蜜蜂的进攻。虽然每天和蜜蜂接触，而且蜜蜂一般不随便蜇人，但每搬一次家，养蜂人的脸、鼻子、耳朵都会“胖”一次。蜜蜂只喜欢花的香味，而不喜欢臭味和其他气味，因此，养蜂人如果几天没洗澡，或是刚洗完澡，身上有蜜蜂不熟悉的气味，他们就不敢走近蜂箱，不然非挨蜇不可。和蜜蜂生活在一起，养蜂人每天都要好好观察研究它们，不然的话，这些“朋友”就可能带来无数的麻烦。\n\n从南到北，或山上或水边，一年四季，除了新鲜的空气、美丽的风景、勤劳的蜜蜂和五颜六色的鲜花，还有什么与养蜂人做伴呢？那就只有孤独感！孤独是养蜂人常有的感觉，所以有人把他们叫做孤独的追花人。',
+    qs:[
+      {q:'养蜂人为什么总是不停地搬家？',o:['一个地区的花期只有二十来天，必须赶花期','他们喜欢到处旅游','蜂箱太重必须换地方','为了躲避熊的进攻'],ok:0,tip:'“为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。”'},
+      {q:'搬家时的正确顺序是：',o:['装车→装蜜蜂→搬到有路处→准备','准备→把蜜蜂装进蜂箱→搬到有路、能开车的地方→装上汽车或火车','先造临时的家→再搬蜂箱→最后装蜜蜂','先敲铁桶→再装蜜蜂→最后赶花期'],ok:1,tip:'“先得做好搬家的准备，然后把蜜蜂装进蜂箱，接着把蜂箱……搬到有路、能开车的地方，最后再把它们装上汽车或火车”。'},
+      {q:'「蜂箱」在文中的主要作用是：',o:['装蜜蜂、便于搬运，也是蜜蜂临时的家','专门用来装取出的蜂蜜','敲打驱赶熊的工具','盛加药糖水的桶'],ok:0,tip:'「把蜜蜂装进蜂箱」「把蜂箱装上汽车或火车」「蜜蜂留在『家』里」，可见蜂箱兼作运输容器与蜂巢。'},
+      {q:'采蜜期养蜂人常常几天几夜睡不了觉，是因为：',o:['要连夜赶路','蜜多了必须迅速取出，否则蜜蜂会变懒留在家里','要不断敲铁桶赶熊','要给蜜蜂洗澡'],ok:1,tip:'“蜜多了，他们就要迅速把蜜取出来，不然蜜蜂就会变懒……不愿出去『工作』了”。'},
+      {q:'每到春天给蜜蜂准备「加药的糖水」，目的是：',o:['让蜜蜂长得更快','防止蜜蜂生病','把蜂蜜变甜','引诱熊离开'],ok:1,tip:'“每到春天，他们都要给蜜蜂准备加药的糖水，不然蜜蜂很容易生病。”'},
+      {q:'发现熊来了，养蜂人大声敲铁桶，是因为：',o:['熊喜欢听铁桶声','大多数情况下熊会马上离开','要给蜜蜂发信号采蜜','铁桶里装着蜂蜜'],ok:1,tip:'“发现熊来了，他们就大声地敲铁桶，大多数情况下，熊会马上离开”。'},
+      {q:'「每搬一次家，养蜂人的脸、鼻子、耳朵都会『胖』一次」意思是：',o:['养蜂人搬家后变胖了','被蜜蜂蜇得肿起来','戴上了厚帽子','吃了太多蜂蜜'],ok:1,tip:'「胖」加引号是幽默说法，指被蜜蜂蜇肿；上文说「很容易受到蜜蜂的进攻」。'},
+      {q:'为什么有人叫他们「孤独的追花人」？',o:['他们从不养蜜蜂','他们常年随花期迁徙、少与人相处，只有孤独作伴','他们不喜欢鲜花','他们总是独自一人采蜜'],ok:1,tip:'结尾：除了空气、风景、蜜蜂和鲜花，与养蜂人作伴的「只有孤独感」。'}
+    ]
+  },
+  {
+    m:'M11', title:'旅行经历',
+    text:'古人说“行千里路胜读万卷书”，意思是说多外出走走，多去别的地方旅行，比呆在家里死读书有用。旅行的确能让人增长知识、了解社会。\n\n但是，过去交通条件比较落后，人们旅行极不方便，长途旅行只能靠骑马或坐船，不仅费时费力，而且往往会遇到各种各样的麻烦。所以，大多数古人一辈子从没离开过自己的家乡。如今，有了汽车、火车、飞机等现代化的交通工具，我们一天就能行几千里甚至上万里路。古人需要十几天甚至几个月才能到达的地方，我们仅需几个小时就能来回一趟。“行千里路”不再是件了不起的事情。现在，人们利用周末、假日时间外出旅行已经非常普遍，旅行变成了现代人生活的一部分。不过，对于不同的人，旅行的意义、方式和目的地往往不同，旅行的感受也不一样。下面让我们来听听一些人的旅行感受。\n\n徐先生（机关工作人员）：我非常喜欢旅行，只要有时间，我就爱到处去转转。我先后去过云南、海南、西安、青岛、越南、朝鲜……其中印象最深的是云南，没去以前觉得云南是一个特别远的地方，少数民族很多，好像外国一样。快要到昆明的时候，从飞机上往下看，到处都是红色和绿色，不像我住的城市总是一片灰色，两个城市强烈的对比使我更加喜欢云南。现在只要一有时间我就去，大概已经不下四五趟了。在云南我最喜欢的地方是丽江，那里迷人的少数民族文化一直吸引着我。\n\n李先生（警察）：我和妻子收入都不高。妻子常常很羡慕地告诉我谁又去哪儿玩了，谁刚从哪儿回来。所以我们去年五一黄金周的时候去了趟周庄和苏杭。那些地方园林当然很漂亮，但糟糕的是到处都是游人，除了人的头，别的好像什么也没看见。玩没玩好，吃没吃好，住没住好，哪里是休闲，感觉比上班还累，还不如在家里看看书、听听音乐舒服呢。\n\n兔子（学生）：我和女朋友都是学生，没有经济收入，生活主要靠父母，所以没有很多钱，不能去远的地方旅行。我们最喜欢骑车在北京城里逛。最爱去的地方是故宫，我们选择不一样的时间和季节去，先后去过五六趟了吧。走在故宫里边，你感受到的是历史。有时候，哪怕是蓝天上飞过一只小鸟，我们也觉得很感动。此外我们还喜欢去逛北京的胡同。这些胡同或长或短，或宽或窄。我知道的最长的胡同有6.5公里；最短的则只有10来米；最窄的胡同才0.7米，稍微胖点的人想通过都不太容易。谁也不知道北京到底有多少条胡同。我觉得想要真正了解北京的文化、北京人，就要到胡同里走一走、转一转。\n\n阿静（教师）：我是一个普通人，从事着普通的职业，拿着不太高的工资。我喜欢自己去旅行，不愿意跟着旅行社的小旗子，从这个名胜赶到那个古迹，那样的旅行经历都很相似。1988年，我和一群搞艺术的朋友去了一趟西藏。从那以后，就爱上了这种自助的旅行方式。我比较喜欢森林、田野等自然的风景，不喜欢看人工造出来的东西。我的目标就是花最少的钱玩最多、最好的地方。为了省钱，我一路上都住便宜的旅馆，五块钱一夜的旅馆也能住。还有的时候找不到旅馆，就享受“天当房，地当床”的乐趣，这是在城市里永远也不可能有的经历。自助旅行除了让我享受到大自然的美，还让我发现自己原来这么健康，可以克服遇到的各种困难。此外，旅行中说不定还能遇到很多浪漫的事情。',
+    qs:[
+      {q:'「行千里路胜读万卷书」的意思是：',o:['旅行比读书更能增长见闻、了解社会','读书完全没有用','走路比坐车更健康','千里路比万卷书更长'],ok:0,tip:'“意思是说多外出走走，多去别的地方旅行，比呆在家里死读书有用。”'},
+      {q:'与过去相比，今天旅行的最大变化是：',o:['人们不再喜欢旅行','现代化交通工具使长途旅行省时省力、变得普遍','旅行一定要骑马或坐船','只有古人才能去很远的地方'],ok:1,tip:'骑马坐船费时费力 → 汽车火车飞机「一天就能行几千里」「旅行变成现代人生活的一部分」。'},
+      {q:'徐先生对云南印象最深，主要因为：',o:['云南离他住的城市最近','红绿两色与灰色城市的强烈对比，以及迷人的少数民族文化','云南的旅馆最便宜','他在云南工作了多年'],ok:1,tip:'“两个城市强烈的对比使我更加喜欢云南”“那里迷人的少数民族文化一直吸引着我”。'},
+      {q:'李先生「五一黄金周」的旅行感受是：',o:['园林很美，游人也不多','到处都是游人，吃住玩都不好，比上班还累','比在家读书听音乐更舒服','花很少的钱玩了很多地方'],ok:1,tip:'“除了人的头，别的好像什么也没看见……感觉比上班还累，还不如在家里看看书、听听音乐舒服”。'},
+      {q:'「黄金周」在文中的意思最接近：',o:['领取奖金的一周','五一、十一等放假集中的旅游高峰期','金色的秋天','一周工作时间'],ok:1,tip:'「五一黄金周」= 五一长假，出游人数极多。'},
+      {q:'兔子认为想真正了解北京的文化和北京人，应该：',o:['只去故宫','到胡同里走一走、转一转','坐飞机俯瞰北京','看旅游节目'],ok:1,tip:'“我觉得想要真正了解北京的文化、北京人，就要到胡同里走一走、转一转。”'},
+      {q:'阿静「天当房，地当床」的说法体现了：',o:['找不到旅馆时自助旅行的别样乐趣','她买不起任何旅馆床位','她害怕住便宜旅馆','城市里也能这样睡'],ok:0,tip:'找不到旅馆时露天而宿，是「在城市里永远也不可能有的经历」，语气积极。'},
+      {q:'阿静不愿意跟旅行社走，主要原因是：',o:['旅行社不收她','从一个名胜赶到另一个古迹，经历都很相似，缺少自主与自然','她讨厌一切景点','跟团太便宜'],ok:1,tip:'“不愿意跟着旅行社的小旗子，从这个名胜赶到那个古迹，那样的旅行经历都很相似”；她更喜欢自助、自然、省钱。'}
+    ]
+  }
+];
+
+/* HSK 5–5.5: 20 soruluk havuz, 2 set × 10; 2. sette seçenekler döner */
+var FP_HSK_POOL = [
+  {q:'他____很有经验，____思想却相当保守，不太愿意接受新方法。',o:['虽然……但是','因为……所以','不但……而且','只要……就'],ok:0,tip:'「有经验」与「思想保守」形成转折：虽然……但是……（HSK 5 转折复句）。'},
+  {q:'人们获得知识的途径____报纸、广播，____刻印的书本和长辈传授的经验。',o:['不但……而且','不是……而是','一边……一边','越……越'],ok:1,tip:'M6: 不是 A 而是 B = 「A değil, B」；否定前者、肯定后者。'},
+  {q:'这个爱好____费时费钱，____把家里弄得到处都是花，妻子渐渐有了意见。',o:['不仅……还','虽然……但是','除非……否则','与其……不如'],ok:0,tip:'两层递进的负面信息：不仅……还……。'},
+  {q:'今天的中国与一百年前相比，____发生了巨大的变化，生活方式也完全不同了。',o:['已经','将要','正在','刚刚'],ok:0,tip:'变化已完成并影响至今：已经……了。'},
+  {q:'为了赶花期，养蜂人____经常搬家，有时一年要换好几个地方。',o:['不得不','不由得','宁可','何必'],ok:0,tip:'「为了……不得不……」= 客观条件迫使，zorunda kalmak。'},
+  {q:'他一面整理蜂箱，一面跟蜜蜂说话，____这样自言自语，在外人看来倒也自在。',o:['一面……一面……','先……再……','只有……才……','尽管……但……'],ok:0,tip:'两个动作同时进行：一面……一面……。'},
+  {q:'别看他平时什么都不____，其实心里对这件事非常在意。',o:['计较','计算','比较','计较起来'],ok:0,tip:'「不计较」= takıntı yapmamak；后句「非常在意」构成反衬，选 计较。'},
+  {q:'丽江迷人的少数民族文化一直____着他，所以一有时间他就再去一趟。',o:['吸引','羡慕','节省','抱怨'],ok:0,tip:'M11: 「一直吸引着我」；吸引 = ilgisini çekmek。'},
+  {q:'____有了汽车、火车、飞机等现代化的交通工具，____一天就能行几千里路。',o:['因为……所以','虽然……但是','不但……而且','除非……否则'],ok:0,tip:'现代化交通工具是原因，一天行几千里是结果。'},
+  {q:'对过去的人来说，从北京到天津就算「出远门儿了」，这说明当时：',o:['交通与空间观念和今天大不相同','北京和天津实际距离特别远','人们不喜欢去天津','天津不属于中国'],ok:0,tip:'推论题：由「出远门」推知当时交通落后、活动范围小、远近观念不同。'},
+  {q:'____他再三解释，大家____没有完全相信他说的话。',o:['尽管……还是','因为……所以','只要……就','不但……而且'],ok:0,tip:'「再三解释」与「没有完全相信」是让步转折：尽管……还是……（HSK 5.5）。'},
+  {q:'你____先问清楚路线，____到了半路才发现坐反了方向。',o:['与其……不如','不是……而是','既……又','一边……一边'],ok:0,tip:'「与其 A 不如 B」= A yerine B daha iyidir；此处建议先问清楚。'},
+  {q:'这种语言习惯____连语言学家也觉得莫名其妙，____更不用说外国学习者了。',o:['……，何况……','……，因此……','……，于是……','……，只要……'],ok:0,tip:'「何况」表示递进补充，后一层比前一层更甚（HSK 5.5）。'},
+  {q:'____他没提前打招呼，____大家都没料到他会突然来。',o:['由于……因此','虽然……但是','即使……也','不但……还'],ok:0,tip:'原因—结果：由于没提前打招呼，因此大家没料到。'},
+  {q:'下面哪个词最适合填入：「他说话很____，从不绕弯子，大家反而觉得不好接受」？',o:['直截了当','拐弯抹角','含含糊糊','不紧不慢'],ok:0,tip:'「不绕弯子」= 直截了当（açık ve doğrudan）；与「反而不好接受」呼应。'},
+  {q:'「他不是不懂这个道理，____是舍不得那点钱。」填入最恰当的是：',o:['而是','而且是','或者是','于是'],ok:0,tip:'不是……而是……：否定「不懂」，肯定「舍不得」。'},
+  {q:'读下面的短句：「搬到新地方后，养蜂人得先把蜜蜂安排好，然后才考虑自己的住处。」这句话说明：',o:['蜜蜂的安置优先于自己的生活','养蜂人不打算睡觉','蜂箱比房子贵','蜜蜂会自己找住处'],ok:0,tip:'「先……然后才……」强调先后顺序与轻重：先安顿蜜蜂，再顾自己。'},
+  {q:'读下面的短句：「有人刚买一条绳子，马先生马上拿过来练习跳绳——五十岁了啊！」破折号后的话主要表达：',o:['惊讶又风趣的调侃','严肃的批评','绳子太结实','他每天坚持锻炼'],ok:0,tip:'HSK 5.5 语气理解题：破折号补充带感叹的调侃语气。'},
+  {q:'「参加自助旅行的人往往宁愿多走路、住便宜旅馆，也不愿跟着旅行社赶景点。」这句话最能说明：',o:['他们更看重自主与体验，而不是舒适和省事','他们完全没有钱','旅行社的服务很差','景点不值得一看'],ok:0,tip:'「宁愿……也不愿……」体现价值取舍：自主体验优先。'},
+  {q:'「过去人们以为『行千里路』是了不得的事，如今一天就能走几千里。」作者通过对比主要想说明：',o:['交通发展改变了人们对距离和旅行的观念','古人比今天的人更爱读书','现在的人不喜欢出门','旅行不再有任何意义'],ok:0,tip:'主旨推论：不只是速度变快，更是「空间远近、时间快慢的观念」随之改变。'}
+];
+/* 2. sette seçenekleri bir kaydırarak çeşitlilik sağla */
+var FP_HSK_SETS = [0,1].map(function(s){
+  return FP_HSK_POOL.slice(s*10, s*10+10).map(function(it, idx){
+    var shift = s ? ((idx % 3) + 1) : 0;
+    var opts = it.o.slice(), ok = it.ok;
+    if (shift) {
+      opts = opts.slice(shift).concat(opts.slice(0, shift));
+      ok = (it.ok - shift + 4) % 4;
+    }
+    return {q: it.q, o: opts, ok: ok, tip: it.tip};
+  });
+});
+
+/* ===== Durum ve render ===== */
+var fpState = { matchSet:0, shortSet:0, fullM:'M6', fullSet:0, hskSet:0, ans:{} };
+var fpSel = null;
+var FP_KEYS = { match:10, short:30, full:20, hsk:40 };
+
+function fpEsc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+function fpToast(message, type){
+  var stack = document.getElementById('toastStack'); if(!stack) return;
+  var icons = { good:'✅', bad:'⚠️', info:'💡' };
   var el = document.createElement('div');
   el.className = 'toast ' + (type || 'info');
   el.innerHTML = '<span class="t-ico">' + (icons[type] || icons.info) + '</span><span>' + message + '</span>';
   stack.appendChild(el);
-  while (stack.children.length > 4) stack.firstElementChild.remove();
-  setTimeout(function () {
-    el.classList.add('out');
-    setTimeout(function () { el.remove(); }, 260);
-  }, 2800);
+  while(stack.children.length > 4) stack.firstElementChild.remove();
+  setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, 260); }, 2400);
 }
-
-function fpGo(event, id) {
-  if (event) event.preventDefault();
+function fpGo(event, id){
+  if(event) event.preventDefault();
   showModule(null, 'finalPractice');
-  setTimeout(function () {
+  setTimeout(function(){
     var el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      el.classList.add('pr-flash');
-      setTimeout(function () { el.classList.remove('pr-flash'); }, 1400);
-    }
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('pr-flash'); setTimeout(function(){ el.classList.remove('pr-flash'); }, 1400); }
   }, 60);
 }
 
-function fpUpdate() {
-  var scores = { match: 0, short: 0, full: 0, hsk: 0 };
-  var matched = document.querySelectorAll('#fp-match .pr-term.matched[data-side="l"]').length;
-  scores.match = matched;
-  document.querySelectorAll('#finalPractice .pr-mcq.answered').forEach(function (q) {
-    var sec = q.getAttribute('data-fp-sec');
-    var pts = parseInt(q.getAttribute('data-pts') || '0', 10);
-    if (q.getAttribute('data-fp-ok') === '1' && scores[sec] !== undefined) scores[sec] += pts;
+function fpMcqHtml(key, qObj, num, pts, qText){
+  var answered = fpState.ans[key], sec = key.split(':')[0];
+  var letters = ['A','B','C','D'];
+  var h = '<div class="pr-mcq' + (answered!==undefined ? ' answered' : '') + '" data-fp-sec="' + sec + '" data-fp-key="' + fpEsc(key) + '" data-pts="' + pts + '"' + (answered!==undefined ? ' data-fp-ok="' + (answered===qObj.ok?'1':'0') + '"' : '') + '>';
+  h += '<p class="pr-q-text"><span class="pr-q-no">' + num + '</span>' + fpEsc(qText || qObj.q) + '</p>';
+  h += '<div class="pr-opts">';
+  qObj.o.forEach(function(o, i){
+    var cls = 'pr-opt';
+    if(answered!==undefined && i===qObj.ok) cls += ' correct';
+    if(answered!==undefined && answered!==qObj.ok && answered===i) cls += ' wrong';
+    h += '<button class="' + cls + '" data-i="' + i + '"><b>' + letters[i] + '</b><span>' + fpEsc(o) + '</span></button>';
+  });
+  h += '</div><div class="pr-feedback' + (answered!==undefined ? ' show' : '') + '"><p class="pr-verdict' + (answered!==undefined && answered!==qObj.ok ? ' miss' : '') + '">' + (answered!==undefined ? (answered===qObj.ok ? '✅ Doğru · +' + pts + ' puan' : '❌ Yanlış · doğru seçenek işaretlendi') : '') + '</p><p class="pr-tip">' + fpEsc(qObj.tip) + '</p></div></div>';
+  return h;
+}
+function fpSetBar(sec, label, cur, total, action){
+  return '<div class="fp-setbar"><span class="fp-setinfo">' + label + '</span><button type="button" class="pr-btn" onclick="' + action + '">' + (sec==='full' ? 'Yeni soru seti ↻' : 'Yeni soru seti ↻') + '</button></div>';
+}
+
+function fpRenderMatch(){
+  var box = document.getElementById('fp-match-body'); if(!box) return;
+  var set = fpState.matchSet, pairs = FP_MATCH_SETS[set], order = FP_MATCH_ORDERS[set];
+  var h = '<div class="fp-setbar"><span class="fp-setinfo">Set ' + (set+1) + ' / ' + FP_MATCH_SETS.length + ' · M6–M11 önemli kelimeler</span><button type="button" class="pr-btn" onclick="fpRotate(\'match\')">Yeni eşleştirme seti ↻</button></div>';
+  h += '<div class="pr-match fp-match"><div class="pr-col"><p class="pr-col-label">Çince</p><div class="pr-col-list" data-side="l">';
+  pairs.forEach(function(p, i){
+    var key = 'match:' + set + ':' + p.id, done = fpState.ans[key] === 1;
+    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="l" data-term="' + p.id + '" title="' + fpEsc(p.s + ' · ' + p.m) + '">' + fpEsc(p.l) + '</button>';
+  });
+  h += '</div></div><div class="pr-col"><p class="pr-col-label">Çince (eş anlamlı)</p><div class="pr-col-list" data-side="r">';
+  order.forEach(function(idx){
+    var p = pairs[idx], key = 'match:' + set + ':' + p.id, done = fpState.ans[key] === 1;
+    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="r" data-term="' + p.id + '" title="' + fpEsc(p.s + ' · ' + p.m) + '">' + fpEsc(p.r) + '</button>';
+  });
+  h += '</div></div></div><div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetSection(\'match\')">Bu bölümü sıfırla</button></div>';
+  box.innerHTML = h;
+}
+function fpRenderShort(){
+  var box = document.getElementById('fp-short-body'); if(!box) return;
+  var set = fpState.shortSet;
+  var h = fpSetBar('short', 'Soru seti ' + (set+1) + ' / 3 · metinler sabit, sorular havuzdan değişir', 0, 0, "fpRotate('short')");
+  FP_SHORT_PASSAGES.forEach(function(p){
+    h += '<article class="pr-passage"><p class="pr-passage-label">' + fpEsc(p.label) + '</p><p class="pr-passage-text">' + fpEsc(p.text) + '</p>';
+    p.qs.slice(set*2, set*2+2).forEach(function(q, i){
+      var key = 'short:' + p.key + ':' + set + ':' + i;
+      h += fpMcqHtml(key, q, p.key + (set*2+i+1), 5);
+    });
+    h += '</article>';
+  });
+  h += '<div style="margin-top:14px;"><button class="pr-btn" onclick="fpResetSection(\'short\')">Bu bölümü sıfırla</button></div>';
+  box.innerHTML = h;
+}
+function fpRenderFull(){
+  var tabs = document.getElementById('fp-full-tabs');
+  var box = document.getElementById('fp-full-body'); if(!box) return;
+  if(tabs){
+    tabs.innerHTML = FP_FULL_TEXTS.map(function(t){
+      return '<button type="button" class="pr-btn fp-tab' + (t.m===fpState.fullM?' active':'') + '" data-m="' + t.m + '" onclick="fpSelectFull(\'' + t.m + '\')">' + t.m + ' · ' + fpEsc(t.title) + '</button>';
+    }).join('');
+  }
+  var cur = FP_FULL_TEXTS.filter(function(t){ return t.m===fpState.fullM; })[0] || FP_FULL_TEXTS[0];
+  var set = fpState.fullSet;
+  var qs = set===0 ? cur.qs.slice(0,5) : cur.qs.slice(3,8);
+  var h = fpSetBar('full', cur.m + ' · ' + fpEsc(cur.title) + ' · soru seti ' + (set+1) + ' / 2', 0, 0, "fpRotate('full')");
+  h += '<p class="pr-passage-text fp-full-text">' + fpEsc(cur.text) + '</p>';
+  qs.forEach(function(q, i){
+    var key = 'full:' + cur.m + ':' + set + ':' + i;
+    h += fpMcqHtml(key, q, (set*5+i+1), 4);
+  });
+  h += '<div style="margin-top:14px;"><button class="pr-btn" onclick="fpResetSection(\'full\')">Bu metni sıfırla</button></div>';
+  box.innerHTML = h;
+}
+function fpRenderHsk(){
+  var box = document.getElementById('fp-hsk-body'); if(!box) return;
+  var set = fpState.hskSet;
+  var h = fpSetBar('hsk', 'HSK 5–5.5 · soru seti ' + (set+1) + ' / 2 · kelime, bağlaç ve çıkarım', 0, 0, "fpRotate('hsk')");
+  FP_HSK_SETS[set].forEach(function(q, i){
+    var key = 'hsk:' + set + ':' + i;
+    h += fpMcqHtml(key, q, (set*10+i+1), 4);
+  });
+  h += '<div style="margin-top:14px;"><button class="pr-btn" onclick="fpResetSection(\'hsk\')">Bu bölümü sıfırla</button></div>';
+  box.innerHTML = h;
+}
+function fpRenderAll(){ fpRenderMatch(); fpRenderShort(); fpRenderFull(); fpRenderHsk(); fpUpdate(); }
+
+function fpUpdate(){
+  /* Sadece görünür setler puanlanır (her set ayrı bir 100 puanlık denemedir) */
+  var scores = { match:0, short:0, full:0, hsk:0 };
+  document.querySelectorAll('#fp-match .pr-term.matched[data-side="l"]').forEach(function(){ scores.match += 1; });
+  document.querySelectorAll('#finalPractice .pr-mcq.answered').forEach(function(q){
+    if(q.getAttribute('data-fp-ok')==='1') scores[q.getAttribute('data-fp-sec')] += parseInt(q.getAttribute('data-pts')||'0',10);
   });
   var total = 0;
-  Object.keys(scores).forEach(function (k) {
+  Object.keys(scores).forEach(function(k){
     total += scores[k];
-    document.querySelectorAll('[data-fp-score="' + k + '"]').forEach(function (el) {
-      el.textContent = scores[k] + ' / ' + FP_KEYS[k];
-    });
-    document.querySelectorAll('[data-fp-jump="' + k + '"]').forEach(function (el) {
-      el.textContent = scores[k] + 'p';
-    });
-    var secEl = document.getElementById('fp-' + k);
-    if (secEl) secEl.classList.toggle('is-done', scores[k] >= FP_KEYS[k]);
+    document.querySelectorAll('[data-fp-score="' + k + '"]').forEach(function(el){ el.textContent = scores[k] + ' / ' + FP_KEYS[k]; });
+    document.querySelectorAll('[data-fp-jump="' + k + '"]').forEach(function(el){ el.textContent = scores[k] + 'p'; });
+    var sec = document.getElementById('fp-' + k);
+    if(sec) sec.classList.toggle('is-done', scores[k] >= FP_KEYS[k]);
   });
-  var totalEl = document.getElementById('fpTotalScore');
-  if (totalEl) totalEl.textContent = String(total);
-  var bar = document.getElementById('fpTotalBar');
-  if (bar) bar.style.width = Math.min(100, total) + '%';
+  var totalEl = document.getElementById('fpTotalScore'); if(totalEl) totalEl.textContent = String(total);
+  var bar = document.getElementById('fpTotalBar'); if(bar) bar.style.width = Math.min(100, total) + '%';
   var note = document.getElementById('fpTotalNote');
-  if (note) {
-    if (!total) note.textContent = 'Henüz başlamadın.';
-    else if (total >= 100) note.textContent = 'Final denemesi tamamlandı · 100 / 100 puan!';
+  if(note){
+    if(!total) note.textContent = 'Henüz başlamadın.';
+    else if(total >= 100) note.textContent = 'Final denemesi tamamlandı · 100 / 100 puan!';
     else note.textContent = total + ' / 100 puan · kalan bölümleri tamamla.';
   }
-  var box = document.querySelector('#finalPractice .pr-total');
-  if (box) box.classList.toggle('is-done', total >= 100);
+  var box = document.querySelector('#finalPractice .pr-total'); if(box) box.classList.toggle('is-done', total >= 100);
 }
 
-function fpChooseMatch(term) {
-  var side = term.getAttribute('data-side');
-  var root = term.closest('.fp-match');
-  if (!root) return;
-  if (side === 'l') {
-    root.querySelectorAll('.pr-term.sel').forEach(function (t) { t.classList.remove('sel'); });
-    fpSel = term;
-    term.classList.add('sel');
-    return;
-  }
-  if (!fpSel || fpSel.closest('.fp-match') !== root) {
-    fpToast('Önce sol sütundan bir kelime seçin.', 'info');
-    return;
-  }
-  var left = fpSel;
-  fpSel = null;
-  left.classList.remove('sel');
-  if (left.classList.contains('matched') || term.classList.contains('matched')) return;
-  var ok = left.getAttribute('data-pair') === term.getAttribute('data-pair');
-  if (ok) {
-    left.classList.add('matched');
-    term.classList.add('matched');
-    fpUpdate();
-  } else {
-    left.classList.add('wrong');
-    term.classList.add('wrong');
-    setTimeout(function () {
-      left.classList.remove('wrong');
-      term.classList.remove('wrong');
-    }, 900);
-  }
-}
-
-function fpAnswerMcq(q, opt) {
-  if (q.classList.contains('answered')) return;
-  q.classList.add('answered');
-  var ok = opt.getAttribute('data-ok') === '1';
-  q.setAttribute('data-fp-ok', ok ? '1' : '0');
-  q.querySelectorAll('.pr-opt').forEach(function (o) {
-    if (o.getAttribute('data-ok') === '1') o.classList.add('correct');
-  });
-  if (!ok) opt.classList.add('wrong');
-  var fb = q.querySelector('.pr-feedback');
-  var v = q.querySelector('.pr-verdict');
-  if (v) {
-    v.textContent = ok ? '✅ Doğru · +' + (q.getAttribute('data-pts') || '0') + ' puan' : '❌ Yanlış · doğru seçenek işaretlendi';
-    v.classList.toggle('miss', !ok);
-  }
-  if (fb) fb.classList.add('show');
+function fpRotate(sec){
+  if(sec==='match'){ fpState.matchSet = (fpState.matchSet+1) % FP_MATCH_SETS.length; fpRenderMatch(); }
+  else if(sec==='short'){ fpState.shortSet = (fpState.shortSet+1) % 3; fpRenderShort(); }
+  else if(sec==='full'){ fpState.fullSet = (fpState.fullSet+1) % 2; fpRenderFull(); }
+  else if(sec==='hsk'){ fpState.hskSet = (fpState.hskSet+1) % FP_HSK_SETS.length; fpRenderHsk(); }
   fpUpdate();
+  fpToast('Yeni soru seti yüklendi.', 'info');
 }
-
-function fpResetMatch() {
-  document.querySelectorAll('#fp-match .pr-term').forEach(function (t) {
-    t.classList.remove('matched', 'sel', 'wrong');
-  });
-  fpSel = null;
-  fpUpdate();
+function fpSelectFull(m){
+  fpState.fullM = m; fpState.fullSet = 0; fpRenderFull(); fpUpdate();
 }
-
-function fpResetAll() {
-  fpResetMatch();
-  document.querySelectorAll('#finalPractice .pr-mcq').forEach(function (q) {
-    q.classList.remove('answered');
-    q.removeAttribute('data-fp-ok');
-    q.querySelectorAll('.pr-opt').forEach(function (o) { o.classList.remove('correct', 'wrong'); });
-    var fb = q.querySelector('.pr-feedback');
-    var v = q.querySelector('.pr-verdict');
-    if (fb) fb.classList.remove('show');
-    if (v) { v.textContent = ''; v.classList.remove('miss'); }
-  });
+function fpResetSection(sec){
+  Object.keys(fpState.ans).forEach(function(k){ if(k.indexOf(sec+':')===0) delete fpState.ans[k]; });
+  if(sec==='match') fpRenderMatch();
+  else if(sec==='short') fpRenderShort();
+  else if(sec==='full') fpRenderFull();
+  else if(sec==='hsk') fpRenderHsk();
   fpUpdate();
+  fpToast('Bölüm sıfırlandı.', 'good');
+}
+function fpResetAll(){
+  fpState.ans = {};
+  fpRenderAll();
   fpToast('Final pratiği sıfırlandı.', 'good');
 }
 
-(function () {
-  var root = document.getElementById('finalPractice');
-  if (!root) return;
-  root.addEventListener('click', function (e) {
+(function(){
+  var root = document.getElementById('finalPractice'); if(!root) return;
+  root.addEventListener('click', function(e){
+    e.stopPropagation();
+    var tab = e.target.closest('.fp-tab');
+    if(tab){ fpSelectFull(tab.getAttribute('data-m')); return; }
     var term = e.target.closest('.fp-match .pr-term');
-    if (term) { fpChooseMatch(term); return; }
+    if(term){
+      var side = term.getAttribute('data-side'), id = term.getAttribute('data-term');
+      var r = term.closest('.fp-match');
+      if(side==='l'){
+        r.querySelectorAll('.pr-term.sel').forEach(function(t){ t.classList.remove('sel'); });
+        fpSel = term; term.classList.add('sel'); return;
+      }
+      if(!fpSel || fpSel.closest('.fp-match')!==r){ fpToast('Önce sol sütundan bir kelime seçin.', 'info'); return; }
+      var left = fpSel; fpSel = null; left.classList.remove('sel');
+      var key = 'match:' + fpState.matchSet + ':' + id;
+      if(fpState.ans[key]===1) return;
+      if(left.getAttribute('data-term')===id){
+        fpState.ans[key] = 1;
+        r.querySelectorAll('.pr-term[data-term="' + id + '"]').forEach(function(t){ t.classList.add('matched'); });
+        fpUpdate();
+      } else {
+        left.classList.add('wrong'); term.classList.add('wrong');
+        setTimeout(function(){ left.classList.remove('wrong'); term.classList.remove('wrong'); }, 850);
+      }
+      return;
+    }
     var opt = e.target.closest('.pr-mcq .pr-opt');
-    if (opt) {
+    if(opt){
       var q = opt.closest('.pr-mcq');
-      if (q && q.getAttribute('data-fp-sec')) fpAnswerMcq(q, opt);
+      var key2 = q.getAttribute('data-fp-key');
+      if(!key2 || fpState.ans[key2]!==undefined) return;
+      var sec = key2.split(':')[0];
+      var pools = { short:FP_SHORT_PASSAGES, full:FP_FULL_TEXTS, hsk:FP_HSK_SETS };
+      var picked = parseInt(opt.getAttribute('data-i'), 10);
+      fpState.ans[key2] = picked;
+      var qObj;
+      if(sec==='short'){
+        var pIdx = { A:0, B:1, C:2 }[key2.split(':')[1]], sIdx = parseInt(key2.split(':')[2],10), qIdx = parseInt(key2.split(':')[3],10);
+        qObj = FP_SHORT_PASSAGES[pIdx].qs[sIdx*2+qIdx];
+      } else if(sec==='full'){
+        var fSet = parseInt(key2.split(':')[2],10), fIdx = parseInt(key2.split(':')[3],10);
+        var fText = FP_FULL_TEXTS.filter(function(t){ return t.m===key2.split(':')[1]; })[0];
+        qObj = (fSet===0 ? fText.qs.slice(0,5) : fText.qs.slice(3,8))[fIdx];
+      } else {
+        qObj = FP_HSK_SETS[parseInt(key2.split(':')[1],10)][parseInt(key2.split(':')[2],10)];
+      }
+      var ok = picked === qObj.ok, pts = parseInt(q.getAttribute('data-pts')||'0',10);
+      q.classList.add('answered');
+      q.setAttribute('data-fp-ok', ok ? '1' : '0');
+      q.querySelectorAll('.pr-opt').forEach(function(o, i){ if(i===qObj.ok) o.classList.add('correct'); });
+      if(!ok) opt.classList.add('wrong');
+      var fb = q.querySelector('.pr-feedback'), v = q.querySelector('.pr-verdict');
+      if(v){ v.textContent = ok ? '✅ Doğru · +' + pts + ' puan' : '❌ Yanlış · doğru seçenek işaretlendi'; v.classList.toggle('miss', !ok); }
+      if(fb) fb.classList.add('show');
+      fpUpdate();
     }
   });
-  fpUpdate();
+  fpRenderAll();
 })();
 
 </script>
