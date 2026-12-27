@@ -1480,10 +1480,15 @@ body.hide-turkish .module-subtitle,
 body.hide-turkish .hero p { display: none !important; }
 body.hide-turkish .text-grid { grid-template-columns: 1fr; }
 
-body.focus-mode #sidebar { display: none; }
-body.focus-mode .scroll-progress { left: 0; }
-body.focus-mode .topbar { padding-left: 20px; }
-body.focus-mode #main { width: min(1320px, 100%); }
+/* Odak modu: yalnızca sayfa içeriği görünür; Alt+F ile geri dönülür */
+body.focus-mode #sidebar,
+body.focus-mode #sidebar-backdrop,
+body.focus-mode .topbar,
+body.focus-mode .scroll-progress,
+body.focus-mode #toastStack,
+body.focus-mode #helpModal { display: none !important; }
+body.focus-mode #content { width: 100%; scroll-padding-top: 24px; }
+body.focus-mode #main { width: min(1320px, 100%); margin: 0 auto; }
 
 body.font-lg { font-size: 17.5px; }
 body.font-xl { font-size: 19px; }
@@ -11695,8 +11700,14 @@ filt();
 
   function toggleFocus() {
     document.body.classList.toggle('focus-mode');
+    var on = document.body.classList.contains('focus-mode');
+    if (on) { closeHelp(); closeMobileSidebar(); closeFontPanel(); }
     const btn = $('#focusBtn');
-    if (btn) btn.classList.toggle('on', document.body.classList.contains('focus-mode'));
+    if (btn) {
+      btn.classList.toggle('on', on);
+      if (btn.setAttribute) btn.setAttribute('aria-pressed', String(on));
+      if (btn.dataset) btn.dataset.tip = on ? 'Odak modundan çık' : 'Odak modu';
+    }
   }
 
   let fontScale = 100;
@@ -11973,6 +11984,7 @@ filt();
   function initKeyboard() {
     document.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase();
+if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFocus(); }
       if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
 
       if (e.key === 'Escape') {
@@ -11984,7 +11996,6 @@ filt();
       if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); nextModule(1); }
       if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); nextModule(-1); }
       if (e.altKey && (e.key === 't' || e.key === 'T')) { e.preventDefault(); toggleTurkish(); }
-      if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFocus(); }
     });
   }
 
