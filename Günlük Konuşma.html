@@ -225,6 +225,7 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
   #nav a i{width:auto}
   #nav a.on,#nav a:hover{border-left-color:transparent;border-bottom-color:var(--ac)}
   .nav-sep{display:none}
+  .nav-sep + a{border-left:2px solid var(--hl)}
   #side.collapsed #nav{display:none}
   #side.collapsed h1{display:inline-block}
   #main{padding:18px 16px 50px}
@@ -250,6 +251,36 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
   .rep-row{flex-wrap:wrap}
   .rep-in{width:100%}
 }
+
+/* ---------- Final çalışma sayfaları ---------- */
+.f-fullimg{display:block;width:100%;max-width:920px;height:auto;border:1px solid var(--bd);border-radius:9px;margin:6px auto 10px;cursor:zoom-in}
+.pic-img img{display:block;width:100%;height:auto}
+.f-six{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin:10px 0}
+.f-field{background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:7px 10px}
+.f-field label{display:block;font-size:.74rem;font-weight:800;color:var(--hl);letter-spacing:.03em;margin-bottom:3px}
+.f-field input{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:5px;color:var(--tx);font-family:var(--kaiti);font-size:1.05rem;padding:5px 8px}
+.f-field input:focus{outline:none;border-color:var(--ac)}
+.f-answer{width:100%;min-height:90px;background:var(--in);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-family:var(--kaiti);font-size:1.1rem;line-height:1.7;padding:9px 12px;resize:vertical;margin-top:8px}
+.f-answer:focus{outline:none;border-color:var(--ac)}
+.f-qrow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;background:var(--in);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.f-qrow .qn{width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--hl);font-size:.8rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.f-qrow .qbody{flex:1;min-width:210px}
+.f-qrow .qzh{font-family:var(--kaiti);font-size:1.24rem;line-height:1.5}
+.f-qrow .qpy{font-size:.8rem;color:var(--ac)}
+.f-qrow .qtr{font-size:.88rem;color:var(--tx2);margin-top:3px}
+.f-qrow .qtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.f-pg{font-size:.72rem;color:var(--tx2);border:1px solid var(--bd);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.f-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.f-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.f-tpl{background:var(--in);border-left:3px solid var(--hl);border-radius:0 8px 8px 0;padding:11px 14px;margin:8px 0;font-family:var(--kaiti);font-size:1.12rem;line-height:1.9}
+.f-prac-btn.on{background:var(--ac);color:#161616;border-color:var(--ac)}
+.f-notes-row{font-size:.78rem;color:var(--tx2);margin-left:auto}
+#fSimNotes{width:100%;min-height:95px;background:var(--in);border:1px solid var(--bd);border-radius:8px;color:var(--tx);padding:10px 12px;font-family:inherit;font-size:.94rem;resize:vertical;margin-top:12px}
+#fSimNotes:focus{outline:none;border-color:var(--ac)}
+@media(max-width:520px){
+  .f-six{grid-template-columns:1fr 1fr}
+  .f-qrow .qtools{width:100%}
+}
 </style>
 </head>
 <body>
@@ -260,6 +291,7 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
     <h1>Günlük Konuşma · <span class="zh">日常口语</span></h1>
   </div>
   <nav id="nav">
+    <div class="nav-sep">Vize</div>
     <a data-id="m-bilgi" class="on"><i>📌</i><span>1. Sınav Bilgileri</span></a>
     <a data-id="m-resim"><i>🖼️</i><span>2. Resim Anlatma · 看图说话</span></a>
     <a data-id="m-ornek"><i>📚</i><span>3. Örnek Resimler (6)</span></a>
@@ -267,7 +299,13 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
     <a data-id="m-plan"><i>🗓️</i><span>5. Soru-Cevap · Plan Anlatma</span></a>
     <a data-id="m-tekrar"><i>🔁</i><span>6. 重复 Alıştırması (18)</span></a>
     <a data-id="m-kelime"><i>🗂️</i><span>7. Kelime Hazinesi</span></a>
-    <a data-id="m-sayfalar"><i>🔗</i><span>8. Tüm Sayfalar &amp; Program</span></a>
+    <div class="nav-sep">Final</div>
+    <a data-id="f-bilgi"><i>📌</i><span>Final · Bilgi &amp; Sorular</span></a>
+    <a data-id="f-resim"><i>🖼️</i><span>Final · 4 Resim</span></a>
+    <a data-id="f-kalip"><i>🧩</i><span>Final · Günlük Konuşma</span></a>
+    <a data-id="f-oneri"><i>💡</i><span>Final · Öneri &amp; Gerekçe</span></a>
+    <a data-id="f-karsilastir"><i>⚖️</i><span>Final · Karşılaştırma</span></a>
+    <a data-id="f-ornek"><i>📚</i><span>Final · Model Cevaplar</span></a>
   </nav>
 </div>
 
@@ -1285,55 +1323,438 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
   </div>
 </section>
 
-<!-- ================= 8. TÜM SAYFALAR ================= -->
-<section class="mod" id="m-sayfalar">
-  <h2>Tüm Sayfalar &amp; Sınav Programı</h2>
-  <p class="sub">Bu sayfa, diğer çalışma portallarıyla aynı klasörde çalışır.</p>
+
+<!-- ================= FINAL 1 · BİLGİ & SORULAR ================= -->
+<section class="mod" id="f-bilgi">
+  <h2>Final · Sınav Bilgileri &amp; Sorular <span class="zh">期末考试题目</span></h2>
+  <p class="sub">Ana kaynaklar: Sorular.txt (9 soru + öneri maddesi) · Four Image.jpg (4 resim) · Ders kitabı: GK_extracted.pdf</p>
+
+  <div class="info-box"><b>Bu sayfa sınavın gerçek kaynaklarına göre kuruldu.</b> <b>Sorular.txt</b> soru listesini, <b>Four Image.jpg</b> dört resmi verir; <b>GK_extracted.pdf</b> aynı konuların ders kitabı açıklaması, kalıp ve örnek cevaplarıdır.</div>
+  <div class="info-box"><b>Nasıl çalışılır?</b> Önce resimleri ve soruları tanı → ilgili çalışma sayfasında çerçeveyi ve örnek metni oku → çerçeveyi gizle → 2 dakika kesintisiz konuş → Türkçeyi açıp kontrol et.</div>
 
   <div class="card">
-    <div class="ct">Çalışma portalları</div>
-    <div class="pgrid2">
-      <div class="pcard current"><b>Günlük Konuşma · 日常口语</b><small>Bu sayfa · 05.11.2026</small></div>
-      <a class="pcard" href="All in One.html"><b>🏠 Ana Portal</b><small>Tüm portallar tek ekranda</small></a>
-      <a class="pcard" href="Çeviri.html"><b>🈴 Çeviri ve Okuma</b><small>02.11 · kelimeler + çeviri pratiği</small></a>
-      <a class="pcard" href="HSK Hazırlık H51001-3-5.html"><b>📝 HSK 5 Practice</b><small>02.11 · deneme soruları</small></a>
-      <a class="pcard" href="Dinleme Anlama.html"><b>🎧 Dinleme Anlama</b><small>03.11 · 1–10 dinleme</small></a>
-      <a class="pcard" href="Okuma Anlama.html"><b>📖 Okuma Anlama</b><small>03.11 · 1–7 okuma</small></a>
-      <a class="pcard" href="OSD.html"><b>🌐 Uluslararası Örgütler</b><small>04.11 · OSD</small></a>
-      <a class="pcard" href="Sözlü Anlatım.html"><b>🗣️ Sözlü Anlatım</b><small>06.11 · sunum ve kalıplar</small></a>
-      <a class="pcard" href="Yazılı Anlatım.html"><b>✍️ Yazılı Anlatım</b><small>06.11 · 4 konu + taslak kaydı</small></a>
+    <div class="ct">Sorular.txt · 9 soru <span class="tag">Sınav listesi</span></div>
+    <div class="f-tabs" id="f-qtabs">
+      <button class="settab on" onclick="fFilterQ('all',this)">Tümü (9)</button>
+      <button class="settab" onclick="fFilterQ('gunluk',this)">Günlük konuşma (4)</button>
+      <button class="settab" onclick="fFilterQ('oneri',this)">Öneri &amp; gerekçe (2)</button>
+      <button class="settab" onclick="fFilterQ('karsilastir',this)">Karşılaştırma (2)</button>
+      <button class="settab" onclick="fFilterQ('kisi',this)">Kişi (1)</button>
+    </div>
+    <div id="f-qcards"><div class="f-qrow" data-cat="kisi"><span class="qn">1</span><div class="qbody"><div class="qzh">你最羡慕的人是谁？</div><div class="qpy">Nǐ zuì xiànmù de rén shì shuí?</div><div class="qtr">En çok kimi kıskanıyor / örnek alıyorsun?</div></div><div class="qtools"><span class="f-pg">s. 108</span><button class="mini" onclick="speak('你最羡慕的人是谁？')">🔊 Dinle</button><button class="mini ghost" onclick="show('m-kisi')">Çalış →</button></div></div><div class="f-qrow" data-cat="gunluk"><span class="qn">2</span><div class="qbody"><div class="qzh">谈谈你的休闲方式</div><div class="qpy">Tántan nǐ de xiūxián fāngshì</div><div class="qtr">Boş zamanlarını nasıl geçirdiğini anlat.</div></div><div class="qtools"><span class="f-pg">s. 112</span><button class="mini" onclick="speak('谈谈你的休闲方式')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-kalip')">Çalış →</button></div></div><div class="f-qrow" data-cat="gunluk"><span class="qn">3</span><div class="qbody"><div class="qzh">谈谈你的工作</div><div class="qpy">Tántan nǐ de gōngzuò</div><div class="qtr">İşini anlat.</div></div><div class="qtools"><span class="f-pg">s. 112</span><button class="mini" onclick="speak('谈谈你的工作')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-kalip')">Çalış →</button></div></div><div class="f-qrow" data-cat="gunluk"><span class="qn">4</span><div class="qbody"><div class="qzh">谈谈你的饮食习惯</div><div class="qpy">Tántan nǐ de yǐnshí xíguàn</div><div class="qtr">Beslenme alışkanlıklarını anlat.</div></div><div class="qtools"><span class="f-pg">s. 113</span><button class="mini" onclick="speak('谈谈你的饮食习惯')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-kalip')">Çalış →</button></div></div><div class="f-qrow" data-cat="gunluk"><span class="qn">5</span><div class="qbody"><div class="qzh">谈爱好</div><div class="qpy">Tán àihào</div><div class="qtr">Hobilerinden söz et.</div></div><div class="qtools"><span class="f-pg">s. 114</span><button class="mini" onclick="speak('谈爱好')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-kalip')">Çalış →</button></div></div><div class="f-qrow" data-cat="oneri"><span class="qn">6</span><div class="qbody"><div class="qzh">你毕业后打算做什么？为什么？</div><div class="qpy">Nǐ bìyè hòu dǎsuàn zuò shénme? Wèishénme?</div><div class="qtr">Mezun olduktan sonra ne yapmayı planlıyorsun? Neden?</div></div><div class="qtools"><span class="f-pg">s. 117</span><button class="mini" onclick="speak('你毕业后打算做什么？为什么？')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-oneri')">Çalış →</button></div></div><div class="f-qrow" data-cat="karsilastir"><span class="qn">7</span><div class="qbody"><div class="qzh">比较两个地方的气候</div><div class="qpy">Bǐjiào liǎng gè dìfāng de qìhòu</div><div class="qtr">İki yerin iklimini karşılaştır.</div></div><div class="qtools"><span class="f-pg">s. 120</span><button class="mini" onclick="speak('比较两个地方的气候')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-karsilastir')">Çalış →</button></div></div><div class="f-qrow" data-cat="karsilastir"><span class="qn">8</span><div class="qbody"><div class="qzh">比较一下你的两位同学</div><div class="qpy">Bǐjiào yíxià nǐ de liǎng wèi tóngxué</div><div class="qtr">İki sınıf arkadaşını karşılaştır. (Sorular.txt: &#x27;比较一下你的两位人/同学&#x27;)</div></div><div class="qtools"><span class="f-pg">s. 121</span><button class="mini" onclick="speak('比较一下你的两位同学')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-karsilastir')">Çalış →</button></div></div><div class="f-qrow" data-cat="oneri"><span class="qn">9</span><div class="qbody"><div class="qzh">你理想的职业是什么？为什么？</div><div class="qpy">Nǐ lǐxiǎng de zhíyè shì shénme? Wèishénme?</div><div class="qtr">Hayalindeki meslek nedir? Neden?</div></div><div class="qtools"><span class="f-pg">s. 124</span><button class="mini" onclick="speak('你理想的职业是什么？为什么？')">🔊 Dinle</button><button class="mini ghost" onclick="show('f-oneri')">Çalış →</button></div></div></div>
+    <div class="info-box" style="margin:12px 0 0">
+      <b>提出建议，给出理由 · Sayfa 118 en aşağı iki kısım</b>
+      Sorular.txt’nin son maddesi: öneri ver ve nedenini açıkla. İki uygulama sorusu (hediye + restoran) ve kalıpları
+      <button class="mini" onclick="show('f-oneri')">Öneri &amp; Gerekçe sayfasına git →</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="ct">Ara sınav programı · Kasım 2026</div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Tarih</th><th>Gün</th><th>Saat</th><th>Ders</th><th>Salon</th><th>Hoca</th></tr></thead>
-        <tbody>
-          <tr><td>02.11.26</td><td>Pazartesi</td><td>9.30–10.30</td><td>Çeviri</td><td>164</td><td>İmge</td></tr>
-          <tr><td>02.11.26</td><td>Pazartesi</td><td>14.30–15.15</td><td>HSK Hazırlık</td><td>179</td><td>Ecem</td></tr>
-          <tr><td>03.11.26</td><td>Salı</td><td>9.30–10.30</td><td>Dinleme Anlama</td><td>179</td><td>Adila</td></tr>
-          <tr><td>03.11.26</td><td>Salı</td><td>13.30–14.30</td><td>Okuma Anlama</td><td>179</td><td>龙</td></tr>
-          <tr><td>04.11.26</td><td>Çarşamba</td><td>15.30–16.05</td><td>UA Örgütler ve BM</td><td>Zemin 101</td><td>Derya</td></tr>
-          <tr class="now"><td>05.11.26</td><td>Perşembe</td><td>13.00–16.30</td><td>Günlük Konuşma</td><td>DD Kütüphanesi</td><td>麦</td></tr>
-          <tr><td>06.11.26</td><td>Cuma</td><td>9.30–10.30</td><td>Sözlü Anlatım</td><td>179</td><td>麦</td></tr>
-          <tr><td>06.11.26</td><td>Cuma</td><td>14.30–15.30</td><td>Yazılı Anlatım</td><td>179</td><td>李</td></tr>
-        </tbody>
-      </table>
+    <div class="ct">Nerede çalışacaksın?</div>
+    <div class="roadmap">
+      <button class="road" onclick="show('f-resim')"><b>4 FOTOĞRAF</b><span>Four Image.jpg</span><small>六大要素 + 信息点 + model metinler</small></button>
+      <button class="road" onclick="show('f-kalip')"><b>SORU 2–5</b><span>Günlük konuşma</span><small>总写 → 具体描述 → 结尾 + kelime bankası</small></button>
+      <button class="road" onclick="show('f-oneri')"><b>SORU 6 &amp; 9</b><span>Öneri &amp; gerekçe</span><small>复句 tablosu + 118. sayfa iki kısım</small></button>
+      <button class="road" onclick="show('f-karsilastir')"><b>SORU 7–8</b><span>Karşılaştırma</span><small>比较句式 + iklim / iki arkadaş</small></button>
+      <button class="road" onclick="show('f-ornek')"><b>MODELLER</b><span>Örnek cevaplar</span><small>第4课 + 第6课 referans metinleri</small></button>
+    </div>
+  </div>
+
+  <div class="sim" id="fSim">
+    <div class="sim-head"><b>🎤 Final provası</b><span class="sim-phase" id="fSimPhase">HAZIRLIK</span></div>
+    <div class="sim-clock" id="fSimTime">02:30</div>
+    <div class="sim-bar"><i id="fSimFill"></i></div>
+    <div class="sim-q">
+      <div class="zh" id="fSimQzh">谈谈你的饮食习惯</div>
+      <div class="py" id="fSimQpy">Tántan nǐ de yǐnshí xíguàn</div>
+      <div class="tr" id="fSimQtr">Beslenme alışkanlıklarını anlat.</div>
+    </div>
+    <div class="sim-btns">
+      <button class="btn" id="fSimBtn" onclick="fSimToggle()">▶ Başlat</button>
+      <button class="btn ghost" onclick="fSimReset()">↺ Sıfırla</button>
+      <button class="btn ghost" onclick="fSimRandom()">🎲 Rastgele soru</button>
+      <button class="mini ghost" onclick="speakEl('fSimQzh')">🔊 Soruyu dinle</button>
+    </div>
+    <textarea id="fSimNotes" placeholder="Hazırlık notları… (anahtar kelimeler: 总写 / 细节 / 例子 / 结尾)"></textarea>
+    <div class="notes-row">
+      <span>Notlar bu tarayıcıda saklanır · Vize notlarından ayrıdır.</span>
+      <button class="mini ghost" onclick="fClearNotes()">Temizle</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="ct">Son hatırlatma</div>
-    <ul>
-      <li><b class="gold">Derste işlediklerimize önem ver.</b> Sınavda geçen kelimeler genel olarak da çıkabilir.</li>
-      <li>Resimde <span class="zh-inline">人物、事件、环境、人物的神情、道具</span> — hepsini tanıt.</li>
-      <li>Soru-cevapta 2,5 dakika hazırlan: anahtar kelimeler yaz, sonra 2 dakika kesintisiz konuş.</li>
-      <li>重复 bölümünde cümleyi birebir tekrar et; anlamına göre değiştirme.</li>
-    </ul>
+  <div class="ct">Sınav taktikleri · 考生常见错误 &amp; 应试策略</div>
+<div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>Anlatımı çok kısa tutma: <span class="zh-inline">总写 → 具体描述 → 结尾</span> ile paragraf kur, somut detay ekle.</span></label><label class="chk"><input type="checkbox"><span>Öneri sorularında sadece öneri verme; <span class="zh-inline">为什么</span> sorulmasa da gerekçeni <span class="zh-inline">首先……其次……另外……</span> ile açıkla.</span></label><label class="chk"><input type="checkbox"><span>Karşılaştırmada kategorileri karıştırma: önce bir yönü (iklim / karakter / hobiler), sonra diğerini bitir.</span></label><label class="chk"><input type="checkbox"><span>Karşılaştırma cümlelerini doğru kur: <span class="zh-inline">比……得多</span>, <span class="zh-inline">没有……那么</span>, <span class="zh-inline">不比</span> farklarını karıştırma.</span></label><label class="chk"><input type="checkbox"><span>Resimde altı öğeyi (<span class="zh-inline">时间、地点、人物、起因、经过、结果</span>) ve beş bilgi noktasını eksiksiz söyle.</span></label><label class="chk"><input type="checkbox"><span>En az 1–2 zor kalıp ve üst düzey kelime kullan; cümleleri <span class="zh-inline">因为、虽然、不管、为了</span> gibi bağlaçlarla bağla.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/6</span></div></div>
+</div>
+</section>
+
+
+<!-- ================= FINAL 2 · FOUR IMAGE ================= -->
+<section class="mod" id="f-resim">
+  <h2>4 Resim · <span class="zh">看图说话</span> <span class="tag gold">Four Image.jpg</span></h2>
+  <p class="sub">4 fotoğraf · 六大要素 + 信息点 + 2 dakika konuşma · Ders kitabı örnekleri: GK_extracted.pdf s.1–4</p>
+
+  <div class="info-box"><b>Nasıl çalışılır?</b> Resme bak → beş bilgi noktasını (<span class="zh-inline">人物、事件、环境、人物的神情、道具</span>) çıkar → altı öğeyi doldur → iskeleti gizleyip 2 dakika anlat → örnek metinlerle karşılaştır.</div>
+
+  <div class="card">
+    <div class="ct">Sınavın dört resmi · <span class="zh">Four Image</span></div>
+    <a href="Four Image.jpg" target="_blank" rel="noopener"><img class="f-fullimg" src="Four Image.jpg" alt="Final · Four Image.jpg (4 resim)" loading="lazy"></a>
+    <p class="muted" style="text-align:center;margin-top:6px">Tüm görseli büyütmek için tıkla · Aşağıda her resmi ayrı ayrı çalışabilirsin.</p>
+  </div>
+
+  
+  <div class="pic">
+    <div class="pic-head">
+      <span class="zh">图片 1</span><span class="tr-title">Four Image.jpg · Resim 1 / 4</span>
+      <div class="pic-tools">
+        <button class="mini ghost" onclick="toggleBox('fSix1',this)" data-hide="Altı öğeyi gizle" data-show="Altı öğeyi göster">Altı öğeyi gizle</button>
+        <button class="mini ghost" onclick="speak('图片上，我看到…… 时间、地点、人物、起因、经过、结果。')">🔊 Kalıbı dinle</button>
+      </div>
+    </div>
+    <div class="pic-img"><img src="gk_final_pages/four_q1.jpg" alt="Four Image.jpg · Resim 1" loading="lazy"></div>
+    <div class="ipwrap">
+      <span class="ip"><b>人物</b> kimler?</span>
+      <span class="ip"><b>事件</b> ne oluyor?</span>
+      <span class="ip"><b>环境</b> nerede?</span>
+      <span class="ip"><b>神情</b> yüz ifadesi?</span>
+      <span class="ip"><b>道具</b> hangi eşyalar?</span>
+      <span class="ip key"><b>核心</b> hikâyeyi başlatan ayrıntı</span>
+    </div>
+    <div class="f-six" id="fSix1"><div class="f-field"><label>时间</label><input type="text" data-fkey="q1_0" placeholder="时间…"></div><div class="f-field"><label>地点</label><input type="text" data-fkey="q1_1" placeholder="地点…"></div><div class="f-field"><label>人物</label><input type="text" data-fkey="q1_2" placeholder="人物…"></div><div class="f-field"><label>事情的起因</label><input type="text" data-fkey="q1_3" placeholder="事情的起因…"></div><div class="f-field"><label>事情的经过</label><input type="text" data-fkey="q1_4" placeholder="事情的经过…"></div><div class="f-field"><label>事情的结果</label><input type="text" data-fkey="q1_5" placeholder="事情的结果…"></div></div>
+    <div class="frame" style="background:var(--card);margin-top:10px">
+      <div class="f-label">Konuşma iskeleti · 前 → 画面 → 后</div>
+      <div class="zh">昨天／今天，在……，……正在……。突然……。我／他（她）……，心里很……。最后……，我觉得……。</div>
+    </div>
+    <textarea class="f-answer" data-fkey="q1_ans" placeholder="Kendi 2 dakikalık anlatımını buraya yaz (Çince)… Otomatik kaydedilir."></textarea>
+    <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div><span class="f-notes-row">Altı öğe ve metin bu tarayıcıda saklanır.</span></div>
+  </div>
+
+  <div class="pic">
+    <div class="pic-head">
+      <span class="zh">图片 2</span><span class="tr-title">Four Image.jpg · Resim 2 / 4</span>
+      <div class="pic-tools">
+        <button class="mini ghost" onclick="toggleBox('fSix2',this)" data-hide="Altı öğeyi gizle" data-show="Altı öğeyi göster">Altı öğeyi gizle</button>
+        <button class="mini ghost" onclick="speak('图片上，我看到…… 时间、地点、人物、起因、经过、结果。')">🔊 Kalıbı dinle</button>
+      </div>
+    </div>
+    <div class="pic-img"><img src="gk_final_pages/four_q2.jpg" alt="Four Image.jpg · Resim 2" loading="lazy"></div>
+    <div class="ipwrap">
+      <span class="ip"><b>人物</b> kimler?</span>
+      <span class="ip"><b>事件</b> ne oluyor?</span>
+      <span class="ip"><b>环境</b> nerede?</span>
+      <span class="ip"><b>神情</b> yüz ifadesi?</span>
+      <span class="ip"><b>道具</b> hangi eşyalar?</span>
+      <span class="ip key"><b>核心</b> hikâyeyi başlatan ayrıntı</span>
+    </div>
+    <div class="f-six" id="fSix2"><div class="f-field"><label>时间</label><input type="text" data-fkey="q2_0" placeholder="时间…"></div><div class="f-field"><label>地点</label><input type="text" data-fkey="q2_1" placeholder="地点…"></div><div class="f-field"><label>人物</label><input type="text" data-fkey="q2_2" placeholder="人物…"></div><div class="f-field"><label>事情的起因</label><input type="text" data-fkey="q2_3" placeholder="事情的起因…"></div><div class="f-field"><label>事情的经过</label><input type="text" data-fkey="q2_4" placeholder="事情的经过…"></div><div class="f-field"><label>事情的结果</label><input type="text" data-fkey="q2_5" placeholder="事情的结果…"></div></div>
+    <div class="frame" style="background:var(--card);margin-top:10px">
+      <div class="f-label">Konuşma iskeleti · 前 → 画面 → 后</div>
+      <div class="zh">昨天／今天，在……，……正在……。突然……。我／他（她）……，心里很……。最后……，我觉得……。</div>
+    </div>
+    <textarea class="f-answer" data-fkey="q2_ans" placeholder="Kendi 2 dakikalık anlatımını buraya yaz (Çince)… Otomatik kaydedilir."></textarea>
+    <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div><span class="f-notes-row">Altı öğe ve metin bu tarayıcıda saklanır.</span></div>
+  </div>
+
+  <div class="pic">
+    <div class="pic-head">
+      <span class="zh">图片 3</span><span class="tr-title">Four Image.jpg · Resim 3 / 4</span>
+      <div class="pic-tools">
+        <button class="mini ghost" onclick="toggleBox('fSix3',this)" data-hide="Altı öğeyi gizle" data-show="Altı öğeyi göster">Altı öğeyi gizle</button>
+        <button class="mini ghost" onclick="speak('图片上，我看到…… 时间、地点、人物、起因、经过、结果。')">🔊 Kalıbı dinle</button>
+      </div>
+    </div>
+    <div class="pic-img"><img src="gk_final_pages/four_q3.jpg" alt="Four Image.jpg · Resim 3" loading="lazy"></div>
+    <div class="ipwrap">
+      <span class="ip"><b>人物</b> kimler?</span>
+      <span class="ip"><b>事件</b> ne oluyor?</span>
+      <span class="ip"><b>环境</b> nerede?</span>
+      <span class="ip"><b>神情</b> yüz ifadesi?</span>
+      <span class="ip"><b>道具</b> hangi eşyalar?</span>
+      <span class="ip key"><b>核心</b> hikâyeyi başlatan ayrıntı</span>
+    </div>
+    <div class="f-six" id="fSix3"><div class="f-field"><label>时间</label><input type="text" data-fkey="q3_0" placeholder="时间…"></div><div class="f-field"><label>地点</label><input type="text" data-fkey="q3_1" placeholder="地点…"></div><div class="f-field"><label>人物</label><input type="text" data-fkey="q3_2" placeholder="人物…"></div><div class="f-field"><label>事情的起因</label><input type="text" data-fkey="q3_3" placeholder="事情的起因…"></div><div class="f-field"><label>事情的经过</label><input type="text" data-fkey="q3_4" placeholder="事情的经过…"></div><div class="f-field"><label>事情的结果</label><input type="text" data-fkey="q3_5" placeholder="事情的结果…"></div></div>
+    <div class="frame" style="background:var(--card);margin-top:10px">
+      <div class="f-label">Konuşma iskeleti · 前 → 画面 → 后</div>
+      <div class="zh">昨天／今天，在……，……正在……。突然……。我／他（她）……，心里很……。最后……，我觉得……。</div>
+    </div>
+    <textarea class="f-answer" data-fkey="q3_ans" placeholder="Kendi 2 dakikalık anlatımını buraya yaz (Çince)… Otomatik kaydedilir."></textarea>
+    <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div><span class="f-notes-row">Altı öğe ve metin bu tarayıcıda saklanır.</span></div>
+  </div>
+
+  <div class="pic">
+    <div class="pic-head">
+      <span class="zh">图片 4</span><span class="tr-title">Four Image.jpg · Resim 4 / 4</span>
+      <div class="pic-tools">
+        <button class="mini ghost" onclick="toggleBox('fSix4',this)" data-hide="Altı öğeyi gizle" data-show="Altı öğeyi göster">Altı öğeyi gizle</button>
+        <button class="mini ghost" onclick="speak('图片上，我看到…… 时间、地点、人物、起因、经过、结果。')">🔊 Kalıbı dinle</button>
+      </div>
+    </div>
+    <div class="pic-img"><img src="gk_final_pages/four_q4.jpg" alt="Four Image.jpg · Resim 4" loading="lazy"></div>
+    <div class="ipwrap">
+      <span class="ip"><b>人物</b> kimler?</span>
+      <span class="ip"><b>事件</b> ne oluyor?</span>
+      <span class="ip"><b>环境</b> nerede?</span>
+      <span class="ip"><b>神情</b> yüz ifadesi?</span>
+      <span class="ip"><b>道具</b> hangi eşyalar?</span>
+      <span class="ip key"><b>核心</b> hikâyeyi başlatan ayrıntı</span>
+    </div>
+    <div class="f-six" id="fSix4"><div class="f-field"><label>时间</label><input type="text" data-fkey="q4_0" placeholder="时间…"></div><div class="f-field"><label>地点</label><input type="text" data-fkey="q4_1" placeholder="地点…"></div><div class="f-field"><label>人物</label><input type="text" data-fkey="q4_2" placeholder="人物…"></div><div class="f-field"><label>事情的起因</label><input type="text" data-fkey="q4_3" placeholder="事情的起因…"></div><div class="f-field"><label>事情的经过</label><input type="text" data-fkey="q4_4" placeholder="事情的经过…"></div><div class="f-field"><label>事情的结果</label><input type="text" data-fkey="q4_5" placeholder="事情的结果…"></div></div>
+    <div class="frame" style="background:var(--card);margin-top:10px">
+      <div class="f-label">Konuşma iskeleti · 前 → 画面 → 后</div>
+      <div class="zh">昨天／今天，在……，……正在……。突然……。我／他（她）……，心里很……。最后……，我觉得……。</div>
+    </div>
+    <textarea class="f-answer" data-fkey="q4_ans" placeholder="Kendi 2 dakikalık anlatımını buraya yaz (Çince)… Otomatik kaydedilir."></textarea>
+    <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div><span class="f-notes-row">Altı öğe ve metin bu tarayıcıda saklanır.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Resim anlatma kontrol listesi</div>
+    <div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>Altı öğeyi söyledim: <span class="zh-inline">时间、地点、人物、起因、经过、结果</span>.</span></label><label class="chk"><input type="checkbox"><span>Beş bilgi noktasını atlamadım (kim, ne, nerede, yüz ifadesi, eşya).</span></label><label class="chk"><input type="checkbox"><span>Öncesini ve sonrasını ekleyip küçük bir hikâye kurdum.</span></label><label class="chk"><input type="checkbox"><span>En az bir zor kalıp ve bağlaç kullandım (<span class="zh-inline">突然、一边……一边……、结果</span>).</span></label><label class="chk"><input type="checkbox"><span>Duygu veya kısa bir yorumla bitirdim.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/5</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Ders kitabı örnek metinleri <span class="tag">第4课看图说话（二）· PDF s.1–4</span></div>
+    <p class="muted" style="margin-bottom:10px">Bu metinler ders kitabındaki örnek anlatımlardır; resimlerle eşleştirip kendi hikâyeni kurarken kalıp ve akış için kullan.</p>
+    <div style="margin-bottom:10px">
+      <button class="mini" onclick="toggleBox('fPicModels',this)" data-hide="Örnek metinleri gizle" data-show="Örnek metinleri göster">Örnek metinleri göster</button>
+    </div>
+    <div id="fPicModels" class="hide"><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">雨中等朋友 · Yağmurda arkadaşı beklemek</span><span class="f-pg">PDF p01</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm1z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm1t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm1z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">昨天我和朋友小王约好一起吃饭。下班后，我在公司楼下等他。天下着雨，我打着伞等了很久，他也没来。我不断地看表，心里很着急，不知道他出了什么事情。</div></div><div class="trbox hide" id="pm1t">Dün arkadaşım Xiao Wang ile yemek yemek için sözleştik. İşten sonra binanın altında onu bekledim. Yağmur yağıyordu; şemsiyeyle uzun süre bekledim ama gelmedi. Sürekli saatime bakıyordum, çok endişeliydim; başına bir şey geldiğini bilmiyordum.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">生日礼物 · Doğum günü hediyesi</span><span class="f-pg">PDF p01</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm2z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm2t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm2z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">今天是我的生日。下午三点，我正在家看电视，突然听见有人敲门，一开门，看到来人是我好久不见的朋友小丽，我喜出望外。她给我买了一个精美的礼物，她一边把礼物给我，一边说：“祝你生日快乐！”我们亲热地拥抱在一起，开心极了。</div></div><div class="trbox hide" id="pm2t">Bugün doğum günüm. Saat üçte evde televizyon izlerken birden kapıya vurulduğunu duydum; kapıyı açınca uzun süredir görmediğim arkadaşım Xiao Li&#x27;yi gördüm, çok sevindim. Bana güzel bir hediye almıştı; hediyeyi verirken bir yandan &#x27;İyi ki doğdun!&#x27; dedi. Sıcakça sarıldık, çok mutlu olduk.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">爸爸做饭 · Babam yemek yapıyor</span><span class="f-pg">PDF p02</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm3z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm3t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm3z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">今天是星期日，妈妈出差了，不在家，爸爸下厨房做饭。他准备给我们俩做蔬菜沙拉和面条。爸爸先把黄瓜和西红柿洗好，然后开始切菜。他先用刀把黄瓜切成薄片，然后把西红柿切成小块儿。爸爸切得很认真很整齐，想不到爸爸还有这一手！一会儿，面条也做好了。吃着热乎乎的面条、爽口的沙拉，我直夸爸爸说：“又简单又有营养，味道也不错，一点儿也不比妈妈做得差。谢谢爸爸！”爸爸听了，高兴得嘴都合不上了。</div></div><div class="trbox hide" id="pm3t">Bugün pazar; annem iş seyahatinde, evde yok, babam mutfağa girip yemek yapıyor. Bize sebze salatası ve erişte hazırlayacak. Önce salatalık ve domatesi yıkayıp doğramaya başlıyor: salatalığı ince dilimlere, domatesi küçük parçalara kesiyor. Çok dikkatli ve düzenli kesiyor; babamın bu yeteneğini beklemiyordum! Birazdan erişte de hazır. Sıcak erişte ve ferah salatayı yerken babama: &#x27;Hem basit hem besleyici, tadı da güzel; annemin yemeklerinden hiç de kötü değil. Teşekkürler baba!&#x27; dedim. Babam o kadar mutlu oldu ki ağzı kulaklarına vardı.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">妈妈生病 · Annem hastalandı</span><span class="f-pg">PDF p03</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm4z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm4t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm4z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我妈妈今天早上生病了，起不了床。我叫来医生给她看病。医生问她哪儿不舒服，妈妈把手放在头上，说头很热，可能发烧了。医生先给妈妈量了体温，三十八度五，真的发烧了。医生还给她量了血压，最后给妈妈开了药，让她多喝水，按时吃药，好好休息。我要照顾好妈妈，让她尽快好起来。</div></div><div class="trbox hide" id="pm4t">Annem bu sabah hastalandı, yataktan kalkamıyor. Doktoru eve çağırdım. Doktor neresinin rahatsız olduğunu sorunca annem elini başına koyup başının sıcak olduğunu, ateşi olabileceğini söyledi. Doktor önce ateşini ölçtü: 38,5, gerçekten ateşi var. Tansiyonunu da ölçtü, sonunda ilaç yazıp bol su içmesini, ilacını vaktinde almasını ve iyi dinlenmesini söyledi. Anneme iyi bakıp bir an önce iyileşmesini sağlayacağım.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">差点儿迟到 · İşe geç kalmaktan kıl payı kurtulmak</span><span class="f-pg">PDF p03</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm5z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm5t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm5z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">小王是一家公司的部门经理，公司每天早上9点上班。今天早上，小王一睁眼，已经8点半了。小王急忙穿上西装，提起笔记本电脑跑出了家门。他一路上心急如焚，边看手表边向公司大楼跑。差1分9点，小王到了办公室，他长长地舒了口气。</div></div><div class="trbox hide" id="pm5t">Xiao Wang bir şirkette bölüm müdürü; işe her sabah 9&#x27;da başlıyor. Bu sabah gözünü açtığında saat 8:30 olmuştu. Hemen takım elbisesini giyip dizüstü bilgisayarını kaparak evden fırladı. Yol boyunca içi içine sığmıyor, saate bakarak şirket binasına koşuyordu. Saat 9&#x27;a bir dakika kala ofise vardı ve derin bir nefes aldı.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">安慰朋友 · Arkadaşına moral vermek</span><span class="f-pg">PDF p03</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm6z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm6t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm6z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">杰克是我的好朋友，最近遇上麻烦了——他的女朋友提出跟他分手。他们在一起三年了，杰克心里很难受。我约他到酒吧坐坐，聊聊天儿。酒吧里，我们每人要了一杯啤酒。杰克一直垂头丧气，没有精神。我拍着他的肩劝他看开点儿，因为一切都会过去的。最后，杰克终于想通了。他感谢我对他的帮助。看着乐观开朗的杰克又回来了，我真为他高兴。</div></div><div class="trbox hide" id="pm6t">Jack yakın arkadaşım; son zamanlarda bir sorun yaşadı — kız arkadaşı ayrılmak istedi. Üç yıldır birlikteydiler, Jack çok üzgündü. Onu bir bar oturup konuşmaya davet ettim. Barada birer bira istedik. Jack başı önünde, keyifsizdi. Omzuna vurup &#x27;Daha rahat bak, her şey geçer&#x27; diye teselli ettim. Sonunda Jack düşüncelerini toparladı, yardımıma teşekkür etti. Neşeli, açık Jack&#x27;in geri döndüğünü görmek beni gerçekten mutlu etti.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">丽丽跑步 · Lili koşu yapıyor</span><span class="f-pg">PDF p04</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm7z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm7t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm7z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">丽丽是个爱运动的阳光女孩儿。她今年上大学一年级。每天早上，在学校旁边的公园里都可以看到她跑步锻炼的身影。今天是个好天气，风和日丽。早上六点，丽丽起床了。公园里还没几个人，空气特别新鲜。丽丽穿着短衣短裤，迈着轻松的步子开始跑步。看，她的身体锻炼得多棒！美好的一天又开始了。</div></div><div class="trbox hide" id="pm7t">Lili spor sever, güneşli bir kız. Bu yıl üniversite birinci sınıf. Her sabah okulun yanındaki parkta koşu yaparken görmek mümkün. Bugün hava güzel, güneşli ve rüzgârlı. Sabah altıda Lili kalktı. Parkta henüz pek kimse yok, hava çok taze. Kısa kıyafetleriyle hafif adımlarla koşmaya başladı. Bakın, vücudu ne kadar formda! Güzel bir gün yeniden başlıyor.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">久别重逢 · Uzun aradan sonra yeniden buluşmak</span><span class="f-pg">PDF p04</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm8z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm8t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm8z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">今天，好朋友玛丽从美国来看我。久别重逢，我们两人都很高兴。我们坐在客厅的沙发上聊天儿。后来，我拿出照相机说：“我们拍个照吧”，玛丽高兴地表示同意。我把相机伸远对着我们俩，两个人笑着靠在一起拍了一张照片。看，拍得怎么样？这照片会成为一个美好的纪念。</div></div><div class="trbox hide" id="pm8t">Bugün yakın arkadaşım Mary Amerika&#x27;dan beni görmeye geldi. Uzun süre sonra yeniden kavuşunca ikimiz de çok sevindik. Oturma odasında koltukta oturup sohbet ettik. Sonra fotoğraf makinemi çıkarıp &#x27;Hadi bir fotoğraf çekilelim&#x27; dedim; Mary memnuniyetle kabul etti. Kamerayı uzatıp ikimizi hedefledim, gülümseyerek yan yana bir fotoğraf çektik. Bakın, nasıl olmuş? Bu fotoğraf güzel bir anı olacak.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">搬新家 · Yeni eve taşınmak</span><span class="f-pg">PDF p04</span><div class="pic-tools"><button class="mini" onclick="speakEl('pm9z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('pm9t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="pm9z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">最近，我搬新家了。那天，家具店送来了新家具，装在纸箱子里。我和男朋友把箱子打开，先把床靠着墙立起来，然后一起坐在地上，一边研究说明书，一边一点一点地把其他家具组装起来。地上堆满了箱子和木板。这个工作虽然不容易，可是充满了乐趣。</div></div><div class="trbox hide" id="pm9t">Son zamanlarda yeni bir eve taşındım. O gün mobilya dükkânı yeni mobilyaları karton kutularda getirdi. Erkek arkadaşımla kutuları açtık, önce yatağı duvara dayayıp dikleştirdik, sonra yere oturup bir yandan kullanma kılavuzunu inceler bir yandan diğer mobilyaları parça parça monte ettik. Yer kutular ve tahtalarla doluydu. İş kolay olmasa da çok eğlenceliydi.</div></div></div>
   </div>
 </section>
+
+
+<!-- ================= FINAL 3 · GÜNLÜK KONUŞMA ================= -->
+<section class="mod" id="f-kalip">
+  <h2>Günlük Konuşma · <span class="zh">日常生活话题</span></h2>
+  <p class="sub">Sorular.txt: 2–5 · PDF s.5–7 · <span class="zh-inline">总写 → 具体描述 → 结尾</span> ile paragraf kur</p>
+
+  <div class="info-box"><b>Üç adım</b> <b>1.</b> Genel cümleyle başla (<span class="zh-inline">总写</span>) → <b>2.</b> Somut ayrıntı ve örnek ver (<span class="zh-inline">具体描述</span>) → <b>3.</b> Kısa yorumla bitir (<span class="zh-inline">结尾总结</span>).</div>
+
+  <div class="card">
+    <div class="ct">Dört soru ve paragraf çerçevesi <span class="tag gold">Sorular.txt</span></div>
+    <div class="tw"><table class=""><thead><tr><th>Soru (Sorular.txt)</th><th>Türkçe</th><th>s.</th><th>Konu ipucu</th></tr></thead><tbody><tr><td>谈谈你的休闲方式</td><td>Boş zamanlarını anlat</td><td>112</td><td>爬山、看风景、散步、上网</td></tr><tr><td>谈谈你的工作</td><td>İşini anlat</td><td>112</td><td>常常加班、虽然辛苦、有成就感</td></tr><tr><td>谈谈你的饮食习惯</td><td>Beslenme alışkanlıklarını anlat</td><td>113</td><td>吃素、中餐西餐、自己做饭</td></tr><tr><td>谈爱好</td><td>Hobilerini anlat</td><td>114</td><td>体育迷、京剧、古代诗歌、李白</td></tr></tbody></table></div>
+    <p class="muted" style="margin-top:10px">PDF’deki <b>2. 了解基本模式，形成段落</b> ve <b>3. 学习参考表达</b> bölümleri bu dört soru için ortak çerçeve verir.</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">话题拓展 · Konuyu nasıl uzatırsın?</div>
+    <div class="tw"><table class="info"><thead><tr><th>Konu</th><th>话题拓展 · Detaylandırma fikri</th></tr></thead><tbody><tr><td>饮食习惯</td><td>吃素、不吃肉等 → 健康饮食、保护环境 gibi konulara aç, paragrafı uzat.</td></tr><tr><td>爱好</td><td>京剧、中国古代诗歌 → 李白 gibi büyük şairleri an, Çin kültürüne ilgini göster.</td></tr><tr><td>休闲方式</td><td>爬山、山上很好看的风景 gibi somut sahneler ekle.</td></tr><tr><td>工作</td><td>常常加班 ama çalışmadığında da sıkıldığını söyleyerek derinlik kat.</td></tr></tbody></table></div>
+    <div class="info-box" style="margin:12px 0 0">以上只是提供一种思路，每个人都可以根据自己的实际生活描述出生动的细节。<span class="muted">Bu fikirler sadece bir yol gösterir; kendi hayatından canlı ayrıntılar ekle.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">日常生活话题描述模式 · <span class="zh">基本模式</span></div>
+    <div class="tw"><table class=""><thead><tr><th>Bölüm</th><th>Ne yapılır?</th><th>Örnek (PDF s.5)</th></tr></thead><tbody><tr><td><b class="gold">总写</b> · 开头</td><td>Tek cümleyle genel bir tanım; paragrafı yönetir.</td><td>我的饮食习惯有些特别。 / 我的爱好很广泛。 / 我的休闲方式多种多样。 / 我的工作很辛苦。</td></tr><tr><td><b class="gold">具体描述</b> · 中段</td><td>Önemli ayrıntıları ve örnekleri aç.</td><td>从30岁时起，我开始吃素，不再吃任何肉类，包括鱼虾…… / 其中我最喜欢运动，足球、篮球、乒乓球，我都喜欢，尤其喜欢篮球。</td></tr><tr><td><b class="gold">结尾总结</b> · 结尾</td><td>Başa dönüp kısa bir yorumla bitir.</td><td>总之，在我看来，素食让我身心轻快，是一种很健康的饮食习惯。 / 虽然我的工作很辛苦，可是也让我有成功的感觉，我喜欢我的工作。</td></tr></tbody></table></div>
+  </div>
+
+  <div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">参考表达 1 · 谈谈你的饮食习惯</span><span class="f-pg">PDF p05</span><div class="pic-tools"><button class="mini" onclick="speakEl('de1z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('de1t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="de1z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我喜欢吃各种各样的饭菜，中餐、西餐我都喜欢。我特别喜欢吃中国饭，米饭、面条、饺子什么的，我都喜欢。我尤其喜欢吃四川菜，虽然有点儿辣，可是好吃极了。平时我也喜欢自己做饭，我做的麻婆豆腐很地道。中国人常说“人是铁，饭是钢”，不管工作多忙，也要好好吃饭，这样身体才能健康。</div></div><div class="trbox hide" id="de1t">Çeşit çeşit yemekleri severim; hem Çin hem Batı mutfağını severim. Özellikle Çin yemeklerini, pirinç, erişte, mantı ve benzerlerini çok severim. En çok Sichuan yemeklerini severim; biraz acı olsa da çok lezzetli. Evde yemek yapmayı da severim; yaptığım Mapo tofu çok otantiktir. Çinliler &#x27;İnsan demir, pirinç çeliktir&#x27; der; iş ne kadar yoğun olursa olsun iyi yemek yemeli, ancak o zaman sağlıklı oluruz.</div></div>
+<div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">参考表达 2 · 谈爱好</span><span class="f-pg">PDF p06</span><div class="pic-tools"><button class="mini" onclick="speakEl('de2z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('de2t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="de2z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我是个体育迷。我不光喜欢看足球、篮球以及各种球类比赛，也喜欢看田径、游泳、拳击、滑冰、滑雪、自行车和汽车比赛，如果这一天电视里有精彩的体育节目，我一天当中无论干什么心里都想着它，一分一秒都过得很愉快。总之，我是个全能体育迷。</div></div><div class="trbox hide" id="de2t">Ben bir spor tutkunuyum. Sadece futbol, basketbol ve çeşitli top maçlarını değil; atletizm, yüzme, boks, buz pateni, kayak, bisiklet ve otomobil yarışlarını da izlemeyi severim. O gün televizyonda harika bir spor programı varsa, gün içinde ne yaparsam yapayım aklım hep ondadır, her dakika keyifle geçer. Kısacası, ben her sporu seven bir tutkunum.</div></div>
+
+  <div class="card">
+    <div class="ct">Kalıp bankası <span class="tag">总写 / 具体 / 结尾</span></div>
+    <div class="pgrid"><div class="ph"><div class="zh">我喜欢吃各种各样的饭菜，……我都喜欢</div><div class="py">Wǒ xǐhuan chī gèzhǒng gèyàng de fàncài, … wǒ dōu xǐhuan</div><div class="tr">Çeşit çeşit yemekleri severim, … hepsini severim.</div></div><div class="ph"><div class="zh">我特别喜欢吃……，……什么的，我都喜欢</div><div class="py">Wǒ tèbié xǐhuan chī …, … shénme de, wǒ dōu xǐhuan</div><div class="tr">Özellikle … severim; … gibi şeyleri hep severim.</div></div><div class="ph"><div class="zh">我尤其喜欢吃……，虽然……，可是……</div><div class="py">Wǒ yóuqí xǐhuan chī …, suīrán …, kěshì …</div><div class="tr">En çok … severim; … olsa da …</div></div><div class="ph"><div class="zh">不管……，也要……，这样……</div><div class="py">Bùguǎn …, yě yào …, zhèyàng …</div><div class="tr">… ne olursa olsun … yapmalı, böylece …</div></div><div class="ph"><div class="zh">我是个……迷。我不光喜欢……，也喜欢……</div><div class="py">Wǒ shì gè … mí. Wǒ bùguāng xǐhuan …, yě xǐhuan …</div><div class="tr">Ben bir … tutkunuyum. Sadece … değil, … da severim.</div></div><div class="ph"><div class="zh">无论干什么……，一分一秒都过得很愉快</div><div class="py">Wúlùn gàn shénme …, yì fēn yì miǎo dōu guò de hěn yúkuài</div><div class="tr">Ne yaparsam yapayım …; her saniye keyifle geçer.</div></div><div class="ph"><div class="zh">总之，我是一个……</div><div class="py">Zǒngzhī, wǒ shì yí gè …</div><div class="tr">Kısacası, ben bir …</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Kelime bankası <span class="tag">新 HSK 四级 1200 词</span></div>
+    <div class="searchrow">
+      <input id="fVocabSearch" type="text" placeholder="Çince veya Türkçe ara (ör. 吃素、咖啡、加班…)" oninput="fFilterVocab(this.value)">
+      <span class="score-chip">Eşleşen: <b id="fVocabCount">—</b></span>
+    </div>
+    <div id="fVocabBox"><h3>饮食类</h3><div class="tw"><table class="info"><tbody><tr><td class="zh" style="white-space:normal;font-size:1.12rem">冰箱、茶、超市、吃素、厨房、蛋糕、肚子、顿、方便、方便面、丰富、果汁、鸡蛋、减肥、饺子、咖啡、苦、辣、米饭、面包、面条、牛奶、苹果、巧克力、清淡、食品、蔬菜、水果、酸、甜、西红柿、选择、羊肉</td></tr></tbody></table></div><h3>爱好、休闲方式类</h3><div class="tw"><table class="info"><tbody><tr><td class="zh" style="white-space:normal;font-size:1.12rem">打篮球、打乒乓球、打网球、打羽毛球、锻炼、购物、京剧、快乐、浪漫、旅游、爬山、跑步、轻松、散步、上网、舒服、弹钢琴、踢足球、跳舞、文化、艺术、音乐、游览、游泳、运动</td></tr></tbody></table></div><h3>工作类</h3><div class="tw"><table class="info"><tbody><tr><td class="zh" style="white-space:normal;font-size:1.12rem">成功、加班、努力、认真、收入、现代、羡慕、辛苦、压力、严格、银行、优秀、允许、知识、值得、主要、专业、准备、准时、仔细、组织、做生意</td></tr></tbody></table></div><h3>成语和俗语</h3><div class="tw"><table class="info"><tbody><tr><td class="zh" style="white-space:normal;font-size:1.12rem">兢兢业业 · 萝卜青菜，各有所爱 · 人是铁，饭是钢 · 早出晚归</td></tr></tbody></table></div></div>
+    <p class="muted" style="margin-top:8px">Not: Ders kitabına göre bazı kelimeler orta düzey müfredatının dışındadır; yine de tanımak faydalı.</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">Pratik · 2 dakika konuş</div>
+    <div class="f-tabs">
+      <button class="settab f-prac-btn on" onclick="fLoadQ(this,'谈谈你的休闲方式','Tántan nǐ de xiūxián fāngshì','Boş zamanlarını nasıl geçirdiğini anlat.')">休闲方式</button>
+      <button class="settab f-prac-btn" onclick="fLoadQ(this,'谈谈你的工作','Tántan nǐ de gōngzuò','İşini anlat.')">工作</button>
+      <button class="settab f-prac-btn" onclick="fLoadQ(this,'谈谈你的饮食习惯','Tántan nǐ de yǐnshí xíguàn','Beslenme alışkanlıklarını anlat.')">饮食习惯</button>
+      <button class="settab f-prac-btn" onclick="fLoadQ(this,'谈爱好','Tán àihào','Hobilerinden söz et.')">爱好</button>
+    </div>
+    <div class="sim-q f-prac-box">
+      <div class="zh" data-fq="zh">谈谈你的休闲方式</div>
+      <div class="py" data-fq="py">Tántan nǐ de xiūxián fāngshì</div>
+      <div class="tr" data-fq="tr">Boş zamanlarını nasıl geçirdiğini anlat.</div>
+    </div>
+    <div style="margin:10px 0"><div class="timer" data-sec="150"><button class="tbtn" data-label="▶ 2,5 dk hazırlık">▶ 2,5 dk hazırlık</button><span class="tdisp">02:30</span><button class="treset" aria-label="Sıfırla">↺</button></div> <div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+    <div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>总写 cümlesiyle başladım.</span></label><label class="chk"><input type="checkbox"><span>En az iki somut detay / örnek verdim.</span></label><label class="chk"><input type="checkbox"><span>Bağlaç kullandım (虽然……可是…… / 因为……所以……).</span></label><label class="chk"><input type="checkbox"><span>结尾总结 ile başa dönüp bittim.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/4</span></div></div>
+  </div>
+</section>
+
+
+<!-- ================= FINAL 4 · ÖNERİ & GEREKÇE ================= -->
+<section class="mod" id="f-oneri">
+  <h2>Öneri &amp; Gerekçe · <span class="zh">提出建议，给出理由</span></h2>
+  <p class="sub">Sorular.txt: 6, 9 + Sayfa 118 en aşağı iki kısım · PDF s.8–10, 15</p>
+
+  <div class="info-box"><b>Altın kural</b> 「提出建议」ve「给出理由」birlikte değerlendirilir. <b>开头</b> öneri → <b>中段</b> en az iki sebep → <b>结尾</b> beklenen sonuç.</div>
+
+  <div class="card">
+    <div class="ct">常见错误 &amp; 应试策略 <span class="tag">考点与难点（四）</span></div>
+    <ul>
+      <li><b class="bad">1. 只提出建议，不说明理由。</b> Soru '为什么' demese bile öneri ile gerekçe ayrılmaz. Örnek: '我要送妈妈一条围巾，送爸爸一条领带' yetersizdir; neden o hediyeyi seçtiğini söylemelisin.</li>
+      <li><b class="bad">2. 表述逻辑混乱，不成段落。</b> Gerekçeleri <span class="zh-inline">首先……而且……再说……所以……</span> ile bağlamazsan tekrar ve dağınıklık olur.</li>
+    </ul>
+    <div class="tw"><table class=""><thead><tr><th>Bölüm</th><th>基本模式</th><th>举例 (PDF s.8)</th></tr></thead><tbody><tr><td><b class="gold">开头</b></td><td>直截了当地提出建议：hem soruyu cevapla hem paragrafı yönet.</td><td>（1）妈妈过生日时，我打算送她一条围巾。<br>（2）毕业以后，我计划去法国留学。</td></tr><tr><td><b class="gold">中段</b></td><td>说明理由：<span class="zh-inline">首先……其次……而且……再说……所以……</span> ile iki+ sebep bağla.</td><td>（1）（首先）因为冬天风很大，妈妈上班时骑自行车很冷，（再说）她的围巾已经很旧了，所以我打算给她买条新的。<br>（2）（首先）因为我大学的专业是法语，而且我很喜欢法国的文学和艺术，所以我打算去法国留学。</td></tr><tr><td><b class="gold">结尾</b></td><td>Önerinin可能带来的效果unu söyle.</td><td>（1）我想买一条红色的羊毛围巾，这样妈妈戴着一定又暖和又漂亮。<br>（2）在法国，我可以一边继续学习法语，一边了解法国的风土人情，一定会有很多收获。</td></tr></tbody></table></div>
+  </div>
+
+  <div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">参考表达 · 你毕业后打算做什么？为什么？</span><span class="f-pg">PDF p09</span><div class="pic-tools"><button class="mini" onclick="speakEl('fPlanz')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fPlant',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fPlanz" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我毕业后打算去法国留学。这首先是因为我大学的专业是法语，我想毕业后继续提高自己的法语水平；其次是因为我对法国的文学和艺术很感兴趣，希望有机会到当地学习和了解；另外，我还喜欢吃法国菜，如果能去法国生活几年，一定可以大饱口福。因为这些原因，我计划毕业后去法国学习法国文学。我想，通过自己的努力，一定可以实现自己的理想。</div></div><div class="trbox hide" id="fPlant">Mezun olduktan sonra Fransa&#x27;da okumayı planlıyorum. Öncelikle üniversitede bölümüm Fransızca olduğu için mezuniyetten sonra Fransızcamı geliştirmek istiyorum; ikincisi Fransız edebiyatı ve sanatına çok ilgi duyuyorum, yerinde öğrenme ve tanıma fırsatı umuyorum; ayrıca Fransız yemeklerini de seviyorum, birkaç yıl Fransa&#x27;da yaşayabilirsem gerçekten tadına doyamam. Bu nedenlerle mezuniyet sonrası Fransa&#x27;da Fransız edebiyatı okumayı planlıyorum. Kendi çabamla hayalimi mutlaka gerçekleştirebileceğimi düşünüyorum.</div></div>
+
+  <div class="card">
+    <div class="ct">汉语常用复句类型 <span class="tag">Mantıklı paragraf için</span></div>
+    <p class="muted" style="margin-bottom:10px">Öneri + gerekçe ve karşılaştırma sorularında cümleleri bağlamak için bu tabloyu kullan.</p>
+    <div class="tw"><table class=""><thead><tr><th>类型</th><th>句式</th><th>说明</th><th>例句</th></tr></thead><tbody><tr><td>因果</td><td><span class="zh">因为 / 由于……，所以 / 因此 / 于是……</span></td><td>表示原因和结果。</td><td><span class="zh">因为她很喜欢文学，所以我打算送她一套《红楼梦》。</span></td></tr><tr><td>因果</td><td><span class="zh">既然……，就……</span></td><td>表示已经出现的事实和结论。</td><td><span class="zh">既然车票难买，那我们就坐飞机去吧。</span></td></tr><tr><td>目的</td><td><span class="zh">为了 A，B</span></td><td>A 是目的，B 是行为。</td><td><span class="zh">为了提高工作效率，我们最好改变招聘方法。</span></td></tr><tr><td>目的</td><td><span class="zh">B，以便 A</span></td><td>B 是行为，A 是目的。</td><td><span class="zh">出发前大家应该详细阅读材料，以便尽快熟悉当地的情况。</span></td></tr><tr><td>条件</td><td><span class="zh">只要 A，就 B</span></td><td>充分条件：有 A 一定有 B。</td><td><span class="zh">只要有酒，他就开心了。</span></td></tr><tr><td>条件</td><td><span class="zh">只有 A，才 B</span></td><td>必要条件：必须有 A 才能有 B。</td><td><span class="zh">只有亲眼看见，我才会相信。</span></td></tr><tr><td>条件</td><td><span class="zh">凡是……，都……</span></td><td>表示没有例外。</td><td><span class="zh">凡是一年级的新生都要住校。</span></td></tr><tr><td>条件</td><td><span class="zh">不管 / 无论 / 不论 A，都 / 也 B</span></td><td>无例外；A 常为正反形式。</td><td><span class="zh">不管同意不同意，都要给我们来个电话。</span></td></tr><tr><td>转折</td><td><span class="zh">虽然 A，但是 / 可是……</span></td><td>A 通常是已经出现的事实。</td><td><span class="zh">这孩子虽然年纪不大，但是懂的东西却不少。</span></td></tr><tr><td>转折</td><td><span class="zh">V 是 V（或 Adj 是 Adj），可是 / 就是……</span></td><td>先承认，再转折。</td><td><span class="zh">这个办法好是好，可是不可行。</span></td></tr><tr><td>假设</td><td><span class="zh">要是 / 如果 / 假如 / 倘若 / 若 A，就 / 则 B</span></td><td>A 是尚未出现的事实。</td><td><span class="zh">如果明天下雨，我们就不去长城了。</span></td></tr><tr><td>假设</td><td><span class="zh">要不是 / 幸亏 A，否则 / 不然 B</span></td><td>B 是未出现的事实。</td><td><span class="zh">幸亏带了雨伞，不然就淋湿了。</span></td></tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Pratik 1 · Sorular.txt #6 <span class="tag gold">你毕业后打算做什么？为什么？</span></div>
+    <p class="muted">Mezuniyet sonrası planını üç sebeple açıkla: <span class="zh-inline">首先……其次……另外……</span></p>
+    <div class="f-tpl">我最好的朋友叫……，他（她）是……（身份或两人的关系）。他（她）马上就要过生日了，我打算……。这是因为，首先……，其次……，另外……。因为这些原因，我计划……。我想，……一定可以……</div>
+    <div style="margin:10px 0"><div class="timer" data-sec="150"><button class="tbtn" data-label="▶ 2,5 dk hazırlık">▶ 2,5 dk hazırlık</button><span class="tdisp">02:30</span><button class="treset" aria-label="Sıfırla">↺</button></div> <div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+    <div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>Önerimi ilk cümlede açıkça söyledim.</span></label><label class="chk"><input type="checkbox"><span>En az iki gerekçe verdim (首先 / 其次 / 另外).</span></label><label class="chk"><input type="checkbox"><span>Gerekçeleri复句 ile bağladım (因为……所以……).</span></label><label class="chk"><input type="checkbox"><span>Sonuç / beklentiyle bitirdim.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/4</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Sayfa 118 · En aşağı iki kısım <span class="tag">İki uygulama</span></div>
+    <div class="f-two">
+      <div class="pic" style="margin:0">
+        <div class="pic-head"><span class="zh">① 送礼物</span><span class="tr-title">En iyi arkadaşının doğum günü hediyesi</span></div>
+        <p class="muted">模仿格式：说说你最好的朋友过生日时你打算送他（她）什么礼物。</p>
+        <div class="f-tpl">我最好的朋友叫……，他（她）是……（身份或两人的关系）。他（她）马上就要过生日了，我打算……。这是因为，首先……，其次……，另外……。因为这些原因，我计划……。我想，……一定可以……</div>
+        <div style="margin-top:10px">
+          <button class="mini" onclick="toggleBox('fGiftWrap',this)" data-hide="Örnek cevabı gizle" data-show="Örnek cevabı göster">Örnek cevabı göster</button>
+        </div>
+        <div id="fGiftWrap" class="hide" style="margin-top:10px"><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">送礼物 · 李丽的手表</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fGiftz')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fGiftt',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fGiftz" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我最好的朋友叫李丽，她是我的大学同学。她马上就要过生日了，我打算送她一块手表。这是因为，第一，她的手表前几天坏了，我发现她每次都要用手机看时间，很不方便；第二是我前几天在商店看到一块很漂亮的手表，正是李丽喜欢的颜色；另外，我还打算把送她的手表拨快五分钟，这样她就不会老迟到了。因为这些原因，我计划用手表作礼物。我想，这个礼物，一定能给她一个惊喜。</div></div><div class="trbox hide" id="fGiftt">En iyi arkadaşımın adı Li Li, üniversiteden sınıf arkadaşım. Doğum günü yaklaşıyor, ona bir saat hediye etmeyi planlıyorum. Bunun nedeni, birincisi saati birkaç gün önce bozuldu ve her seferinde saati telefonundan kontrol etmek zorunda kaldığını fark ettim, bu çok sakıncalı; ikincisi birkaç gün önce dükkânda Li Li&#x27;nin sevdiği renkte çok güzel bir saat gördüm; ayrıca saati beş dakika ileri almayı düşünüyorum, böylece hep geç kalmaz. Bu nedenlerle hediye olarak saati seçtim. Bu hediyenin ona gerçek bir sürpriz olacağını düşünüyorum.</div></div></div>
+        <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+      </div>
+      <div class="pic" style="margin:0">
+        <div class="pic-head"><span class="zh">② 去哪个饭馆</span><span class="tr-title">Bu akşam hangi restorana gitmek istersin?</span></div>
+        <p class="muted">模仿格式：说说你今天晚上想去哪个饭馆吃饭。</p>
+        <div class="f-tpl">我今晚打算去……吃饭。这是因为，第一……，第二……，另外……。因此，我计划……。我想，……一定可以……</div>
+        <div style="margin-top:10px">
+          <button class="mini" onclick="toggleBox('fRestWrap',this)" data-hide="Örnek cevabı gizle" data-show="Örnek cevabı göster">Örnek cevabı göster</button>
+        </div>
+        <div id="fRestWrap" class="hide" style="margin-top:10px"><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">饭馆 · 素食馆</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fRestz')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fRestt',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fRestz" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我今晚打算去学校东门旁边的素食馆吃饭。这是因为，第一，这家饭馆的菜很有特色，又好吃又不油腻；第二，饭馆的环境很好，布置得很雅致，里面也很安静；另外，我是他们的会员，所以可以打折。因此，我计划到素食馆去吃饭。我想，如果我坚持一段时间，身材一定可以变瘦。</div></div><div class="trbox hide" id="fRestt">Bu akşam okulun doğu kapısının yanındaki vejetaryen lokantasına gitmeyi planlıyorum. Birincisi yemekleri çok özgün, hem lezzetli hem yağsız; ikincisi mekânın atmosferi çok güzel, zarifçe döşenmiş ve sessiz; ayrıca üyesi olduğum için indirim yapıyorlar. Bu yüzden vejetaryen lokantasına gitmeye karar verdim. Bir süre devam edersem mutlaka zayıflayacağımı düşünüyorum.</div></div></div>
+        <div class="pic-foot"><div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Pratik 2 · Sorular.txt #9 <span class="tag gold">你理想的职业是什么？为什么？</span></div>
+    <div class="f-tpl">我理想的职业是……。这首先是因为……；其次是因为……；另外……。因为这些原因，我计划……。我想，通过自己的努力，一定可以实现自己的理想。</div>
+    <div style="margin:10px 0"><div class="timer" data-sec="150"><button class="tbtn" data-label="▶ 2,5 dk hazırlık">▶ 2,5 dk hazırlık</button><span class="tdisp">02:30</span><button class="treset" aria-label="Sıfırla">↺</button></div> <div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+  </div>
+</section>
+
+
+<!-- ================= FINAL 5 · KARŞILAŞTIRMA ================= -->
+<section class="mod" id="f-karsilastir">
+  <h2>Karşılaştırma · <span class="zh">比较两个人或事物</span></h2>
+  <p class="sub">Sorular.txt: 7–8 · PDF s.11–13 · 考点与难点（五）</p>
+
+  <div class="info-box"><b>Üç adım</b> <b>总写</b> (A ve B nasıl?) → <b>分点比较</b> (ilk yön, ikinci yön, üçüncü yön) → <b>收尾</b> (kendi yorumun). Her noktada karşılaştırma kalıbı kullan.</div>
+
+  <div class="card">
+    <div class="ct">说明 · 常见错误 · 应试策略</div>
+    <div class="info-box"><b>说明：</b>「描述」「叙述」「比较」中级阶段三大口头任务之一；题目通常要求比较日常生活中熟悉的两个人或事物的异同。</div>
+    <ul>
+      <li><b class="bad">1. 比较时没有条理。</b> Kategorileri karıştırma; önce bir yönü bitir, sonra diğerine geç.</li>
+      <li><b class="bad">2. 不会使用比较句。</b> <span class="zh-inline">比、不如、没有……那么、不比</span> kalıplarını ezberlemekle kalma, anlamını da kavra.</li>
+    </ul>
+    <div class="info-box" style="margin-bottom:0"><b>应试策略：</b> Önce karşılaştırma kalıplarına hâkim ol, sonra <span class="zh-inline">总写 → 分点比较 → 收尾</span> düzeniyle paragraf kur.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">重要比较句式 <span class="tag">PDF s.11–12</span></div>
+    <div class="tw"><table class=""><thead><tr><th>句式</th><th>说明</th><th>例句</th></tr></thead><tbody><tr><td>A 比 B + Adj 得多 / 一点儿 / 数量</td><td>程度词放在形容词后边；具体差量放形容词后。</td><td><span class="zh">（1）哥哥比弟弟大三岁。（2）弟弟比哥哥高一点儿。（3）弟弟比哥哥高得多。</span></td></tr><tr><td>A 比 B + 还 Adj</td><td>两层含义：A 和 B 都 Adj，同时 A 比 B 更 Adj。</td><td><span class="zh">弟弟比哥哥还高。（哥哥很高，弟弟更高）</span></td></tr><tr><td>A 跟 B 一样 / 差不多 Adj</td><td>A 和 B 相同 or 相近。</td><td><span class="zh">（1）弟弟和哥哥一样高。（2）弟弟和哥哥差不多高。</span></td></tr><tr><td>A 不如 / 没有 B 那么 Adj</td><td>B 比 A Adj。不能说 *A 比 B 不 Adj。</td><td><span class="zh">妹妹没有姐姐那么高。 ✗ 妹妹比姐姐不高。</span></td></tr><tr><td>A 不比 B + Adj</td><td>A 和 B 都不 Adj，两人差不多。勿与 &#x27;不如&#x27; 混淆。</td><td><span class="zh">弟弟不比哥哥矮。（两人都不矮，差不多高）</span></td></tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">用于「比较」语段的其他句式</div>
+    <div class="pgrid"><div class="ph"><div class="zh">和 A 相比，B 更……</div><div class="py"></div><div class="tr">A ile karşılaştırıldığında B daha …</div></div><div class="ph"><div class="zh">两个比较起来，各有各的优点</div><div class="py"></div><div class="tr">İkisi karşılaştırılınca her birinin kendi üstünlüğü var.</div></div><div class="ph"><div class="zh">在……方面，A 好一些；但是在……方面，B 则……</div><div class="py"></div><div class="tr">… açısından A daha iyi; ama … açısından B ise …</div></div><div class="ph"><div class="zh">和 A 不同，B……</div><div class="py"></div><div class="tr">A&#x27;dan farklı olarak B …</div></div><div class="ph"><div class="zh">A 和 B……不太一样 / 差不多，不过也有一点差别</div><div class="py"></div><div class="tr">A ile B pek aynı değil / yaklaşık aynı, ama küçük bir fark var.</div></div></div>
+  </div>
+
+  <div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">参考表达 · 比较两个地方的气候</span><span class="f-pg">PDF p12</span><div class="pic-tools"><button class="mini" onclick="speakEl('fClimatez')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fClimatet',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fClimatez" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我的家乡的气候和北京不太一样。春天，我们那里不会像北京一样刮大风，夏天也没有北京这么热，秋天和北京差不多，冬天却比北京冷得多。另外，因为我的家乡在一条大河旁边，所以气候比北京湿润多了。我刚到北京的时候，特别不适应北京干燥的天气，有时候我一天喝的水比在我的家乡一个星期喝的水还要多！不过，我觉得，不管在什么地方，心情好最重要。心情好，就是刮大风也不会觉得讨厌。</div></div><div class="trbox hide" id="fClimatet">Memleketimin iklimi Pekin&#x27;den pek aynı değil. İlkbaharda bizde Pekin gibi sert rüzgâr esmez, yazın Pekin kadar sıcak olmaz, sonbahar yaklaşık aynıdır ama kışın Pekin&#x27;den çok daha soğuktur. Ayrıca memleketim büyük bir nehrin kenarında olduğu için iklimi Pekin&#x27;den çok daha nemlidir. Pekin&#x27;e ilk geldiğimde kuru havaya hiç alışamadım; bazen bir günde içtiğim su memleketimde bir haftada içtiğimden fazlaydı! Yine de nerede olursak olalım, önemli olan keyfinin yerinde olması olduğunu düşünüyorum. Keyifli olunca sert rüzgâr bile rahatsız etmiyor.</div></div>
+
+  <div class="card">
+    <div class="ct">比较两地气候 · 参考表达格式 1 &amp; 2 <span class="tag">PDF s.13</span></div>
+    <div class="f-label">格式 1 · Farklılık ağırlıklı</div>
+    <div class="f-tpl">A 和 B……不太一样（总写）。首先是……（方面），A……，不像 B 那么……；另外，在……（方面），和 A 相比，B 更……。除了上面两点，在……（方面）……（有条理地进行比较）。我觉得，……（收尾）。</div>
+    <div class="f-label" style="margin-top:12px">格式 2 · Benzerlik ağırlıklı</div>
+    <div class="f-tpl">A 和 B……差不多，不过也有一点差别（总写）。首先是……（方面），A……，而 B 则……；另外，在……（方面），A……，而 B 则……。除了上面两点，在……（方面），B 和 A 相比基本一样。我觉得，……（收尾）。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Pratik · Sorular.txt #7 &amp; #8</div>
+    <div class="f-tabs">
+      <button class="settab f-prac-btn on" onclick="fLoadQ(this,'比较两个地方的气候','Bǐjiào liǎng gè dìfāng de qìhòu','İki yerin iklimini karşılaştır.')">#7 两个地方的气候</button>
+      <button class="settab f-prac-btn" onclick="fLoadQ(this,'比较一下你的两位同学','Bǐjiào yíxià nǐ de liǎng wèi tóngxué','İki sınıf arkadaşını karşılaştır.')">#8 两位同学</button>
+    </div>
+    <div class="sim-q f-prac-box">
+      <div class="zh" data-fq="zh">比较两个地方的气候</div>
+      <div class="py" data-fq="py">Bǐjiào liǎng gè dìfāng de qìhòu</div>
+      <div class="tr" data-fq="tr">İki yerin iklimini karşılaştır.</div>
+    </div>
+    <div style="margin:10px 0"><div class="timer" data-sec="150"><button class="tbtn" data-label="▶ 2,5 dk hazırlık">▶ 2,5 dk hazırlık</button><span class="tdisp">02:30</span><button class="treset" aria-label="Sıfırla">↺</button></div> <div class="timer" data-sec="120"><button class="tbtn" data-label="▶ 2 dk konuş">▶ 2 dk konuş</button><span class="tdisp">02:00</span><button class="treset" aria-label="Sıfırla">↺</button></div></div>
+    <div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>总写 cümlesiyle iki nesneyi tanıttım.</span></label><label class="chk"><input type="checkbox"><span>En az iki farklı yönde karşılaştırdım (mevsim / karakter / hobi…).</span></label><label class="chk"><input type="checkbox"><span>Doğru karşılaştırma kalıbı kullandım (比……得多 / 没有……那么 / 不比).</span></label><label class="chk"><input type="checkbox"><span>Kategorileri karıştırmadım, düzenli gittim.</span></label><label class="chk"><input type="checkbox"><span>Kısa bir yorumla bitirdim.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/5</span></div></div>
+  </div>
+</section>
+
+
+<!-- ================= FINAL 6 · MODEL CEVAPLAR ================= -->
+<section class="mod" id="f-ornek">
+  <h2>Model Cevaplar &amp; Son Tekrar <span class="zh">练习参考表达</span></h2>
+  <p class="sub">Ders kitabı referans metinleri (PDF s.1–4, 15) · 考生常见错误 &amp; 应试策略 (PDF s.14)</p>
+
+  <div class="card">
+    <div class="ct">第6课 练习参考表达 <span class="tag gold">PDF s.15</span></div>
+    <p class="muted" style="margin-bottom:12px">Dört tam model cevap: dinle, Türkçesini aç, kendi cevabınla karşılaştır.</p>
+    <div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">饮食习惯 · Beslenme alışkanlıkları</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fm1z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fm1t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fm1z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我喜欢吃中国各地的饭菜，四川菜、山东菜什么的我都喜欢。我特别喜欢中国北方的面食，面条、饺子、包子我都喜欢。我尤其喜欢吃素食，既保护动物，蔬菜、豆腐对人的身体也有好处。我也喜欢和朋友一起去素食馆吃饭，让大家都体验一下素食的美味。中国人常说“萝卜青菜，各有所爱”，每个人都有自己的不同口味，吃好才能更好地工作。</div></div><div class="trbox hide" id="fm1t">Çin&#x27;in çeşitli yörelerinin yemeklerini severim; Sichuan ve Shandong yemekleri gibi her şeyi severim. Özellikle Kuzey Çin&#x27;in unlu yemeklerini, erişte, mantı ve buharlı poğaçayı severim. En çok vejetaryen yemeklerini severim: hem hayvanları korur hem de sebze ve tofu sağlığa iyi gelir. Arkadaşlarımla vejetaryen restorana gitmeyi de severim, herkesin lezzetini deneyimlemesini isterim. Çinliler &#x27;Turp ve yeşillik, herkesin sevdiği başka&#x27; der; herkesin farklı bir damak tadı vardır, iyi yiyince işini daha iyi yaparsın.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">爱好 · Hobiler</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fm2z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fm2t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fm2z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我的爱好很广泛。我不光喜欢文学、书法以及绘画，也喜欢音乐和舞蹈，我尤其喜欢中国古典音乐，因为它可以让人们的心很平静，还能更好地理解中国古代诗歌。总之，我是一个全能文艺爱好者。</div></div><div class="trbox hide" id="fm2t">Hobilerim çok geniş. Sadece edebiyat, hattatlık ve resim değil, müzik ve dansı da severim; özellikle Çin klasik müziğini severim çünkü insanın kalbini dinginleştirir ve eski Çin şiirlerini daha iyi anlamamı sağlar. Kısacası, her sanat dalını seven biriyim.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">送礼物 · 李丽的手表 · Hediye · Lili&#x27;nin saati</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fm3z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fm3t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fm3z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我最好的朋友叫李丽，她是我的大学同学。她马上就要过生日了，我打算送她一块手表。这是因为，第一，她的手表前几天坏了，我发现她每次都要用手机看时间，很不方便；第二是我前几天在商店看到一块很漂亮的手表，正是李丽喜欢的颜色；另外，我还打算把送她的手表拨快五分钟，这样她就不会老迟到了。因为这些原因，我计划用手表作礼物。我想，这个礼物，一定能给她一个惊喜。</div></div><div class="trbox hide" id="fm3t">En iyi arkadaşımın adı Li Li, üniversiteden sınıf arkadaşım. Doğum günü yaklaşıyor, ona bir saat hediye etmeyi planlıyorum. Bunun nedeni, birincisi saati birkaç gün önce bozuldu ve her seferinde saati telefonundan kontrol etmek zorunda kaldığını fark ettim, bu çok sakıncalı; ikincisi birkaç gün önce dükkânda Li Li&#x27;nin sevdiği renkte çok güzel bir saat gördüm; ayrıca saati beş dakika ileri almayı düşünüyorum, böylece hep geç kalmaz. Bu nedenlerle hediye olarak saati seçtim. Bu hediyenin ona gerçek bir sürpriz olacağını düşünüyorum.</div></div><div class="pic" style="margin-bottom:12px"><div class="pic-head"><span class="zh" style="font-size:1.14rem">饭馆 · 素食馆 · Restoran · Vejetaryen lokantası</span><span class="f-pg">PDF p15</span><div class="pic-tools"><button class="mini" onclick="speakEl('fm4z')">🔊 Dinle</button><button class="mini ghost" onclick="toggleBox('fm4t',this)" data-hide="Türkçeyi gizle" data-show="Türkçeyi göster">Türkçeyi göster</button></div></div><div class="frame" id="fm4z" style="background:var(--card);margin:6px 0"><div class="zh" style="font-size:1.14rem;line-height:1.85">我今晚打算去学校东门旁边的素食馆吃饭。这是因为，第一，这家饭馆的菜很有特色，又好吃又不油腻；第二，饭馆的环境很好，布置得很雅致，里面也很安静；另外，我是他们的会员，所以可以打折。因此，我计划到素食馆去吃饭。我想，如果我坚持一段时间，身材一定可以变瘦。</div></div><div class="trbox hide" id="fm4t">Bu akşam okulun doğu kapısının yanındaki vejetaryen lokantasına gitmeyi planlıyorum. Birincisi yemekleri çok özgün, hem lezzetli hem yağsız; ikincisi mekânın atmosferi çok güzel, zarifçe döşenmiş ve sessiz; ayrıca üyesi olduğum için indirim yapıyorlar. Bu yüzden vejetaryen lokantasına gitmeye karar verdim. Bir süre devam edersem mutlaka zayıflayacağımı düşünüyorum.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">考生常见错误 &amp; 应试策略 <span class="tag">PDF s.14</span></div>
+    <div class="f-two">
+      <div>
+        <div class="f-label">考生常见错误</div>
+        <ul>
+          <li>描述过短，不成段落：平铺直叙，没有细节和特点；较难词语和句型 kullanılmıyor.</li>
+          <li>只提出建议，不说明理由；表述逻辑混乱.</li>
+          <li>比较时没有条理；比较句 diğer kalıplar kullanılmıyor.</li>
+          <li>叙述支离破碎，缺乏重要要素；句式单调，词汇贫乏.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-label">应试策略与技巧</div>
+        <ul>
+          <li><b class="ok">1.</b> 创造独特的细节：日常生活话题的基本模式 + zengin kelime.</li>
+          <li><b class="ok">2.</b> 「提出建议、给出理由」模式 + 常用复句 ile sıkı paragraf.</li>
+          <li><b class="ok">3.</b> 熟练掌握比较句型.</li>
+          <li><b class="ok">4.</b> 抓住叙事的六大要素，有条理地描述事件.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Final kontrol listesi</div>
+    <div class="checkwrap"><div class="clist"><label class="chk"><input type="checkbox"><span>Sorular.txt’deki 9 sorunun tamamını en az bir kez sesli denedim.</span></label><label class="chk"><input type="checkbox"><span>Four Image.jpg’deki 4 resim için altı öğeyi doldurdum ve 2’şer dakika anlattım.</span></label><label class="chk"><input type="checkbox"><span>Günlük konuşma paragrafında 总写 → 具体描述 → 结尾 sırasını uyguladım.</span></label><label class="chk"><input type="checkbox"><span>Öneri sorularında öneri + en az iki gerekçe + sonuç verdim.</span></label><label class="chk"><input type="checkbox"><span>Karşılaştırmada en az iki yönü doğru karşılaştırma kalıbıyla anlattım.</span></label><label class="chk"><input type="checkbox"><span>复句 ve 比较句式 tablolarını gözden geçirdim.</span></label></div><div class="cprog"><span class="bar"><i></i></span><span class="cnt">0/6</span></div></div>
+    <div class="pic-foot" style="margin-top:14px">
+      <button class="mini ghost" onclick="show('f-bilgi')">← Sorulara &amp; provaya dön</button>
+      <button class="mini" onclick="show('f-resim')">4 Resme git →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Hızlı kaynak · GK_extracted.pdf (15 sayfa)</div>
+    <p class="muted" style="margin-bottom:10px">Ders kitabının taranmış orijinal sayfaları; çalışırken birebir kontrol için.</p>
+    <div class="ipwrap"><a class="mini ghost" href="gk_final_pages/p01.jpg" target="_blank" rel="noopener">s.1</a><a class="mini ghost" href="gk_final_pages/p02.jpg" target="_blank" rel="noopener">s.2</a><a class="mini ghost" href="gk_final_pages/p03.jpg" target="_blank" rel="noopener">s.3</a><a class="mini ghost" href="gk_final_pages/p04.jpg" target="_blank" rel="noopener">s.4</a><a class="mini ghost" href="gk_final_pages/p05.jpg" target="_blank" rel="noopener">s.5</a><a class="mini ghost" href="gk_final_pages/p06.jpg" target="_blank" rel="noopener">s.6</a><a class="mini ghost" href="gk_final_pages/p07.jpg" target="_blank" rel="noopener">s.7</a><a class="mini ghost" href="gk_final_pages/p08.jpg" target="_blank" rel="noopener">s.8</a><a class="mini ghost" href="gk_final_pages/p09.jpg" target="_blank" rel="noopener">s.9</a><a class="mini ghost" href="gk_final_pages/p10.jpg" target="_blank" rel="noopener">s.10</a><a class="mini ghost" href="gk_final_pages/p11.jpg" target="_blank" rel="noopener">s.11</a><a class="mini ghost" href="gk_final_pages/p12.jpg" target="_blank" rel="noopener">s.12</a><a class="mini ghost" href="gk_final_pages/p13.jpg" target="_blank" rel="noopener">s.13</a><a class="mini ghost" href="gk_final_pages/p14.jpg" target="_blank" rel="noopener">s.14</a><a class="mini ghost" href="gk_final_pages/p15.jpg" target="_blank" rel="noopener">s.15</a></div>
+  </div>
+</section>
+
 
 </div>
 
@@ -1345,7 +1766,7 @@ function toggleSidebar() {
   document.getElementById('side').classList.toggle('collapsed');
 }
 
-var IDS = ["m-bilgi", "m-resim", "m-ornek", "m-kisi", "m-plan", "m-tekrar", "m-kelime", "m-sayfalar"];
+var IDS = ["m-bilgi", "m-resim", "m-ornek", "m-kisi", "m-plan", "m-tekrar", "m-kelime", "f-bilgi", "f-resim", "f-kalip", "f-oneri", "f-karsilastir", "f-ornek"];
 var nav = document.getElementById('nav');
 
 nav.querySelectorAll('a[data-id]').forEach(function(a) {
@@ -1875,6 +2296,160 @@ simRender();
 
 var initialHash = location.hash.slice(1);
 show(IDS.indexOf(initialHash) >= 0 ? initialHash : IDS[0]);
+
+/* ---------------- Final: soru filtresi ---------------- */
+function fFilterQ(cat, btn) {
+  document.querySelectorAll('#f-qcards .f-qrow').forEach(function(r) {
+    r.classList.toggle('hide', cat !== 'all' && r.dataset.cat !== cat);
+  });
+  document.querySelectorAll('#f-qtabs .settab').forEach(function(b) { b.classList.remove('on'); });
+  if (btn) btn.classList.add('on');
+}
+
+/* ---------------- Final: prova ---------------- */
+var FSIM_Q = [{"zh": "你最羡慕的人是谁？", "py": "Nǐ zuì xiànmù de rén shì shuí?", "tr": "En çok kimi kıskanıyor / örnek alıyorsun?"}, {"zh": "谈谈你的休闲方式", "py": "Tántan nǐ de xiūxián fāngshì", "tr": "Boş zamanlarını nasıl geçirdiğini anlat."}, {"zh": "谈谈你的工作", "py": "Tántan nǐ de gōngzuò", "tr": "İşini anlat."}, {"zh": "谈谈你的饮食习惯", "py": "Tántan nǐ de yǐnshí xíguàn", "tr": "Beslenme alışkanlıklarını anlat."}, {"zh": "谈爱好", "py": "Tán àihào", "tr": "Hobilerinden söz et."}, {"zh": "你毕业后打算做什么？为什么？", "py": "Nǐ bìyè hòu dǎsuàn zuò shénme? Wèishénme?", "tr": "Mezun olduktan sonra ne yapmayı planlıyorsun? Neden?"}, {"zh": "比较两个地方的气候", "py": "Bǐjiào liǎng gè dìfāng de qìhòu", "tr": "İki yerin iklimini karşılaştır."}, {"zh": "比较一下你的两位同学", "py": "Bǐjiào yíxià nǐ de liǎng wèi tóngxué", "tr": "İki sınıf arkadaşını karşılaştır. (Sorular.txt: '比较一下你的两位人/同学')"}, {"zh": "你理想的职业是什么？为什么？", "py": "Nǐ lǐxiǎng de zhíyè shì shénme? Wèishénme?", "tr": "Hayalindeki meslek nedir? Neden?"}];
+var FSIM_PREP = 150, FSIM_TALK = 120;
+var fsimState = { phase: 'prep', left: FSIM_PREP, running: false, iv: null, i: 3 };
+var fsimNotesEl = document.getElementById('fSimNotes');
+if (fsimNotesEl) {
+  try { fsimNotesEl.value = localStorage.getItem('gunluk.final.notes.v1') || ''; } catch (e) {}
+  var fnotesTimer = null;
+  fsimNotesEl.addEventListener('input', function() {
+    clearTimeout(fnotesTimer);
+    fnotesTimer = setTimeout(function() {
+      try { localStorage.setItem('gunluk.final.notes.v1', fsimNotesEl.value); } catch (e) {}
+    }, 400);
+  });
+}
+function fClearNotes() {
+  if (!fsimNotesEl) return;
+  fsimNotesEl.value = '';
+  try { localStorage.removeItem('gunluk.final.notes.v1'); } catch (e) {}
+  toast('Notlar temizlendi');
+}
+function fSimLoad(i) {
+  if (!FSIM_Q.length) return;
+  fsimState.i = i;
+  var q = FSIM_Q[i];
+  document.getElementById('fSimQzh').textContent = q.zh;
+  document.getElementById('fSimQpy').textContent = q.py;
+  document.getElementById('fSimQtr').textContent = q.tr;
+}
+function fSimRandom() {
+  var i = fsimState.i;
+  while (FSIM_Q.length > 1 && i === fsimState.i) i = Math.floor(Math.random() * FSIM_Q.length);
+  fSimLoad(i);
+  fSimReset();
+}
+function fSimRender() {
+  var box = document.getElementById('fSim');
+  var disp = document.getElementById('fSimTime');
+  var ph = document.getElementById('fSimPhase');
+  var fill = document.getElementById('fSimFill');
+  if (!box || !disp || !ph || !fill) return;
+  box.classList.toggle('talk', fsimState.phase === 'talk');
+  box.classList.toggle('done', fsimState.phase === 'done');
+  if (fsimState.phase === 'done') {
+    disp.textContent = '00:00'; fill.style.width = '100%'; ph.textContent = 'SÜRE DOLDU';
+    return;
+  }
+  var total = fsimState.phase === 'talk' ? FSIM_TALK : FSIM_PREP;
+  disp.textContent = fmt(fsimState.left);
+  fill.style.width = (100 * (1 - fsimState.left / total)) + '%';
+  ph.textContent = fsimState.phase === 'prep' ? 'HAZIRLIK · 2:30' : 'KONUŞMA · 2:00';
+}
+function fSimToggle() {
+  var btn = document.getElementById('fSimBtn');
+  if (fsimState.phase === 'done') fSimReset();
+  if (fsimState.running) {
+    clearInterval(fsimState.iv);
+    fsimState.running = false;
+    btn.textContent = '▶ Devam';
+    return;
+  }
+  fsimState.running = true;
+  btn.textContent = '⏸ Duraklat';
+  fsimState.iv = setInterval(function() {
+    fsimState.left -= 0.25;
+    if (fsimState.left <= 0) {
+      if (fsimState.phase === 'prep') {
+        fsimState.phase = 'talk';
+        fsimState.left = FSIM_TALK;
+        beep(1);
+        toast('Hazırlık bitti · konuşmaya başla!');
+      } else {
+        fsimState.left = 0;
+        fsimState.phase = 'done';
+        clearInterval(fsimState.iv);
+        fsimState.running = false;
+        fsimState.iv = null;
+        btn.textContent = '↺ Tekrar dene';
+        beep(3);
+        toast('Süre doldu · 2 dakika konuşma bitti');
+      }
+    }
+    fSimRender();
+  }, 250);
+}
+function fSimReset() {
+  clearInterval(fsimState.iv);
+  fsimState.phase = 'prep';
+  fsimState.left = FSIM_PREP;
+  fsimState.running = false;
+  fsimState.iv = null;
+  var btn = document.getElementById('fSimBtn');
+  if (btn) btn.textContent = '▶ Başlat';
+  fSimRender();
+}
+
+/* ---------------- Final: resim çalışma notları ---------------- */
+(function() {
+  var KEY = 'gunluk.final.pic.v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var nodes = document.querySelectorAll('[data-fkey]');
+  var saveTimer = null;
+  nodes.forEach(function(el) {
+    var k = el.getAttribute('data-fkey');
+    if (saved[k] !== undefined) el.value = saved[k];
+    el.addEventListener('input', function() {
+      saved[k] = el.value;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      }, 350);
+    });
+  });
+})();
+
+/* ---------------- Final: kelime arama ---------------- */
+var fVocabRows = document.querySelectorAll('#fVocabBox tbody tr');
+var fVocabCount = document.getElementById('fVocabCount');
+if (fVocabCount) fVocabCount.textContent = fVocabRows.length;
+function fFilterVocab(q) {
+  q = (q || '').trim().toLowerCase();
+  var n = 0;
+  fVocabRows.forEach(function(tr) {
+    var hit = !q || tr.textContent.toLowerCase().indexOf(q) >= 0;
+    tr.style.display = hit ? '' : 'none';
+    if (hit) n++;
+  });
+  if (fVocabCount) fVocabCount.textContent = n;
+}
+
+/* ---------------- Final: pratik sorusu yükle ---------------- */
+function fLoadQ(btn, zh, py, tr) {
+  var sec = btn.closest('section.mod');
+  if (!sec) return;
+  sec.querySelectorAll('.f-prac-btn').forEach(function(b) { b.classList.remove('on'); });
+  btn.classList.add('on');
+  var box = sec.querySelector('.f-prac-box');
+  if (!box) return;
+  box.querySelector('[data-fq="zh"]').textContent = zh;
+  box.querySelector('[data-fq="py"]').textContent = py;
+  box.querySelector('[data-fq="tr"]').textContent = tr;
+}
+
 </script>
 </body>
 </html>
