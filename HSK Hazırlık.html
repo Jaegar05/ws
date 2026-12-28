@@ -626,9 +626,22 @@
                         </div>
                     </div>
 
+                    <div v-if="hasTr(45)" class="flex justify-end">
+                        <button type="button" @click="toggleAllTr" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                            <i :class="allTrOpen() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                            <span class="ml-1">{{ allTrOpen() ? 'Tüm Çevirileri Gizle' : 'Tüm Çevirileri Göster' }} (45–90)</span>
+                        </button>
+                    </div>
+
                     <div v-for="q in currentData.listeningQuestions" :key="q.num" :id="'question-' + q.num" class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-bold text-red-400 bg-red-950/60 border border-red-900/50 px-2.5 py-1 rounded-lg">Question {{ q.num }}</span>
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-red-400 bg-red-950/60 border border-red-900/50 px-2.5 py-1 rounded-lg">Question {{ q.num }}</span>
+                                <button v-if="hasTr(q.num)" type="button" @click="toggleTr(trQuestionKey(q.num))" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                                    <i :class="isTrOpen(trQuestionKey(q.num)) ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                                    <span class="ml-1">{{ isTrOpen(trQuestionKey(q.num)) ? 'Çeviriyi Gizle' : 'Çeviriyi Göster' }}</span>
+                                </button>
+                            </div>
                             <span v-if="submittedSections.listening" :class="getAnswerStatusClass(q.num)">
                                 {{ isQuestionCorrect(q.num) ? '✓ Correct' : '✗ Wrong (Answer: ' + currentData.officialAnswers[q.num] + ')' }}
                             </span>
@@ -651,6 +664,11 @@
                                 <span class="ml-3 font-semibold text-base mr-3 text-gray-400">{{ optKey }}.</span>
                                 <span class="text-[24px] leading-relaxed font-kaiti hq-cjk">{{ opt }}</span>
                             </label>
+                        </div>
+
+                        <div v-if="hasTr(q.num) && isTrOpen(trQuestionKey(q.num))" class="p-4 bg-emerald-950/25 border border-emerald-800/50 rounded-lg text-sm leading-relaxed text-emerald-100 space-y-1.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Türkçe çeviri</div>
+                            <div v-for="(opt, optKey) in q.options" :key="'tr-q' + q.num + '-' + optKey"><strong class="text-emerald-300">{{ optKey }})</strong> {{ trOption(opt) }}</div>
                         </div>
 
                         <!-- Transcript Accordion per Listening Question -->
@@ -785,19 +803,47 @@
 
                 <!-- Reading / Section 2 -->
                 <div v-if="activeSection === 'reading'" class="space-y-6">
+                    <div v-if="hasTr(45)" class="flex justify-end">
+                        <button type="button" @click="toggleAllTr" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                            <i :class="allTrOpen() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                            <span class="ml-1">{{ allTrOpen() ? 'Tüm Çevirileri Gizle' : 'Tüm Çevirileri Göster' }} (45–90)</span>
+                        </button>
+                    </div>
                     <!-- Passage / Cloze blocks -->
                     <div v-for="passage in readingPassagesPart1" :key="passage.id" class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 overflow-hidden">
-                        <div class="bg-gray-800/60 border-b border-gray-800 px-5 py-3 flex items-center justify-between">
+                        <div class="bg-gray-800/60 border-b border-gray-800 px-5 py-3 flex items-center justify-between gap-2 flex-wrap">
                             <span class="text-base font-bold uppercase tracking-wider text-gray-400 font-kaiti">
                                 {{ passage.title }} (第 {{ passage.questions[0].num }}–{{ passage.questions[passage.questions.length-1].num }} 题)
                             </span>
+                            <button v-if="hasTr(passage.questions[0].num)" type="button" @click="toggleTr(trPassageKey(passage))" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                                <i :class="isTrOpen(trPassageKey(passage)) ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                                <span class="ml-1">{{ isTrOpen(trPassageKey(passage)) ? 'Çeviriyi Gizle' : 'Çeviriyi Göster' }}</span>
+                                <span class="ml-1 text-emerald-500/80">({{ passage.questions[0].num }}–{{ passage.questions[passage.questions.length-1].num }})</span>
+                            </button>
                         </div>
                         <div class="p-5 space-y-6">
                             <p class="text-gray-100 leading-relaxed text-[24px] font-kaiti hq-cjk bg-gray-800/50 p-5 rounded-lg border border-gray-800" v-html="passage.text"></p>
 
+                            <div v-if="hasTr(passage.questions[0].num) && isTrOpen(trPassageKey(passage))" class="p-5 bg-emerald-950/25 border border-emerald-800/50 rounded-lg space-y-5 text-sm leading-relaxed text-emerald-100">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Metnin Türkçe çevirisi</div>
+                                    <div class="whitespace-pre-line text-gray-200 text-[15px] leading-7">{{ trPassage(passage) }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Soruların Türkçe çevirisi</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                                        <div v-for="q in passage.questions" :key="'trq-' + q.num" class="bg-gray-900/70 border border-emerald-900/40 rounded-lg p-3 space-y-1.5">
+                                            <div class="font-bold text-emerald-300 text-base">{{ q.num }}:</div>
+                                            <div v-if="trPrompt(q)" class="text-emerald-100/90 text-[13px] leading-snug italic pb-1 border-b border-emerald-900/40">{{ trPrompt(q) }}</div>
+                                            <div v-for="(opt, optKey) in q.options" :key="'tr-' + optKey" class="text-gray-200"><strong class="text-emerald-300">{{ optKey }})</strong> {{ trOption(opt) }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="space-y-4">
                                 <div v-for="q in passage.questions" :key="q.num" :id="'question-' + q.num" class="border-t border-gray-800 pt-4 first:border-0 first:pt-0">
-                                    <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
                                         <div class="font-medium text-xl text-gray-200 font-kaiti hq-cjk">第 {{ q.num }} 题 {{ q.prompt ? ': ' + q.prompt : '' }}</div>
                                         <span v-if="submittedSections.reading" :class="getAnswerStatusClass(q.num)">
                                             {{ isQuestionCorrect(q.num) ? '✓ Correct' : '✗ Wrong (Answer: ' + currentData.officialAnswers[q.num] + ')' }}
@@ -831,11 +877,17 @@
                         <h3 class="text-xl font-bold text-gray-100 mb-4 pb-2 border-b border-gray-800 font-kaiti hq-cjk">第二部分：第 61–70 题（选出与试题内容一致的一项）</h3>
                         <div class="space-y-8">
                             <div v-for="q in currentData.singleReadingQuestions" :key="q.num" :id="'question-' + q.num" class="space-y-3">
-                                <div class="flex items-center justify-between">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
                                     <div class="text-lg font-semibold text-red-400 font-kaiti hq-cjk">第 {{ q.num }} 题</div>
-                                    <span v-if="submittedSections.reading" :class="getAnswerStatusClass(q.num)">
-                                        {{ isQuestionCorrect(q.num) ? '✓ Correct' : '✗ Wrong (Answer: ' + currentData.officialAnswers[q.num] + ')' }}
-                                    </span>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <button v-if="hasTr(q.num)" type="button" @click="toggleTr(trQuestionKey(q.num))" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                                            <i :class="isTrOpen(trQuestionKey(q.num)) ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                                            <span class="ml-1">{{ isTrOpen(trQuestionKey(q.num)) ? 'Çeviriyi Gizle' : 'Çeviriyi Göster' }}</span>
+                                        </button>
+                                        <span v-if="submittedSections.reading" :class="getAnswerStatusClass(q.num)">
+                                            {{ isQuestionCorrect(q.num) ? '✓ Correct' : '✗ Wrong (Answer: ' + currentData.officialAnswers[q.num] + ')' }}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="p-5 bg-gray-800/50 rounded-lg text-[24px] text-gray-100 leading-relaxed font-kaiti hq-cjk border border-gray-800">{{ q.text }}</div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -856,23 +908,53 @@
                                         <span class="text-[24px] leading-relaxed font-kaiti hq-cjk">{{ opt }}</span>
                                     </label>
                                 </div>
+                                <div v-if="hasTr(q.num) && isTrOpen(trQuestionKey(q.num))" class="p-4 bg-emerald-950/25 border border-emerald-800/50 rounded-lg text-sm leading-relaxed text-emerald-100 space-y-2">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Türkçe çeviri</div>
+                                    <div class="text-gray-200"><strong class="text-emerald-300">Soru:</strong> {{ trStatement(q) }}</div>
+                                    <div class="space-y-1">
+                                        <div class="text-xs font-semibold text-emerald-300">Seçenekler:</div>
+                                        <div v-for="(opt, optKey) in q.options" :key="'tr-' + optKey"><strong class="text-emerald-300">{{ optKey }})</strong> {{ trOption(opt) }}</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Reading Passages 71-90 (Part 3) -->
                     <div v-for="passage in readingPassagesPart3" :key="passage.id" class="bg-gray-900 rounded-xl shadow-sm border border-gray-800 overflow-hidden">
-                        <div class="bg-gray-800/60 border-b border-gray-800 px-5 py-3 flex items-center justify-between">
+                        <div class="bg-gray-800/60 border-b border-gray-800 px-5 py-3 flex items-center justify-between gap-2 flex-wrap">
                             <span class="text-base font-bold uppercase tracking-wider text-gray-400 font-kaiti">
                                 {{ passage.title }} (第 {{ passage.questions[0].num }}–{{ passage.questions[passage.questions.length-1].num }} 题)
                             </span>
+                            <button v-if="hasTr(passage.questions[0].num)" type="button" @click="toggleTr(trPassageKey(passage))" class="text-xs bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-md transition">
+                                <i :class="isTrOpen(trPassageKey(passage)) ? 'fa-solid fa-eye-slash' : 'fa-solid fa-language'"></i>
+                                <span class="ml-1">{{ isTrOpen(trPassageKey(passage)) ? 'Çeviriyi Gizle' : 'Çeviriyi Göster' }}</span>
+                                <span class="ml-1 text-emerald-500/80">({{ passage.questions[0].num }}–{{ passage.questions[passage.questions.length-1].num }})</span>
+                            </button>
                         </div>
                         <div class="p-5 space-y-6">
                             <p class="text-gray-100 leading-relaxed text-[24px] font-kaiti hq-cjk bg-gray-800/50 p-5 rounded-lg border border-gray-800" v-html="passage.text"></p>
 
+                            <div v-if="hasTr(passage.questions[0].num) && isTrOpen(trPassageKey(passage))" class="p-5 bg-emerald-950/25 border border-emerald-800/50 rounded-lg space-y-5 text-sm leading-relaxed text-emerald-100">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Metnin Türkçe çevirisi</div>
+                                    <div class="whitespace-pre-line text-gray-200 text-[15px] leading-7">{{ trPassage(passage) }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Soruların Türkçe çevirisi</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                                        <div v-for="q in passage.questions" :key="'trq-' + q.num" class="bg-gray-900/70 border border-emerald-900/40 rounded-lg p-3 space-y-1.5">
+                                            <div class="font-bold text-emerald-300 text-base">{{ q.num }}:</div>
+                                            <div v-if="trPrompt(q)" class="text-emerald-100/90 text-[13px] leading-snug italic pb-1 border-b border-emerald-900/40">{{ trPrompt(q) }}</div>
+                                            <div v-for="(opt, optKey) in q.options" :key="'tr-' + optKey" class="text-gray-200"><strong class="text-emerald-300">{{ optKey }})</strong> {{ trOption(opt) }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="space-y-4">
                                 <div v-for="q in passage.questions" :key="q.num" :id="'question-' + q.num" class="border-t border-gray-800 pt-4 first:border-0 first:pt-0">
-                                    <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
                                         <div class="font-medium text-xl text-gray-200 font-kaiti hq-cjk">第 {{ q.num }} 题 {{ q.prompt ? ': ' + q.prompt : '' }}</div>
                                         <span v-if="submittedSections.reading" :class="getAnswerStatusClass(q.num)">
                                             {{ isQuestionCorrect(q.num) ? '✓ Correct' : '✗ Wrong (Answer: ' + currentData.officialAnswers[q.num] + ')' }}
@@ -1727,21 +1809,21 @@
                                     class="px-3 sm:px-4 py-3 space-y-2 transition"
                                     :class="hqState(q.num) === 'correct' ? 'bg-emerald-950/20' : hqState(q.num) === 'wrong' ? 'bg-red-950/20' : hqDragOverNum === q.num ? 'bg-violet-950/25 ring-2 ring-violet-500/50' : ''">
                                     <div class="flex items-start justify-between gap-3">
-                                        <p class="text-[13px] sm:text-sm leading-loose text-gray-200 min-w-0">
-                                            <span class="text-emerald-300 tabular-nums">{{ q.num }}.</span>
-                                            <span class="hq-cjk">{{ q.before }}</span>
+                                        <p class="leading-loose text-gray-200 min-w-0">
+                                            <span class="text-sm font-bold text-emerald-300 tabular-nums">{{ q.num }}.</span>
+                                            <span class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ q.before }}</span>
                                             <input :value="hqAnswers[q.num] || ''" @input="hqSetAnswer(q.num, $event.target.value)" @keyup.enter="hqCheck(q.num)"
                                                 @dragover.prevent="hqDragOver($event, q.num)" @dragenter.prevent="hqDragOver($event, q.num)" @dragleave="hqDragLeave(q.num)" @drop.prevent="hqDropWord($event, q.num)"
                                                 type="text"
-                                                class="inline-block w-24 sm:w-36 lg:w-44 mx-1 px-2 py-1.5 bg-gray-800 border rounded-lg text-center font-kaiti hq-cjk text-[22px] sm:text-[24px] text-gray-100 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-violet-500/50 align-baseline transition"
+                                                class="inline-block w-24 sm:w-36 lg:w-44 mx-1 px-2 py-1.5 bg-gray-800 border rounded-lg text-center font-kaiti hq-cjk text-[24px] text-gray-100 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-violet-500/50 align-baseline transition"
                                                 :class="hqState(q.num) === 'correct' ? 'border-emerald-600' : hqState(q.num) === 'wrong' ? 'border-red-600' : hqDragOverNum === q.num ? 'border-violet-400 ring-2 ring-violet-500/50 bg-violet-950/40' : hqAnswers[q.num] ? 'border-violet-500 bg-violet-950/30' : 'border-gray-700'"
                                                 placeholder="kelime" :aria-label="'Soru ' + q.num + ' cevabı'">
-                                            <span class="hq-cjk">{{ q.after }}</span>
+                                            <span class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ q.after }}</span>
                                         </p>
                                         <button type="button" @click="hqCheck(q.num)" class="shrink-0 text-sm px-3 py-2 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">Kontrol Et</button>
                                     </div>
                                     <p v-if="hqState(q.num) === 'correct'" class="text-[13px] text-emerald-300">✅ Doğru! +1.5 puan</p>
-                                    <p v-else-if="hqState(q.num) === 'wrong'" class="text-[13px] text-red-300">❌ Yanlış! Doğru cevap: <strong class="font-kaiti hq-cjk text-lg">{{ hqCorrectAnswer(q.num) }}</strong></p>
+                                    <p v-else-if="hqState(q.num) === 'wrong'" class="text-[13px] text-red-300">❌ Yanlış! Doğru cevap: <strong class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ hqCorrectAnswer(q.num) }}</strong></p>
                                 </div>
                             </div>
 
@@ -1755,7 +1837,7 @@
                                             class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-gray-800 border border-gray-700 cursor-grab active:cursor-grabbing select-none transition hover:border-violet-500 hover:bg-violet-950/40"
                                             :class="hqDraggingWord === w.zh ? 'border-violet-500 bg-violet-950/50' : ''"
                                             :title="'Sürükle: ' + w.zh">
-                                            <span class="font-kaiti hq-cjk text-[22px] text-gray-100">{{ w.zh }}</span>
+                                            <span class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ w.zh }}</span>
                                             <span class="text-xs text-gray-400">{{ w.pinyin }}</span>
                                         </span>
                                     </template>
@@ -1867,11 +1949,9 @@
                                     class="bg-gray-900 border rounded-xl p-4 space-y-3"
                                     :class="q6State(q.num) === 'correct' ? 'border-emerald-700/60' : q6State(q.num) === 'wrong' ? 'border-red-700/60' : 'border-gray-800'">
                                     <div class="flex items-start justify-between gap-3">
-                                        <div class="min-w-0 text-[13px] sm:text-sm leading-loose text-gray-200">
-                                            <span class="font-bold text-indigo-300 tabular-nums">{{ q.num }}.</span>
-                                            <span v-if="q.before" class="hq-cjk">{{ q.before }} </span>
-                                            <span class="font-kaiti hq-cjk text-[24px] text-gray-100">{{ q.focus }}</span>
-                                            <span v-if="q.after" class="hq-cjk"> {{ q.after }}</span>
+                                        <div class="min-w-0 leading-loose text-gray-200">
+                                            <span class="text-sm font-bold text-indigo-300 tabular-nums">{{ q.num }}.</span>
+                                            <span class="font-kaiti hq-cjk text-[24px] text-gray-100"><span v-if="q.before">{{ q.before }} </span>{{ q.focus }}<span v-if="q.after"> {{ q.after }}</span></span>
                                         </div>
                                         <button type="button" @click="q6Check(q.num)" class="shrink-0 text-sm px-3 py-2 rounded-md border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white transition">
                                             Kontrol Et
@@ -1888,13 +1968,13 @@
                                                 'bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700/70 hover:border-gray-600'
                                             ]">
                                             <span class="font-bold shrink-0">{{ opt.key }})</span>
-                                            <span class="min-w-0" :class="hasChinese(opt.text) ? 'hq-cjk' : ''">{{ opt.text }}</span>
+                                            <span class="min-w-0" :class="hasChinese(opt.text) ? 'font-kaiti hq-cjk text-[24px] text-gray-100' : ''">{{ opt.text }}</span>
                                             <i v-if="q6State(q.num) === 'correct' && opt.key === q.answer" class="fa-solid fa-check ml-auto text-emerald-400 shrink-0"></i>
                                             <i v-else-if="q6State(q.num) === 'wrong' && q6Answers[q.num] === opt.key" class="fa-solid fa-xmark ml-auto text-red-400 shrink-0"></i>
                                         </button>
                                     </div>
                                     <p v-if="q6State(q.num) === 'correct'" class="text-[13px] text-emerald-300">✅ Doğru! +2 puan</p>
-                                    <p v-else-if="q6State(q.num) === 'wrong'" class="text-[13px] text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> <span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span></p>
+                                    <p v-else-if="q6State(q.num) === 'wrong'" class="text-[13px] text-red-300 leading-snug">❌ Yanlış! Doğru cevap: <strong>{{ q.answer }})</strong> <span :class="hasChinese(q6OptionText(q, q.answer)) ? 'font-kaiti hq-cjk text-[24px] text-gray-100' : ''">{{ q6OptionText(q, q.answer) }}</span></p>
                                 </div>
                             </div>
                         </div>
@@ -1915,7 +1995,7 @@
                                     <tr v-for="sec in q6Sections" :key="'q6-key-sec-' + sec.range">
                                         <td class="px-3 py-2 font-semibold text-gray-200 align-top whitespace-nowrap">{{ sec.title }}<br><span class="text-sm text-gray-500">{{ sec.range }}</span></td>
                                         <td class="px-3 py-2 leading-relaxed">
-                                            <span v-for="q in q6QuestionsInRange(sec.start, sec.end)" :key="'q6-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-indigo-300 tabular-nums">{{ q.num }}.</b> {{ q.answer }} (<span :class="hasChinese(q6OptionText(q, q.answer)) ? 'hq-cjk' : ''">{{ q6OptionText(q, q.answer) }}</span>)</span>
+                                            <span v-for="q in q6QuestionsInRange(sec.start, sec.end)" :key="'q6-key-' + q.num" class="inline-block mr-2.5 mb-1"><b class="text-indigo-300 tabular-nums">{{ q.num }}.</b> {{ q.answer }} (<span :class="hasChinese(q6OptionText(q, q.answer)) ? 'font-kaiti hq-cjk text-[24px] text-gray-100' : ''">{{ q6OptionText(q, q.answer) }}</span>)</span>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -3595,7 +3675,7 @@
                 { num: 48, before: "世界上没有", after: "完美的人，每个人都有缺点。", answer: "绝对" },
                 { num: 49, before: "我们每天匆忙赶路，却忘了", after: "沿途的美丽风景。", answer: "欣赏" },
                 { num: 50, before: "随着时间的流逝，童年时的梦想慢慢", after: "了。", answer: "消失" },
-                { num: 51, before: "周末下午，泡一壶好茶，坐在窗前", after: "阳光，真舒服。 (Hafta sonu öğleden sonra güzel bir çay demleyip pencere önünde güneşin tadını çıkarmak gerçekten çok rahat.)", answer: "享受" },
+                { num: 51, before: "周末下午，泡一壶好茶，坐在窗前", after: "阳光，真舒服。", answer: "享受" },
                 { num: 52, before: "他的态度非常", after: "，主动向大家承认了自己的错误。", answer: "诚恳" },
                 { num: 53, before: "遇到好机会的时候不要", after: "，应该勇敢地去抓住它。", answer: "犹豫" },
                 { num: 54, before: "我没有帮上你的忙，心里感到非常", after: "。", answer: "惭愧" },
@@ -3670,6 +3750,500 @@
             ]
         };
 
+        // --- H51006 / H51007 45–90. soruların doğrudan Türkçe çevirileri ---
+        const HSK_TR_OPTIONS = {
+            "第一名": "Birinci",
+            "比赛前5名": "Yarışmada ilk 5",
+            "有舞台经验的": "Sahne deneyimi olan",
+            "接受过专业训练的": "Profesyonel eğitim almış",
+            "犹豫": "Tereddüt etmek",
+            "原谅": "Affetmek",
+            "承认": "Kabul etmek / itiraf etmek",
+            "佩服": "Hayran olmak / takdir etmek",
+            "未必": "Mutlaka değil",
+            "哪怕": "Hatta / ...olsa bile",
+            "是否": "Olup olmadığı",
+            "如何": "Nasıl",
+            "还有酒吗": "İçki / şarap var mı?",
+            "我不能再喝了": "Artık içemem",
+            "你也来点儿吧": "Sen de biraz al",
+            "警察什么时候会到": "Polis ne zaman gelecek?",
+            "志愿": "Gönüllü / istek",
+            "企业": "İşletme / şirket",
+            "冠军": "Şampiyon",
+            "导演": "Yönetmen",
+            "人生": "Hayat",
+            "传统": "Gelenek",
+            "项目": "Proje",
+            "前途": "Gelecek / istikbal",
+            "总算": "Nihayet / sonunda",
+            "分别": "Ayrı ayrı",
+            "简直": "Adeta / tamamen",
+            "幸亏": "Neyse ki / sayesinde",
+            "制": "Yapılmak / imal edilmek",
+            "摇": "Sallamak",
+            "搞": "Yapmak / halledmek",
+            "盖": "Örtmek / kapatmak",
+            "柜台": "Tezgâh / gişe",
+            "客厅": "Oturma odası",
+            "餐厅": "Restoran / yemek salonu",
+            "博物馆": "Müze",
+            "先生，这儿没人": "Beyefendi, burada kimse yok",
+            "外面雨停了，先生": "Dışarıda yağmur dindi, beyefendi",
+            "雨伞是我的，先生": "Şemsiye benim, beyefendi",
+            "先生，您还没付钱呢": "Beyefendi, henüz ödeme yapmadınız",
+            "陆续": "Arka arkaya / giderek",
+            "格外": "Özellikle / olağanüstü",
+            "偶然": "Tesadüfen / kazara",
+            "连忙": "Hemen / aceleyle",
+            "背景": "Arka plan / geçmiş",
+            "智慧": "Bilgelik",
+            "运气": "Şans",
+            "待遇": "Muamele / iş olanakları",
+            "拆": "Sökmek / ayırmak",
+            "撕": "Yırtmak",
+            "咬": "Isırmak",
+            "踩": "Üzerine basmak",
+            "我要看电视": "Televizyon izlemek istiyorum",
+            "现在陪我玩儿": "Şimdi benimle oyna",
+            "妈妈什么时候回来": "Anne ne zaman gelecek?",
+            "只是花的时间太长了": "Sadece fazla zaman aldı",
+            "委屈": "Haksızlığa uğramış hissetmek",
+            "热烈": "Coşkulu / sıcak",
+            "神秘": "Gizemli",
+            "惭愧": "Mahcup olmak / utanmak",
+            "抽象": "Soyut",
+            "绝对": "Kesinlikle / mutlak",
+            "完整": "Tam / eksiksiz",
+            "可靠": "Güvenilir",
+            "对石头有了感情": "Taşa bir bağlılık hissetmek",
+            "爷爷不让搬石头": "Dede taşın taşınmasına izin vermiyordu",
+            "石头可以用来盖房子": "Taş ev yapmak için kullanılabilir",
+            "认为需要挖很长时间": "Kazmanın uzun süreceğini düşünmek",
+            "媳妇不同意父亲的观点": "Gelin, babasının görüşüne katılmıyor",
+            "媳妇请别人搬走了石头": "Gelin başkasına taşı taşittı",
+            "那块石头比人们想象的大": "O taş insanların sandığından büyük",
+            "那块石头让媳妇挖了一天": "O taş gelinin bütün gün kazmasına neden oldu",
+            "不要害怕失败": "Başarısızlıktan korkma",
+            "做事之前要有准备": "İşe başlamadan önce hazırlıklı olmak gerekir",
+            "有时候坏事可以变好事": "Bazen kötü bir şey iyiye dönüşebilir",
+            "不要被事物的外表吓倒": "Şeylerin dış görünüşünden ürkme",
+            "爸爸的烦恼": "Babanın dertleri",
+            "善良的媳妇": "İyi yürekli gelin",
+            "石头的力量": "Taşın gücü",
+            "菜园里的大石头": "Bahçedeki büyük taş",
+            "公司的电脑系统": "Şirketin bilgisayar sistemi",
+            "公司的牛奶订户": "Şirketin süt aboneleri",
+            "公司的各项业务": "Şirketin çeşitli işleri",
+            "公司的各种机会": "Şirketin çeşitli fırsatları",
+            "收购了别的公司": "Başka bir şirketi satın aldı",
+            "找到了发展的方向": "Gelişme yönünü buldu",
+            "放弃了原来的目标": "Eski hedefinden vazgeçti",
+            "取得了第一步的成功": "İlk adımda başarı elde etti",
+            "新业务的利润更大": "Yeni işlerin kârı daha yüksek",
+            "小伙子坚持每天上网": "Genç adam her gün internete girmekte ısrar etti",
+            "公司成立之初规模很大": "Şirket kurulduğunda ölçeği çok büyüktü",
+            "公司后来不再经营送奶业务": "Şirket daha sonra süt dağıtım işini bıraktı",
+            "细节决定成败": "Ayrıntılar başarıyı ya da başarısızlığı belirler",
+            "要善于把握机会": "Fırsatları iyi değerlendirmeyi bilmek gerekir",
+            "每个人都有自己的优势": "Herkesin kendi üstünlüğü vardır",
+            "时间对每个人都是公平的": "Zaman herkese karşı adildir",
+            "要学会主动沟通": "Proaktif iletişim kurmayı öğrenmek gerekir",
+            "成功的人才会有所期待": "Ancak başarılı insanların beklentisi olur",
+            "“有人爱”包括去爱别人": "‘Birinin sevmesi’ başkalarını sevmeyi de içerir",
+            "要做到“有人被你爱”很容易": "‘Birini sevmen’i gerçekleştirmek çok kolaydır",
+            "节约用水": "Suyu tasarruflu kullanmak",
+            "珍惜时间": "Zamana değer vermek",
+            "重新开始": "Yeniden başlamak",
+            "从小事做起": "Küçük işlerle başlamak",
+            "有人爱": "Birinin sevmesi / sevilmek",
+            "有事做": "Yapılacak bir işin olması",
+            "有所期待": "Beklentinin olması",
+            "有人被你爱": "Senin sevdiğin birinin olması",
+            "财富不是最重要的": "Servet en önemli şey değildir",
+            "家庭幸福是成功的基础": "Aile mutluluğu başarının temelidir",
+            "应该知道自己的目标是什么": "Hedefinin ne olduğunu bilmelisin",
+            "人不能一辈子只做一项工作": "İnsan ömür boyu tek bir iş yapamaz",
+            "是从船上取来的": "Gemiden alınmıştı",
+            "是从岛上找来的": "Adada bulunmuştu",
+            "让他坚持了一个多月": "Onu bir aydan fazla dayandırdı",
+            "一部分放在小木屋中": "Bir kısmı küçük ahşap kulübedeydi",
+            "那个人被救了": "O kişi kurtarıldı",
+            "大雨把火浇灭了": "Şiddetli yağmur ateşi söndürdü",
+            "木屋被大水冲走了": "Kulübe sel tarafından sürüklendi",
+            "他的食物被烧光了": "Yiyecekleri tamamen yandı",
+            "大树": "Büyük ağaç",
+            "浓烟": "Kalın duman",
+            "枪声": "Silah sesi",
+            "食物的香味": "Yiyeceğin kokusu",
+            "不能丢掉希望": "Umut yitirilmemeli",
+            "要靠自己解决问题": "Sorunları kendimiz çözmeliyiz",
+            "站得高才能看得远": "Yüksekte durursan uzakları görebilirsin",
+            "每个人的经历是不同的": "Herkesin yaşadıkları farklıdır",
+            "非常懒": "Çok tembel",
+            "不让狗睡觉": "Köpeğin uyumasına izin vermiyordu",
+            "经常出去玩儿": "Sık sık dışarı çıkıp eğleniyordu",
+            "把狗的食物也吃了": "Köpeğin yemeğini de yiyordu",
+            "狗帮助过猫": "Köpek kediye yardım etmişti",
+            "最后狗希望离开主人": "Sonunda köpek sahibinden ayrılmak istedi",
+            "狗做了自己应该做的事": "Köpek yapması gerekeni yaptı",
+            "猫的一些做法值得学习": "Kedinin bazı davranışları örnek alınabilir",
+            "只关注行为": "Yalnızca davranışa odaklanmak",
+            "缺少责任心": "Sorumluluk bilgisinden yoksun olmak",
+            "工作范围不明确": "Görev kapsamı belirsiz",
+            "受到不公平的对待": "Haksız muameleye maruz kalmak",
+            "非常顺利": "Çok sorunsuz / çok iyi gidiyor",
+            "受到批评": "Eleştirildi",
+            "收入不稳定": "Geliri düzensiz",
+            "得不到信任": "Güvenilmiyor / güvenini kaybetti",
+            "那家商店不卖镜子": "O dükkân ayna satmıyor",
+            "经过的男人比女人多": "Geçen erkekler kadınlardan fazlaydı",
+            "报社没有公布测验结果": "Gazete test sonuçlarını açıklamadı",
+            "男人比女人更重视自己的形象": "Erkekler kadınlardan daha çok görünümlerine önem veriyor",
+            "城市间经济发展不平衡": "Şehirler arasındaki ekonomik gelişme dengesiz",
+            "城市应该发展本地特色文化": "Şehir yerel özgün kültürünü geliştirmeli",
+            "城市的发展离不开人才的培养": "Şehrin gelişimi yetenekli insanların yetiştirilmesine bağlıdır",
+            "城市应该重视旅游资源的开发": "Şehir turizm kaynaklarının geliştirilmesine önem vermeli",
+            "沟通是管理的基础": "İletişim yönetimin temelidir",
+            "目标要分阶段完成": "Hedefler aşama aşama gerçekleştirilmeli",
+            "员工需要管理者的支持": "Çalışanlar yöneticilerinin desteğine ihtiyaç duyar",
+            "管理者需要更多的权力": "Yöneticilerin daha fazla yetkiye ihtiyacı vardır",
+            "地热能是可再生能源": "Jeotermal enerji yenilenebilir bir enerjidir",
+            "可再生能源分布集中": "Yenilenebilir enerji yoğun biçimde dağılmıştır",
+            "可再生能源不会危害环境": "Yenilenebilir enerji çevreye zarar vermez",
+            "可再生能源不适合家庭使用": "Yenilenebilir enerji ev kullanımına uygun değildir",
+            "阳朔离广西很近": "Yangshuo Guangxi'ye çok yakın",
+            "阳朔人口有740多万": "Yangshuo'nun nüfusu 7,4 milyondan fazla",
+            "阳朔每年要迎接许多游客": "Yangshuo her yıl çok sayıda turist ağırlıyor",
+            "阳朔的农业生产十分发达": "Yangshuo'da tarım çok gelişmiş",
+            "庄子喜欢钓鱼": "Zhuangzi balık tutmayı severdi",
+            "应该保持乐观态度": "İyimser bir tutum sürdürmeliyiz",
+            "人是需要怀疑精神的": "İnsanda sorgulama ruhu olmalıdır",
+            "不要轻易否定别人的看法": "Başkalarının görüşlerini kolayca reddetmeyin",
+            "皮影戏是无声的": "Gölge tiyatrosu sessizdir",
+            "皮影戏离不开灯光": "Gölge tiyatrosu ışıktan ayrılamaz",
+            "皮影戏对中国电影有很大影响": "Gölge tiyatrosunun Çin sineması üzerinde büyük etkisi vardır",
+            "皮影戏距今有四千多年历史了": "Gölge tiyatrosunun 4000 yıldan fazla geçmişi vardır",
+            "失败是成功之母": "Başarısızlık başarının annesidir",
+            "成功的秘诀是勤奋": "Başarının sırrı çalışkanlıktır",
+            "科学家需要特殊的才能": "Bilim insanlarının özel yeteneği olmalıdır",
+            "好奇心让爱因斯坦获得了成功": "Merak Einstein'ı başarıya ulaştırdı",
+            "雪松比较少见": "Sedir ağacı az rastlanır",
+            "要重视经验的积累": "Deneyim birikimine önem vermeliyiz",
+            "雪松的树枝不容易断": "Sedirin dalları kolay kırılmaz",
+            "即使失败也不要低头": "Başarısız olsan da başını eğme",
+            "高速铁路的发展空间有限": "Yüksek hızlı demiryolunun gelişme alanı sınırlıdır",
+            "高速铁路技术还不十分成熟": "Yüksek hızlı demiryolu teknolojisi henüz tam olgunlaşmamıştır",
+            "高速铁路车站一般建在郊区": "Yüksek hızlı tren istasyonları genellikle banliyöde kurulur",
+            "高速铁路适合近距离城市间交通": "Yüksek hızlı tren kısa mesafeli şehirler arası ulaşıma uygundur",
+            "解说员的工资很高": "Anlatıcının maaşı çok yüksek",
+            "志愿者都是大学生": "Gönüllülerin hepsi üniversite öğrencisi",
+            "志愿者每月来博物馆一次": "Gönüllüler müzeye ayda bir geliyor",
+            "那些志愿者热爱博物馆文化": "O gönüllüler müze kültürünü seviyor",
+            "去世": "Vefat etmek / ölmek",
+            "存在": "Var olmak",
+            "失眠": "Uykusuzluk çekmek",
+            "耽误": "Geciktirmek / aksatmak",
+            "我请画家来画": "Resim yapması için bir ressam çağırırım",
+            "我相信您的水平": "Yeteneğinize güveniyorum",
+            "我就按照您说的画": "Tam olarak söylediğiniz gibi çizeceğim",
+            "我已经画了很长时间了": "Uzun zamandır çiziyorum",
+            "熟练": "Ustalaşmış / becerikli",
+            "相似": "Benzer",
+            "巧妙": "Zekice / ustalıklı",
+            "晕": "Baş dönmesi olmak / şaşırmak",
+            "吓": "Korkutmak / ürkmek",
+            "呆": "Donakalmak / şaşkına dönmek",
+            "破": "Kırılmak / yırtılmak",
+            "合作": "İş birliği yapmak",
+            "打扮": "Giyinip süslenmek",
+            "接触": "Temas etmek / yakınlaşmak",
+            "谈判": "Müzakere etmek",
+            "毕竟": "Sonuçta / ne de olsa",
+            "假如": "Eğer / varsayalım ki",
+            "要是": "Eğer ... ise",
+            "控制": "Kontrol etmek",
+            "挑战": "Meydan okumak",
+            "问候": "Selam vermek / hatır sormak",
+            "侵略": "Saldırmak / istila etmek",
+            "不管你跑得多快": "Ne kadar hızlı kaçarsan kaç",
+            "如果你非常紧张": "Eğer çok gerginsen",
+            "它看上去十分狡猾": "O çok kurnaz görünüyor",
+            "而应该平静地站着": "Bunun yerine sakin bir şekilde durmalısın",
+            "享受": "Keyfini çıkarmak / yararlanmak",
+            "分析": "Analiz etmek",
+            "计算": "Hesaplamak",
+            "评价": "Değerlendirmek",
+            "消失": "Kaybolmak / yok olmak",
+            "移动": "Hareket etmek / yer değiştirmek",
+            "否定": "Reddetmek / inkâr etmek",
+            "传播": "Yaymak / yaygınlaştırmak",
+            "学问": "Bilgi / ilim",
+            "情景": "Sahne / durum",
+            "传说": "Efsane / rivayet",
+            "风景": "Manzara",
+            "谨慎": "Dikkatli / tedbirli",
+            "诚恳": "İçten / samimi",
+            "乐观": "İyimser",
+            "出色": "Olağanüstü / seçkin",
+            "荣誉": "Onur / şeref",
+            "常识": "Sağduyu / genel bilgi",
+            "道德": "Ahlak",
+            "保存": "Saklamak / korumak",
+            "统治": "Yönetmek / hükmetmek",
+            "把握": "Fırsatı yakalamak / sıkıca tutmak",
+            "产生": "Ortaya çıkmak / üretmek",
+            "要少说多做": "Az konuşup çok iş yapmalı",
+            "谦虚使人进步": "Alçakgönüllülük insanı ilerletir",
+            "奇迹是会发生的": "Mucizeler gerçekleşebilir",
+            "沉默并不一定是金": "Sessizlik her zaman altın değildir",
+            "是律师": "Avukat",
+            "乐于助人": "Yardımsever",
+            "不喜欢开玩笑": "Şakadan hoşlanmıyor",
+            "想得到1000元": "1000 yuan almak istiyordu",
+            "律师很感谢小王": "Avukat Xiao Wang'a çok teşekkür etti",
+            "小王是公司经理": "Xiao Wang şirket müdürü",
+            "律师没给小王钱": "Avukat Xiao Wang'a para vermedi",
+            "那天的工作很快就做完了": "O günün işi çok çabuk bitti",
+            "小王辞职了": "Xiao Wang istifa etti",
+            "小王准备换工作": "Xiao Wang iş değiştirmeye hazırlanıyordu",
+            "小王的工资减少了": "Xiao Wang'ın maaşı azaldı",
+            "律师请小王去自己的公司工作": "Avukat Xiao Wang'ı kendi şirketinde çalışmaya davet etti",
+            "不要过分看重金钱": "Paraya aşırı önem vermemeli",
+            "机会偏爱不怕麻烦的人": "Fırsatlar zahmetten kaçınmayanları kayırır",
+            "当天的工作要当天完成": "Günün işi o gün bitirilmeli",
+            "都是弯的": "Hepsi kıvrımlı",
+            "流量都很大": "Akış hacimleri çok büyük",
+            "流程都很长": "Akış yolları çok uzun",
+            "都是从西向东流": "Hepsi batıdan doğuya akıyor",
+            "都有道理": "Hepsinin mantığı var",
+            "都是错的": "Hepsi yanlış",
+            "相互矛盾": "Birbiriyle çelişiyor",
+            "让老师感到意外": "Öğretmeni şaşırttı",
+            "人生要学会思考": "Hayatta düşünmeyi öğrenmeli",
+            "要了解自己的长处": "Kendi güçlü yönlerini bilmeli",
+            "人生和河流一样长": "Hayat nehir kadar uzundur",
+            "人要学会绕道而行": "İnsan dolanıp gitmeyi öğrenmeli",
+            "远方的河流": "Uzaklardaki nehir",
+            "大海的秘密": "Denizin sırrı",
+            "一幅古老的地图": "Eski bir harita",
+            "地理课上的收获": "Coğrafya dersinden kazanılanlar",
+            "非常生气": "Çok öfkeli",
+            "十分犹豫": "Çok tereddütlü",
+            "有些失望": "Biraz hayal kırıklığına uğramış",
+            "特别惭愧": "Özellikle mahcup",
+            "他没有进步": "Hiç ilerlemedi",
+            "公司资金紧张": "Şirketin nakdi sıkıntılı",
+            "担心影响别人": "Başkalarını etkilemekten endişeleniyor",
+            "他的年纪太大了": "Yaşı çok büyük",
+            "退休了": "Emekli oldu",
+            "没有升职": "Terfi etmedi",
+            "老板对他不公平": "Patron ona haksızlık etti",
+            "公司把他辞退了": "Şirket onu işten çıkardı",
+            "做人要诚实": "İnsan dürüst olmalı",
+            "要说出自己的要求": "Taleplerini açıkça söylemeli",
+            "要不断积累新的经验": "Sürekli yeni deneyim biriktirmeli",
+            "不要重复别人的工作": "Başkalarının işini tekrarlamamalı",
+            "友好的气氛": "Dostane bir atmosfer",
+            "明确的目标": "Net bir hedef",
+            "共同的兴趣爱好": "Ortak ilgi alanları",
+            "良好的语言表达能力": "İyi ifade yeteneği",
+            "减少遗憾": "Pişmanlığı azaltmak",
+            "产生新的矛盾": "Yeni çelişkiler doğurmak",
+            "妨碍信息的传递": "Bilgi aktarımını engellemek",
+            "促进工作效率的提高": "Çalışma verimliliğini artırmak",
+            "聊天也是沟通": "Sohbet de bir iletişimdir",
+            "情感不容易沟通": "Duyguları aktarmak kolay değildir",
+            "沟通的目的是快乐": "İletişimin amacı mutluluktur",
+            "微笑使沟通变得更简单": "Gülümseme iletişimi kolaylaştırır",
+            "怎样避免误会": "Yanlış anlaşılmalardan nasıl kaçınılır",
+            "你的目标是什么": "Hedefin nedir?",
+            "什么是良好的沟通": "İyi iletişim nedir?",
+            "如何表达你的情感": "Duygularını nasıl ifade edersin?",
+            "香料": "Baharat",
+            "药材": "İlaç ham maddesi / şifalı bitki",
+            "饮料": "İçecek",
+            "装饰品": "Süs eşyası",
+            "唐代茶叶流传到日本": "Tang hanedanlığında çay Japonya'ya yayıldı",
+            "饮茶在西汉时期开始盛行": "Çay içme Batı Han döneminde yaygınlaşmaya başladı",
+            "宋代时人们开始种植茶叶": "Song döneminde insanlar çay ekmeye başladı",
+            "元代时的饮茶习惯和现在一样": "Yuan dönemindeki çay içme alışkanlığı bugünle aynıydı",
+            "饮茶时间": "Çay içme zamanı",
+            "茶的产地": "Çayın yetiştiği yer",
+            "茶的颜色": "Çayın rengi",
+            "交际功能": "Sosyal iletişim işlevi",
+            "茶的发展历史": "Çayın gelişim tarihi",
+            "茶对健康的影响": "Çayın sağlığa etkisi",
+            "茶的品种及分类": "Çay çeşitleri ve sınıflandırılması",
+            "中国人的饮茶习惯": "Çinlilerin çay içme alışkanlıkları",
+            "不要怕被轻视": "Küçümsenmekten korkma",
+            "第一印象很重要": "İlk izlenim çok önemlidir",
+            "要客观看待别人": "Başkalarına nesnel bakmalı",
+            "要虚心向别人学习": "Başkalarından alçakgönüllükle öğrenmeli",
+            "使用网络的多是年轻人": "İnterneti kullananlar çoğunlukla gençler",
+            "网上大家更愿意当听众": "İnternette herkes daha çok dinleyici olmayı tercih ediyor",
+            "要善于发表自己的看法": "Görüşlerini ifade etmeyi bilmeli",
+            "“麦克风时代”缺少的是听众": "‘Mikrofon çağı’nda eksik olan dinleyicidir",
+            "平遥古城建于唐代": "Pingyao Antik Kenti Tang döneminde kuruldu",
+            "丽江比平遥历史更长": "Lijiang'ın tarihi Pingyao'dan daha eski",
+            "平遥城内以古塔最为著名": "Pingyao'da en ünlü yapı antik pagoda",
+            "平遥是“中国四大古城”之一": "Pingyao ‘Çin'in Dört Büyük Antik Kenti’nden biridir",
+            "健康最重要": "Sağlık en önemlisidir",
+            "时间比金钱宝贵": "Zaman paradan daha değerlidir",
+            "投资健康的回报率低": "Sağlığa yatırımın getirisi düşük",
+            "老年人更要注意身体": "Yaşlılar sağlığına daha çok dikkat etmeli",
+            "《百家姓》是古代儿童读物": "‘Baijiaxing’ antik bir çocuk kitabıdır",
+            "“三百千”都是关于姓氏的书": "‘San Bai Qian’ın tamamı soyadlarla ilgilidir",
+            "《百家姓》的排列顺序不太科学": "‘Baijiaxing’in sıralaması pek bilimsel değil",
+            "《百家姓》实际收录了100个姓氏": "‘Baijiaxing’ gerçekte 100 soyad içeriyor",
+            "变质的牙膏没有去污功能": "Bozulmuş diş macununun temizleme etkisi yoktur",
+            "牙膏保质期通常不到一年": "Diş macununun raf ömrü genellikle bir yıldan azdır",
+            "过敏体质的人应少用牙膏": "Alerjik bünyeli kişiler diş macunu daha az kullanmalı",
+            "牙膏所含化学物质对身体不好": "Diş macunundaki kimyasallar vücuda zararlıdır",
+            "孔明灯救了司马懿": "Kongming feneri Sima Yi'yi kurtardı",
+            "孔明灯一般是红色的": "Kongming feneri genellikle kırmızıdır",
+            "孔明灯最初用于战争": "Kongming feneri ilk olarak savaşta kullanıldı",
+            "孔明灯可在水中漂浮": "Kongming feneri suda yüzer",
+            "速滑是一种游戏": "Sürat pateni bir oyundur",
+            "速滑运动产生于古代": "Sürat pateni antik çağda doğdu",
+            "速滑仅在少数国家流行": "Sürat pateni yalnızca az sayıda ülkede yaygın",
+            "滑冰最初是服务于生活的": "Buz pateni başlangıçta günlük yaşama hizmet ediyordu",
+            "葡萄干的糖分很低": "Kuru üzümün şeker oranı çok düşük",
+            "葡萄干比葡萄更营养": "Kuru üzüm üzümden daha besleyici",
+            "阴干的葡萄干质量更好": "Gölgede kurutulmuş kuru üzüm daha kaliteli",
+            "葡萄干更适合直接食用": "Kuru üzüm doğrudan tüketilmeye daha uygun",
+            "语言幽默是相声的特点": "Dil mizahı xiangsheng'in özelliğidir",
+            "说相声的人多为老年人": "Xiangsheng yapanlar çoğunlukla yaşlılar",
+            "相声主要是由小说改编的": "Xiangsheng çoğunlukla romanlardan uyarlanır",
+            "相声已有1000多年的历史": "Xiangsheng'in 1000 yıldan fazla geçmişi var"
+        };
+
+        const HSK_TR_PASSAGES = {
+            "H51006:1": `Bir avukat ve bir çiftçi araba çarptı. Avukat kibirli bir şekilde çiftçiye kartvizitini uzattı. Çiftçi avukata bir göz attı, sonra arabanın arka koltuğundan bir şişe içki çıkardı.
+“Gel, epey ürkmüş görünüyorsun,” dedi, “bir yudum iç, içki sinirleri yatıştırır.” Avukat [ 46 ] biraz, küçük bir yudum içti.
+“Yüzün çok solgun,” dedi çiftçi, “bir yudum daha [ 47 ] ?”
+Çiftçinin ikna etmesiyle avukat beş altı yudum daha içti. Bir süre sonra avukat çiftçiye şunu söyledi: “ [ 48 ] .”
+“İstemem,” dedi çiftçi, “trafik polisini bekliyorum.”`,
+            "H51006:2": `Yıllar önce, bir üniversitenin mezuniyet töreninde bir [ 49 ] konuşmasında iş ile yaşamın ilişkisinden söz etti ve şöyle dedi: “ [ 50 ] bir oyundur; aynı anda beş topu atmalı ve tutmalısın. Bu beş top [ 51 ] iş, aile, sağlık, arkadaşlar ve manevi yaşamdır; hiçbirini yere düşürmemelisin. Kısa sürede fark edeceksin ki iş lastik bir toptur; düşerse tekrar zıplar. Ama aile, sağlık, arkadaşlar ve manevi yaşam olmak üzere bu dört top cam [ 52 ] ; bunlardan birini yere düşürürsen zarar görür, hatta paramparça olur ve asla eskisi gibi olmaz.”`,
+            "H51006:3": `Bir beyefendi 3 şemsiyeyi tamire götürdü. Tamirciden eve dönerken yolda bir [ 53 ] öğle yemeği yedi. Çıkarken bu beyefendi biraz dalgındı; şapkasını alırken yanındaki şemsiyelerden birini de alıverdi.
+“ [ 54 ] ,” diye konuştu yan masadaki orta yaşlı bir kadın.
+Beyefendi yanlış şeyi aldığını fark etti ve [ 55 ] kadından özür diledi.
+Ertesi gün tamirciden kendi 3 şemsiyesini alıp metroyla eve döndü. Metroda beklenmedik biçimde yine o orta yaşlı kadına rastladı. Kadın beyefendiye, sonra elindeki 3 şemsiyeye baktı ve şöyle dedi: “Belli ki bugün [ 56 ] oldu, ne güzel.”`,
+            "H51006:4": `Bir gazeteci evde yazı yazarken 6 yaşındaki oğlu onunla oynaması için ısrar ediyordu. Gazeteci sıkıldı ve bir derginin arka kapağını birkaç parçaya [ 57 ] , oğluna şöyle dedi: “Önce buradaki dünya haritasını yeniden birleştir, sonra baban seninle oynar.” Beş dakikadan kısa sürede oğlu elinden tutup geldi ve “Baba, bitirdim, [ 58 ] ,” dedi. Gazeteci çok sinirlendi: “Çocuğun oynaması anlaşılır, ama doğru söylemezse kötü çocuk olur. Bu kadar çabuk nasıl bitirebilir?” Oğlu çok [ 59 ] : “Ama gerçekten bitirdim ya.” Gazeteci bakınca gerçekten öyleydi. Merakla sordu: “Bunu nasıl yaptın?” Oğlu şöyle dedi: “Dünya haritasının arkası bir insanın portresi. Ben tersinden yaptım; insan düzgün olunca dünya da [ 60 ] oldu.”`,
+            "H51006:5": `Eskiden, bir evin bahçesinde yaklaşık 40 cm genişliğinde, 10 cm yüksekliğinde büyük bir taş vardı. Bahçeye gidenler dikkatsiz davranınca bu taşa takılıyor, ya düşüyor ya da sıyrılıyordu. Oğlu sordu: “Baba, şu sinir bozucu taşı neden kazıp atmıyorsun?” Babası cevap verdi: “O taşı mı diyorsun? Dedenin zamanından beri orada duruyor. O kadar büyük ki ne zamana kadar kazılacağını bilmiyorum; yürürken biraz dikkat etmek daha iyi.”
+Sonra oğlu evlendi, o büyük taş hâlâ oradaydı.
+Bir gün gelin öfkeyle şöyle dedi: “Baba, bahçedeki o büyük taş gerçekten çok engel, bir gün birilerine taşıttıralım.” Babası şöyle cevap verdi: “Boşver! O taş çok ağır; taşınabilseydim çoktan taşırdım, bırakır mıydım şimdiye kadar!”
+Gelinin içi çok sızladı; o büyük taş onu kaç kez düşürmüştü bilinmez.
+Bir sabah gelin kazma ve bir kova suyla bahçeye geldi, bütün kovayı taşın çevresine döktü. On iki dakika sonra taşın çevresindeki toprağı kazmaya başladı. Uzun süreceğini düşünmüştü; ama birkaç dakikada taşı kazıp çıkardı. Büyüklüğüne bakınca taş sandığı kadar büyük değildi; onu kocaman dış görünüşü aldatmıştı.`,
+            "H51006:6": `Bir genç adam Pekin'e iş aramaya gitti ve gücüyle bir süt dağıtıcısı oldu. Kısa sürede kendi çabasıyla bir süt dağıtım şirketi kurdu. Dürüst ve güvenilir olması, kaliteli hizmeti sayesinde birkaç yılın ardından şirketi 200 bin ev abonesine ulaştı.
+Bir gün reklamcı bir arkadaşıyla sohbet ederken aklına bir fikir geldi: Şirketin 200 bin ev abonesi büyük bir ağ değil miydi? Bu ağı yalnızca süt dağıtmak için kullanmak gerçekten israf olurdu; neden bunu taşıyıcı olarak kullanıp süt dağıtırken birlikte reklam da dağıtmasın? Böylece bir reklam yayın şirketi daha kurdu.
+İlk denemede başarı kazandıktan sonra süt ağını taşıyıcı edinip daha fazla iş yapmaya karar verdi. Ardından bazı alışveriş merkezleriyle iş birliği yapıp e-ticaret teslimatı yaptı, reklam dergisi çıkardı. Yeni işlerin tümü şirketin bu ağına dayanıyordu ve kârları süt dağıtımının kârından çok daha yüksekti.
+Süt aboneleri hızla 300 bine, çalışanlar ilk 3 kişiden şu an 2800 kişiye, varlıklar ise ilk 2000 yuandan şimdi 150 milyon yuana fırladı.
+Fırsat herkes için adildir; yanımıza geldiğinde süslü püslü değil, sıradan ve hiç göze çarpmayan bir görünümdedir. Göz alıcı görünen fırsat fırsat değildir; gerçek fırsatlar başlangıçta hep sade olur, ancak girişkenlik ve çalışkanlıkla olağanüstü hâle gelir.`,
+            "H51006:7": `Bir başarılı kişi bir zamanlar şöyle demiş: ‘Sevilen biri olmak, yapılacak bir işin olması ve bir beklentinin olması’ varsa hayat çok güzel olur. Bu söz söylenmesi kolay ama uygulanması gerçekten zordur.
+Bazıları ‘sevilen biri olmak’ı başkaları tarafından sevilmek olarak anlar; örneğin anne baba ve eşin fedakâr sevgisi insana ailenin sıcaklığını hissettirir. Ama ‘sevilen biri olmak’ı ‘senin sevdiğin birinin olması’ olarak da anlayabilirsin: yani başkalarını etkin biçimde sevmek, coşkunu yaymak, çevrendekileri etkileyip sıcaklık ve sevgi dolu bir dünya yaratmak.
+‘Yapılacak bir işin olması’ ise yaşamı dolu dolu geçirmek demektir. Her sabah uyanınca ne yapman gerektiğini ve hedefinin ne olduğunu bilmek, hayatı iş içinde renkli kılar. Küçük adımlarla başlayıp her günü iyi yaşarsan ömür boyu iyi ve başarılı yaşarsın.
+‘Beklentinin olması’ üçü arasında en önemlisidir. İnsanlar gelecekte daha zengin olmayı, daha çok arkadaş edinmeyi, daha yüksek toplumsal statüye ulaşmayı, hatta seçkin bir bilim insanı, düşünür ya da iş lideri olup dünyaya katkı sağlamayı bekler. Tam da beklenti olduğu için insanlar olumlu bir yaşam tutumuna sahip olur, hayalleri için çabalayıp hayatlarını sıradan olmaktan çıkarır.`,
+            "H51006:8": `Bir gemi denizde büyük fırtınaya yakalandı ve alabora oldu; bir kişi şans eseri bir kütüğe tutunup küçük bir adaya yüzdü. Umutunu yitirmedi, hayatta kalmak için çok çabaladı. Adadaki yenebilir hemen her şeyi topladı ve yiyeceklerini saklamak için kütükten küçük bir kulübe yaptı; bu yiyecekler ona bir ay yeterdi. Bu süre içinden bir gemi geçerse kurtulacaktı.
+Her gün yüksek bir yere çıkıp denizde gemi var mı diye bakardı; bir hafta geçti, tek bir gemi gölgesi bile görünmedi ve biraz telaşlandı. Onuncu gün yine yükseğe çıktı; hava karardı, gök gürültüsü ve şimşek başladı. Birden küçük kulübesi yönünden kalın duman yükseldiğini gördü ve koşup gitti: Meğer yıldırım kulübeyi tutuşturmuştu; bütün yiyecekleri orada olduğu için hemen yağmur yağıp ateşi söndürmesini umdu. Ama biraz sonra gökyüzü açıldı, tek damla yağmur yağmadı. Büyük ateş hem yiyeceklerini hem kulübesini kül etti. Artık umudu kalmadığını düşünüp bir ağacın altında hayatına son verdi.
+Tenefüsü kesildikten kısa süre sonra bir gemi geldi. İnsanlar adaya çıktı; kaptan yanan kulübeyi ve ağaçtaki adamı görüp her şeyi anladı. Kaptan şöyle dedi: ‘Dumanın gemimizi buraya çektiğini düşünemedi; biraz daha dayansaydı kurtulacaktı. Ah, ne yazık!’`,
+            "H51006:9": `Bir adamın bir kedisi ve bir köpeği vardı. Evde yokken köpek canını dişine takıp evi ve bahçeyi korur, kedi ise yalnızca tembel tembel uyurdu. Sahip evine döndüğünde köpek yorgunluktan bitap düşmüş olur, evde hırsız olmadığını bildiği için yere yatıp uyurdu. Uykusundan uyanan kedi ise gerinip sahibine yaranmak için elinden geleni yapardı. Sahip kediyi giderek daha çok sevip köpeği giderek daha çok sevmez oldu; köpeğin yemini azaltıp lezzetli şeyleri kedinin önüne koydu. Köpek zayıfladıkça kedi şişmanladı, öyle ki kedi fare yakalayamaz hâle geldi. Sahip köpeği kedinin fare yakalamasına yardım etmediği için azarladı ve sonunda köpeği evden kovdu. Köpek giderken adım adım arkasına bakıyor, neden kovulduğunu anlayamıyordu.
+Köpeğin görevi evi korumaktır; sahibinin önünde nasıl davrandığına bakılmaksızın evde hırsızlık olmaması başarılı olduğunu gösterir. Kedinin görevi ise fare yakalamaktır; sahibinin önünde nasıl davrandığına bakılmaksızın evde fareler çoğalıp başa çıkılmaz hâle gelmesi başarısız olduğunu gösterir.
+İşletmelerde bazı yöneticiler astlarına tıpkı o sahip gibi davranır: Olayın gerçeğini anlamaz, yalnızca davranışa bakar, sonuca bakmaz. Böyle bir tutum işletmede gerçekten çok çalışanları haksızlığa uğratır; oysa yüz yüze bir şey, arkasından başka bir şey yapan ve gösterişe önem verenler istediklerini kolayca alır. Bunun sonucu olarak işletme için gerçek iş yapanlar çalışma hevesini yitirir ve bu da işletmenin gelişimini olumsuz etkiler.
+Bu yüzden işletmelerde böyle ‘kediler’ beslemeyin.`,
+            "H51007:1": `Gu Kaizhi, antik Çin'in ünlü ressamlarındandı. Küçükken annesi [ 46 ] , biraz büyüyünce her gün babasına annesinin yüzünü sorup durdu; baba bıkıp usanmadan annesinin nasıl göründüğünü anlatırdı. Gu Kaizhi bütün bunları sağlamca hafızasına kazıdı. 8 yaşında birden babasından kalem ve kâğıt istedi; annesinin portresini çizeceğini söyledi.
+Babası: ‘Annenin yüzünü hiç görmedin, nasıl çizersin?’ dedi.
+Oğlu: ‘ [ 47 ] , bir gün benzetemezsem iki gün, iki gün benzetemezsem üç gün çizerim, mutlaka benzer olana kadar çizerim,’ dedi.
+Böylece Gu Kaizhi her gün özenle annesini çizdi, bitirince babasına gösterdi, babası baktıktan sonra tekrar düzeltti. Yavaş yavaş annesinin portresi gerçekten biraz [ 48 ] oldu, ama gözleri bir türlü oturmadı. Gu Kaizhi çizmeye devam etti; bir yıl geçti, iki yıl geçti. Bir gün yeniden çizdiği portreyi babasına gösterdiğinde baba ona [ 49 ] ve şöyle dedi: ‘Benzer, benzer oldu, çok benzer, işte bu senin annen!’`,
+            "H51007:2": `Bazıları köpeğin zekâsını, bazıları kedinin yumuşaklığını sever; ancak evcil hayvanlarla yakın [ 50 ] içinde yalnızca iyi alışkanlıklar edinerek güvende olabiliriz. Köpeği ele alalım: Tanımadığın bir köpeğe yaklaşma; [ 51 ] sahibi yanında olsa bile. Sahibinin izni alınmadan köpeği okşama, hele hele onunla oynama. Yabancı bir köpekle karşılaştığında gözlerine dik dik bakma; çünkü köpek için bu, ona [ 52 ] ettiğini düşündürür. Köpek yanına geldiğinde kaçmaya çalışma; [ 53 ] , belki de sadece yabancının kokusunu almak istiyordur. Uyuyan, yiyen ya da yavrusuna bakan köpeği rahatsız etme.`,
+            "H51007:3": `Her gün aceleci bir yaşam ve zahmetli bir işle karşı karşıyayız; bu bize yaşamın [ 54 ] vakti bırakmıyor. Çocukluk merakımız ve gençlik hayallerimiz, akıp giden zamanla birlikte yavaşça [ 55 ] . Aklımızda hızlı yürümek, gözümüzde uzaktaki dağın tepesi var; ayaklarımız hızla ilerlerken yol boyunca uzanan güzel [ 56 ] ı görmeyi unutuyoruz. Bazen ansızın kendimize sormak istiyoruz: ‘Bunu yapmak gerçekten değer mi?’`,
+            "H51007:4": `‘Sessizlik altındır’ sözü, bir yaşama ve davranma biçimini yansıtır: İnsan başkalarının görüş ve önerilerini daha çok dinlemeli, kendi söz ve davranışlarında [ 57 ] olmalı, keyfî yorumlar yapmamalı ki ‘beladan dil açılmasın’. Pek çok kişi ‘sessizlik altındır’ı [ 58 ] göstergesi sayar ve bir yaşam felsefesi olarak benimser. Ne var ki modern toplumda rekabet şiddetlidir; fırsatlar karşısında düşüncemizi cesaretle ifade edip fırsatı [ 59 ] gerekir. Ayrıca gerçekten var olan sorunlar karşısında da hep sessiz kalmamalı, sorunun neresinde olduğunu belirtmeliyiz; sorunu çözmenin en iyi yolu budur.
+Bu yüzden şunu unutmamalıyız: [ 60 ] .`,
+            "H51007:5": `O bir Cuma öğleden sonraydı; iş çıkışına az kalmıştı, herkes rahat görünüp hafta sonunu nasıl geçireceğini planlıyordu. Bu sırada bir yabancı içeri girip Xiao Wang'a, bazı işlerini o gün bitirmesi gerektiği için belgelerini düzenlemesine yardım edecek bir asistanı nerede bulabileceğini sordu.
+Xiao Wang: ‘Affedersiniz, siz kimsiniz?’ diye sordu. Yabancı: ‘Şirketimiz sizinle aynı katta; sizden bir stenoğrafçı arıyordum,’ diye cevap verdi.
+Xiao Wang, şirketin stenoğrafçılarının maça gittiğini söyledi. Beş dakika daha gelseydi kendisi de gitmiş olacaktı. Ama maçı izlemek için ileride yine fırsat olacağını, oysa işin o gün bitirilmesi gerektiğini düşünüp kalıp yardım etmeyi kabul etti.
+İş bitince saat geç olmuştu. O yabancı bir avukattı; Xiao Wang'a teşekkür edip ne kadar ödemesi gerektiğini sordu. Xiao Wang şakayla ‘1000 yuan,’ diye cevap verdi. Avukat kabul etti. Xiao Wang hemen şaka yaptığını, hiçbir ücret istemediğini açıkladı. Ama beklenmedik biçimde avukat gerçekten o parayı ödedi. Üstelik üç ay sonra, Xiao Wang bu olayı tamamen unutmuşken avukat yeniden geldi ve onu kendi şirketinde çalışmaya davet etti; maaşı şimdikinden çok daha yüksek olacaktı.
+Senin işin olmasa da sen yaparsan, işte bu fırsattır. Bazıları fırsat geldiğinde neden onu yakalayamadığımızı araştırmış ve şu cevabı bulmuş: Çünkü fırsatlar her zaman ‘sorun’ kılığına girer.`,
+            "H51007:6": `Coğrafya öğretmeni dünya nehirleri dağılım haritasını tahtaya asıp sordu: ‘Öğrenciler, bu haritadaki nehirlerin özelliği nedir?’
+‘Hepsi düz değil, kıvrımlı eğriler,’ diye cevap verdiler.
+‘Neden böyle? Nehirler neden düz gitmiyor da tersine kıvrımlı yollar seçiyor?’ diye devam etti öğretmen.
+Öğrenciler hep bir ağızdan tartışmaya başladı. Kimi, nehrin kıvrım yaparak yolunu uzattığını, böylece daha büyük bir akış hacmine kavuşup yaz taşkınlarında taşmayacağını söyledi; kimi de yol uzayınca birim nehir kesimindeki akışın görece azaldığını, suyun yatağa çarpma gücünün zayıflayıp yatağı koruduğunu belirtti.
+‘Söylediklerinizin hepsi doğru,’ dedi öğretmen, ‘ama bence nehirlerin düz değil de kıvrımlı akmasının en temel nedeni, ilerlerken çeşitli engellerle karşılaşması ve bazılarını aşmasının imkânsız olmasıdır. Bu yüzden kıvrım yapıp dolanarak gitmek zorundadır; tam da bu sayede engelleri atlayıp sonunda uzak denize ulaşır.’ Burada öğretmen sözü birden başka yöne çevirdi: ‘Aslında insan hayatı da böyledir. Zorluklar ve hayal kırıklıklarıyla karşılaştığında kıvrımlı hayatı da normal bir durum saymalı; karamsarlığa, hayıflanmaya ve duraksamaya kapılmamalı, dolanıp gitmeyi ilerlemenin başka bir biçimi ve başka bir yolu olarak görmelisin. O zaman kıvrımlı nehirler gibi uzak hayat denizine ulaşabilirsin.’
+Kıvrımlı yolu normal karşılamak, ilerlerken karşılaşılan iniş çıkışlara ve aksiliklere dingin bir gönülle bakmak, işte coğrafya dersinden edindiğim yaşam dersi budur.`,
+            "H51007:7": `Bir adam 25 yıl aynı şirkette çalıştı. 25 yıl boyunca her gün aynı yöntemle aynı işi yaptı, her ay aynı maaşı aldı. Bir gün içi kinle dolan adam, patronundan maaş zamı ve terfi istemeye karar verdi. Patronla konuşurken bu talebinin gerekçesini anlattı. ‘Ne de olsa,’ diye özetledi, ‘çeyrek yüzyıllık deneyimim var.’
+‘Sevgili çalışanım,’ diye iç çekerek konuştu patron, ‘senin çeyrek yüzyıllık deneyimin yok; sen bir deneyimi çeyrek yüzyıl boyunca kullandın.’
+Bu sözün aramızdan bazılarına da dokunup dokunmadığını bilemiyorum. ‘Çeyrek yüzyıllık deneyimin var, ama o çeyrek yüzyıl boyunca hep aynı deneyimi kullandın.’ Biz sık sık belli bir deneyimle yetinir, geçmiş başarılarımızla övünürüz. Bir kez başarılı olmakla yetinir, yeteneğimizi ve deneyimimizi sürekli geliştirmeyiz.
+Oysa hayat tek bir başarı değildir. Hayatın anlamı, sürekli büyürken başarı kazanmaktır. Yalnızca geçmişin deneyiminde yaşamayın; sizi ilerletecek bir yön arayın. Kariyerinizin ulaşacağı yüksekliğe yalnızca siz karar verirsiniz. Bu yüzden yeteneğinizi geliştiren, deneyiminizi zenginleştiren her fırsatı yakalayın. Böylece 25 yıl sonra gururla şöyle diyebilirsiniz: Çeyrek yüzyıllık deneyimim var.`,
+            "H51007:8": `İyi iletişim üç temel öğeden oluşur:
+Birincisi, mutlaka net bir hedef olmalıdır. İnsanların net bir hedefi olduğunda buna iletişim denir. Bir araya gelinip ortak bir amaç belirlenmezse bu iletişim değildir; nedir peki? Boş zaman sohbetidir. İletişimin net bir hedefi olması en önemli temelidir.
+İkincisi, mutlaka ortak bir kural üzerinde uzlaşılmalıdır. İletişim sonunda herkesin uyacağı ortak bir kural oluşmalıdır; ancak o kural oluştuğunda iletişim tamamlanmış sayılır. Günlük yaşamda sıklıkla görürüz: İnsanlar konuşup görüşür ama sonunda açık bir kurala varamaz; bu yalnızca mevcut sorunları çözmez, yeni çelişkiler de doğurabilir.
+Üçüncüsü, iletişimin içeriği bilgi, düşünce ve duygulardır. İletişim yalnızca bilgiyi değil, daha da önemlisi düşünce ve duyguları kapsar. Bilgiyi aktarmak kolaydır, düşünce ve duyguları aktarmak ise pek kolay değildir. Günlük hayatımızda düşünce ve duygular iyi aktarılamadığı için pek çok yanlış anlaşılma ortaya çıkar.`,
+            "H51007:9": `Çay, dünyanın üç büyük içeceğinden biridir. Birçok kişi çayı öyle sever ki bir gün bile çaysız edemez. Bir kez düşünün: Ara sıra boş bir anda güzel bir çay demleyip pencere önündeki küçük masaya oturmak, hafif çay kokusu içinde öğleden sonra güneşinin keyfini çıkarmak ve dünyevi bütün dertleri unutmak ne güzel bir tablo olurdu.
+Aslında en başta çay yalnızca bir ilaç ham maddesi olarak kullanılırdı, içecek değildi. Sonra eski Çinlilerin çayın özelliklerini derinlemesine incelemesiyle çay yavaş yavaş ilaçlardan ayrılıp ateşi düşüren, susuzluğu gideren bir içeceğe dönüştü ve Çin çay kültürü giderek oluştu.
+Tarih kayıtlarına göre Batı Han döneminde çay içme geleneği vardı. Wei, Jin, Kuzey ve Güney hanedanlıkları döneminde çay içmek üst sınıflar arasında bir moda hâline geldi. Tang dönemi Çin çay kültürünün olgunlaştığı dönem sayılabilir; çay içme alışkanlığı son derece yaygındı. İnsanlar yalnızca çayın yetiştiği yere ve toplanıp işlenmesine değil, çay takımlarına ve demleme yöntemlerine de özen gösteriyor, yöntemleri giderek yeniliyordu. Song döneminde çay ekimi ve ticareti artmaya devam etti, çay işleme teknolojisinde de belirgin ilerleme oldu. Yuan döneminde çay içmek günlük yaşamın çok sıradan bir parçası olmuştu. Ming ve Qing dönemlerinde ise insanların günlük çay içme alışkanlığı bugünkünden pek farklı değildi.
+Çin çok eskiden çay tohumlarını ve çay tekniklerini yurt dışına yaymıştır. Tang döneminde çay Japonya'ya ulaştı ve daha sonra Japon çay seremonisi ortaya çıktı. Yaklaşık 17. yüzyılda çay Batı Avrupa'ya yayıldı ve Avrupalıların sevdiği içeceklerden biri oldu.`
+        };
+
+        const HSK_TR_SINGLE = {
+            "H51006:61": "Bir gazete bir deney yaptı: Bir dükkâna uzun bir ayna koyup önünden geçen kadın ve erkekleri gözlemledi. 8 saatlik gözlem boyunca 1620 kadın aynanın önünden geçti ve bunların 1/3'ü kısa bir süre durup aynadaki kendilerine baktı; aynadan geçen 600 erkeğin ise neredeyse her biri durup aynaya baktı ve çoğu aynı anda etrafa da göz atıp başkalarının onları görüp görmediğini kontrol etti.",
+            "H51006:62": "Kültür bir kentin temelidir; kendine özgü bir niteliği olan kentler ancak cazip olur. Modern kentlerin gelişimi yalnızca ekonomik gelişime değil, kültürel derinliğe ve yerel halkın yaşayışına, geleneklerine de önem vermelidir. Yerel özellikleri öne çıkarmak ve kendine özgü kültürünü geliştirmek kenti daha cazip kılar.",
+            "H51006:63": "Hedef belirlendikten sonra yönetici çalışanlara yeterli yetki vermeli ve gerekli her türlü kaynağı sağlamalıdır. Yalnızca mümkün olduğunca çok destek verildiğinde çalışanlar daha çok güven kazanır; çünkü arkalarında güçlü bir dayanak olduğunu hissedip rahatça ve cesaretle hedefe ilerleyebilirler.",
+            "H51006:64": "Yenilenebilir enerji, doğada sürekli yenilenebilen ve kesintisiz kullanılabilen enerjiyi ifade eder; çevreye zararsız veya zararı çok azdır, yaygın biçimde bulunur ve yerinde geliştirilip kullanıma uygundur. Yenilenebilir enerji temel olarak güneş enerjisi, rüzgâr enerjisi, su enerjisi, jeotermal enerji ve deniz enerjisini içerir.",
+            "H51006:65": "Yangshuo İlçesi, Guangxi Zhuang Özerk Bölgesi'nin kuzeydoğusunda yer alır ve 1400 yıldan fazla geçmişi vardır. İklimi nemli, yıllık ortalama sıcaklığı 19,1°C'dir. İlçede turizm kaynakları zengindir; ‘dağları yeşil, suları güzel, tepeleri tuhaf, mağaraları ustalıklı’ olmasıyla dünyada dört eşsiz güzellik sayılır. Yangshuo ‘Çin'in Turizm Ünlü İlçesi’ unvanına sahiptir; her yıl 7,4 milyondan fazla yerli ve yabancı turist ağırlar ve 150'den fazla ülkeden 200'den fazla devlet başkanı burayı ziyaret etmiştir.",
+            "H51006:66": "‘Balıklar suda ne kadar mutlu!’ diye söyledi Zhuangzi su kenarında durup. ‘Sen balık değilsin, balıkların mutlu olduğunu nereden biliyorsun?’ diye sordu arkadaşı. Zhuangzi ciddiyetle karşılık verdi: ‘Sen ben değilsin, benim balıkların mutluluğunu bilmediğimi nereden biliyorsun?’ İnsanın dünyayı tanıması her zaman özneldir, nesnellik ise yalnızca göredir. Başkalarının düşüncelerini gelişigüzel tahmin edip eleştirmemeli, aynı zamanda kendi görüş ve inancımızdan vazgeçmemeliyiz.",
+            "H51006:67": "Gölge tiyatrosu (piyingxi), Çin'in bir halk tiyatrosudur ve 2000 yıl önceki Batı Han döneminde ortaya çıkmıştır. Işıkla insan siluetlerini aydınlatıp hikâye anlattığı için ‘gölge oyunu’ da denir. Oynatılırken sanatçılar beyaz perdenin arkasında bir yandan siluetlerle oynar, bir yandan söyler ve eşlik eden müzikle birlikte halkın çok sevdiği bir gösteri sunarlar. Çin'de birçok yerel tiyatro türü gölge tiyatrosundan gelişmiştir.",
+            "H51006:68": "Einstein başarısının sırrından söz ederken şöyle demiş: ‘Özel bir yeteneğim yok, sadece merakımı korudum.’ Merakını ne yaralar? Neden bazıları başarılı olurken bazıları başarısız olur? En çok merak ettiğin şeyin ne olduğunu düşün ve merakının peşinden git; bu senin başarı sırrın olacaktır.",
+            "H51006:69": "Yamaçlar sedir ağaçlarıyla kaplıdır; kışın kar yağınca sedirlerin üzerine kalın bir kar tabakası birikir. Ama kar belli bir ağırlığa ulaşınca sedirin dalları aşağı doğru bükülür, ta ki kar dallardan kayıp düşene kadar. Böylece kar tekrar tekrar birikir, dallar tekrar tekrar bükülür, kar tekrar tekrar düşer ve sedir sapasağlam kalır. Oysa bu özelliğe sahip olmayan diğer ağaçların dalları ağırlığa dayanamayıp kırılır. Bükülmek ne boyun eğmek ne de başarısızlıktır; bir hayatta kalma yolu, yaşama sanatıdır.",
+            "H51006:70": "Yüksek hızlı demiryolu, mevcut hatların iyileştirilerek saatte 200 km ve üzeri hıza ulaşması ya da saatte 250 km ve üzeri hız için özel olarak yeni hatlar inşa edilmesiyle oluşturulan demiryolu sistemidir. Hızı uçakla karşılaştırılamasa da kısa mesafeli şehirler arası ulaşıma uygundur. Ayrıca tren istasyonları genellikle kent merkezinde bulunduğu için havalimanına gitme zamanından da tasarruf sağlar.",
+            "H51007:61": "İnsan başkaları tarafından küçümsenmekten korkmaz, korktuğu şey başkalarının onu olduğundan daha yüksek görmesidir. Küçümsendiğinde yeteneğini göstermek için fırsat arayabilir, insanlara kendini defalarca ‘başka gözle’ tanıtabilir ve imajı yavaş yavaş yükselir. Ama olduğundan yüksek görüldüğünde başlangıçta sana hayran olunur, büyük umutlar beslenir; sonraki davranışların ise insanları tekrar tekrar hayal kırıklığına uğratır ve sonuçta giderek daha az saygı görürsün.",
+            "H51007:62": "İnternet bir ‘mikrofon’ çağını başlattı. Siber uzayda herkes konuşmacıdır ve herkes ‘söz söylemeye’ isteklidir; bu yüzden dinleyici sayısı görece azalmıştır. Bu çağda konuşmacı az değil, çoktur; dinleyici çok değil, azdır.",
+            "H51007:63": "Pingyao Antik Kenti, Shanxi Eyaleti'nin ortasında yer alır; Sichuan'daki Langzhong, Yunnan'daki Lijiang ve Anhui'deki Shexian ile birlikte ‘Çin'in Dört Büyük Antik Kenti’ olarak anılır. Pingyao surlarının uzunluğu 6163 metre, yüksekliği yaklaşık 12 metredir. Surların içindeki sokaklar, dükkânlar ve yapılar hâlâ 14–18. yüzyılların görünümünü korumaktadır; Çin'in en iyi korunmuş Ming-Qing ilçe kentidir.",
+            "H51007:64": "Sağlıklıysan görünmez bir servete sahipsin. Sağlığına yatırmak kadar değerli bir yatırım yoktur. Hayatın en uzun vadeli yatırımı olan sağlığa yatırım, büyük çerçeveden bakıp ayrıntılardan başlamalıdır: Beslenmeye dikkat et, dengeli beslen, alkol, sigara ve benzeri kötü alışkanlıkları azalt, yaşama olumlu ve dengeli bir tutumla yaklaş.",
+            "H51007:65": "‘Baijiaxing’ (Yüz Soyad), Çin soyadları üzerine bir kitaptır ve Kuzey Song döneminin başlarında yazılmıştır. Başlangıçta 411 soyad toplanmış, daha sonra 504'e çıkarılmıştır. ‘Baijiaxing’deki sıralama soyadlarının nüfusuna göre değil, okunması kolay, öğrenilmesi ve akılda tutulması rahat olması ilkesine göre düzenlenmiştir. ‘Baijiaxing’, ‘Sanzijing’ ve ‘Qianziwen’ ile birlikte ‘San Bai Qian’ adıyla anılır ve antik Çin'de çocuklar için temel eğitim kitaplarıdır.",
+            "H51007:66": "Araştırmalar, diş macunundaki birçok kimyasal maddenin belli bir süre bekletildiğinde kimyasal tepkimeye girip macunun bozulmasına, temizleme ve bakım etkisinin azalmasına yol açtığını göstermiştir. Genel olarak diş macununun saklama süresi 10 aydır; bu süre aşıldığında kolayca bozulur. Alerjik bünyeli bazı kişilerde bozulmuş diş macunu kullanımı alerjik reaksiyona da neden olabilir.",
+            "H51007:67": "Kongming fenerinin, Üç Krallık döneminden Zhuge Liang tarafından icat edildiği rivayet edilir. O yıl Zhuge Liang Sima Yi tarafından Pingyang'da kuşatılmış, dışarı adam gönderip yardım isteyememişti. Bunun üzerine uçabilen kâğıt bir fener yapıp içine yardım mesajı bağladı, rüzgâr yönünü hesaplayarak onu gökyüzüne bıraktı ve böylece kurtuldu. Zhuge Liang'ın künyesi Kongming olduğu için sonraki nesiller bu fenerlere ‘Kongming feneri’ adını verdi.",
+            "H51007:68": "Buz pateninin uzun bir geçmişi vardır. Antik çağda soğuk bölgelerde yaşayanlar kışın donmuş nehir, göl ve göletlerde ulaşım aracı olarak paten kullanırdı. Sonra toplumun ilerlemesiyle bu, buz pateni oyununa, modern çağda ise sürat patenine dönüştü. Kayma hızı ve hızı koruyabilme yetisi, kayma tekniğinin ne kadar yerinde olduğunu belirleyen temel etkenlerdir.",
+            "H51007:69": "Kuru üzüm, güneşte kurutulan ya da gölgede bekletilerek kurutulan üzümdür. Güneşte kurutulan kuru üzüm kolayca ekşir; gölgede kurutulanın kalitesi daha iyidir. Kuru üzüm yapılacak üzüm olgun olmalıdır; kuru üzümün nem oranı yalnızca %15–25, fruktoz oranı ise %60'a kadar çıkar, bu yüzden çok tatlıdır. Kuru üzüm çoğunlukla hamur işlerine konur, doğrudan da yenilebilir.",
+            "H51007:70": "Xiangsheng, Çin'in bir halk sözlü komedi sanatıdır; temel olarak sözlü biçimde icra edilir, güldürmek sanatsal özelliğidir ve ‘söyleme, taklit etme, esprileştirme, şarkı söyleme’ başlıca araçlarıdır. Halktan doğup yaşamdan beslenen ve halkın çok sevdiği bir sahne sanatı biçimidir. Xiangsheng Pekin'de ortaya çıkmış, ülkenin her yerinde yayılmıştır; çoğunlukla Pekin lehçesiyle anlatılır, yörelere göre yerel ağızlarla söylenen ağız xiangsheng'leri de vardır."
+        };
+
+        const HSK_TR_PROMPTS = {
+            "父亲为什么不同意挖石头？": "Baba taşı kazıp atmaya neden karşı çıkıyordu?",
+            "根据上文，下列哪项正确？": "Metne göre aşağıdakilerden hangisi doğrudur?",
+            "这个故事主要想告诉我们什么？": "Bu hikâye bize temel olarak ne anlatmak istiyor?",
+            "最适合做上文标题的是：": "Metne en uygun başlık hangisidir?",
+            "上文中的“网”指的是：": "Metindeki “ağ” neyi ifade ediyor?",
+            "“初战告捷”的意思最可能是：": "“İlk savaşta zafer” (初战告捷) ifadesinin anlamı büyük olasılıkla nedir?",
+            "上文主要想告诉我们什么？": "Metin bize temel olarak ne anlatmak istiyor?",
+            "根据第1、2段，可以知道：": "1. ve 2. paragraflardan ne öğrenilebilir?",
+            "第3段中“从一点一滴做起”的意思是：": "3. paragraftaki “küçük adımlarla başlamak” (从一点一滴做起) ifadesinin anlamı nedir?",
+            "根据上文，积极的人生态度跟什么有关系？": "Metne göre olumlu yaşam tutumu neyle ilgilidir?",
+            "作者认为：": "Yazarın görüşü nedir?",
+            "那个人的食物：": "O kişinin yiyecekleri ne oldu?",
+            "根据第2段，下列哪项正确？": "2. paragrafa göre aşağıdakilerden hangisi doğrudur?",
+            "是什么让船长发现那个人的？": "Kaptan o kişiyi ne sayesinde fark etti?",
+            "上文主要想告诉我们：": "Metin bize temel olarak neyi anlatıyor?",
+            "主人不在家时，那只猫：": "Sahibi evde yokken kedi ne yapıyordu?",
+            "根据上文，职员缺少工作热情是因为他们：": "Metne göre çalışanların iş hevesini yitirmesinin nedeni nedir?",
+            "“要风得风要雨得雨”的意思最可能是：": "“Rüzgâr isteyen rüzgâr, yağmur isteyen yağmur alır” (要风得风要雨得雨) ifadesinin anlamı büyük olasılıkla nedir?",
+            "根据上文，可以知道小王：": "Metne göre Xiao Wang hakkında ne bilinebilir?",
+            "三个月以后：": "Üç ay sonra ne oldu?",
+            "根据上文，可以知道：": "Metne göre ne bilinebilir?",
+            "地图上的河流有什么特点？": "Haritadaki nehirlerin özelliği nedir?",
+            "同学们的回答：": "Öğrencilerin cevapları neydi?",
+            "文中画线句子的意思是：": "Metinde altı çizili cümlenin anlamı nedir?",
+            "下列哪项最适合做上文的标题？": "Aşağıdakilerden hangisi metne en uygun başlıktır?",
+            "第1段中，“愤愤不平”的意思是：": "1. paragraftaki “kinle dolu / öfkelenmiş” (愤愤不平) ifadesinin anlamı nedir?",
+            "老板为什么拒绝那个员工的要求？": "Patron o çalışanın talebini neden reddetti?",
+            "关于那个员工，下列哪项正确？": "O çalışanla ilgili aşağıdakilerden hangisi doğrudur?",
+            "沟通的基础指的是：": "İletişimin temeli neyi ifade ediyor?",
+            "沟通后如果没有形成一个共同的规则，最可能会：": "İletişim sonunda ortak bir kural oluşmazsa en olası sonuç nedir?",
+            "通过上文，可以知道什么？": "Metinden ne öğrenilebilir?",
+            "根据上文，茶最初是一种：": "Metne göre çay en başta neydi?",
+            "根据上文，唐代人饮茶时讲究：": "Metne göre Tang döneminde insanlar çay içerken nelere özen gösteriyordu?",
+            "上文主要介绍：": "Metin temel olarak neyi tanıtıyor?"
+        };
+
         createApp({
             data() {
                 return {
@@ -3691,6 +4265,7 @@
                     showSummary: false,
                     userAnswers: {},
                     openTranscripts: {},
+                    trOpen: {},
                     resultFilter: { listening: 'all', reading: 'all' },
                     resultFilters: [
                         { key: 'all', label: 'Tümü' },
@@ -4075,6 +4650,35 @@
                 }
             },
             methods: {
+                // H51006 / H51007: 45–90. soruların gizli Türkçe çevirileri
+                hasTr(num) {
+                    return num >= 45 && num <= 90 && (this.selectedExamKey === 'H51006' || this.selectedExamKey === 'H51007');
+                },
+                trPassageKey(passage) { return this.selectedExamKey + ':p:' + passage.id; },
+                trQuestionKey(num) { return this.selectedExamKey + ':q:' + num; },
+                isTrOpen(key) { return !!this.trOpen[key]; },
+                toggleTr(key) { this.trOpen[key] = !this.trOpen[key]; },
+                trOption(text) { return HSK_TR_OPTIONS[text] || ''; },
+                trPassage(passage) { return HSK_TR_PASSAGES[this.selectedExamKey + ':' + passage.id] || ''; },
+                trStatement(q) { return HSK_TR_SINGLE[this.selectedExamKey + ':' + q.num] || ''; },
+                trPrompt(q) { return HSK_TR_PROMPTS[q.prompt] || ''; },
+                trKeys() {
+                    if (!this.hasTr(45)) return [];
+                    const keys = [this.trQuestionKey(45)];
+                    (this.currentData.readingPassages || []).forEach(p => keys.push(this.trPassageKey(p)));
+                    (this.currentData.singleReadingQuestions || []).forEach(q => keys.push(this.trQuestionKey(q.num)));
+                    return keys;
+                },
+                allTrOpen() {
+                    const keys = this.trKeys();
+                    return keys.length > 0 && keys.every(k => this.trOpen[k]);
+                },
+                toggleAllTr() {
+                    const open = !this.allTrOpen();
+                    const next = {};
+                    this.trKeys().forEach(k => { next[k] = open; });
+                    this.trOpen = next;
+                },
                 toggleFontPanel() { this.fontPanelOpen = !this.fontPanelOpen; },
                 onFontDocClick(e) {
                     if (this.fontPanelOpen && e.target && !e.target.closest('#hskFontWrap')) this.fontPanelOpen = false;
@@ -4128,6 +4732,7 @@
                     this.audioError = false;
                     this.audioAutoRetried = false;
                     this.openTranscripts = {};
+                    this.trOpen = {};
                     this.paletteActive = null;
                     this.resultFilter = { listening: 'all', reading: 'all' };
                     this.vocabCategory = 'all';
