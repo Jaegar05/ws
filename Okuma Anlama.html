@@ -844,6 +844,30 @@
         .fp-full-text { padding:14px 16px; border-radius:12px; background:rgba(255,255,255,.025); border:1px solid var(--border-color); margin-bottom:16px; }
         .fp-match .pr-term { cursor:pointer; }
         .fp-match .pr-term.wrong { border-color:#ef6f6c; background:rgba(239,111,108,.14); }
+        .fp-set-chips { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+        .fp-set-chip {
+            padding:5px 11px; font-size:.76rem; font-weight:700; color:var(--text-secondary);
+            background:rgba(255,255,255,.03); border:1px solid var(--border-color);
+            border-radius:7px; cursor:pointer; transition:all .16s ease;
+        }
+        .fp-set-chip:hover { color:#fff; border-color:rgba(79,209,197,.6); }
+        .fp-set-chip.is-active { background:rgba(79,209,197,.18); border-color:var(--accent-color); color:#fff; }
+        .fp-matched { margin:0 0 16px; padding:12px 14px; border-radius:11px; border:1px solid rgba(52,211,153,.3); background:rgba(52,211,153,.055); }
+        .fp-matched-head { margin:0 0 9px; font-size:.68rem; letter-spacing:1.3px; text-transform:uppercase; color:#6ee7b7; font-weight:700; }
+        .fp-matched-list { display:flex; flex-direction:column; gap:7px; }
+        .fp-matched-pair {
+            display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px;
+            padding:8px 12px; border-radius:8px; border:1px solid rgba(52,211,153,.35);
+            background:rgba(52,211,153,.09);
+            font-family:"Kaiti","STKaiti","KaiTi","楷体",serif; font-size:1.14rem;
+            letter-spacing:.5px; color:#a7f3d0; animation:prPairIn .22s ease;
+        }
+        .fp-matched-pair .fp-pair-l, .fp-matched-pair .fp-pair-r { min-width:0; overflow-wrap:anywhere; }
+        .fp-matched-pair .fp-pair-r { text-align:right; }
+        .fp-matched-pair .fp-pair-arrow { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.78rem; color:#34d399; letter-spacing:0; }
+        .fp-matched-pair .fp-pair-mean { grid-column:1 / -1; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.72rem; letter-spacing:0; color:var(--text-secondary); }
+        @keyframes prPairIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+        @media (max-width:640px) { .fp-matched-pair { font-size:1rem; gap:6px; padding:7px 9px; } }
         #finalPractice details.pr-sec > summary.pr-sec-head { cursor:pointer; list-style:none; scroll-margin-top:64px; }
         #finalPractice details.pr-sec > summary.pr-sec-head::-webkit-details-marker { display:none; }
         #finalPractice details.pr-sec > summary.pr-sec-head:hover { background:linear-gradient(90deg, rgba(79,209,197,.18), rgba(79,209,197,0) 72%); }
@@ -3555,7 +3579,7 @@ body {
 <a href="#m11" data-module="m11" data-search="m11 metin 11 旅行经历 seyahat deneyimleri" onclick="showModule(event, 'm11')"><span class="nav-num">M11</span><span class="nav-body"><b>旅行经历</b><small>Seyahat Deneyimleri</small></span><span class="nav-dot"></span></a>
 <a href="#m12" data-module="m12" data-search="m12 metin 12 差不多先生传 hemen hemen bayı hu shi" onclick="showModule(event, 'm12')"><span class="nav-num">M12</span><span class="nav-body"><b>差不多先生传</b><small>«Hemen Hemen» Bayı</small></span><span class="nav-dot"></span></a>
 <a href="#texts" data-module="texts" data-search="tüm metinler full text ölçü birimleri" onclick="showModule(event, 'texts')"><span class="nav-num">📚</span><span class="nav-body"><b>Tüm Metinler</b><small>M1–M12 tek yerde</small></span><span class="nav-dot"></span></a>
-<a href="#highlights" data-module="highlights" data-search="önemli kısımlar kelime hocanın üstünde durduğu" onclick="showModule(event, 'highlights')"><span class="nav-num">⭐</span><span class="nav-body"><b>Önemli Kısımlar</b><small>134 kelime ve kalıp</small></span><span class="nav-dot"></span></a>
+<a href="#highlights" data-module="highlights" data-search="önemli kısımlar kelime hocanın üstünde durduğu" onclick="showModule(event, 'highlights')"><span class="nav-num">⭐</span><span class="nav-body"><b>Önemli Kısımlar</b><small>185 kelime ve kalıp</small></span><span class="nav-dot"></span></a>
 </nav>
 
 <div class="side-footer">
@@ -3676,6 +3700,7 @@ body {
         <!-- MODULE: M11 -->
 <div id="m11" class="module">
             <h2 class="module-title">M11: 旅行经历 / Seyahat Deneyimleri</h2>
+            <div class="mod-tools"><a class="mod-tool" href="#highlights" onclick="prOpenHl(event, 'm11')"><b>23</b> önemli kelime</a></div>
             <div class="text-grid">
                 <div class="card chinese-card">
                     <div class="card-title">Çince Metin</div>
@@ -4204,8 +4229,8 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
                         <span class="info-pts">10 puan</span>
                     </div>
                     <h4>Eş Anlamlı Eşleştirme</h4>
-                    <p>İşlenen metinlerdeki eş anlamlı kelimeleri çapraz eşleştir. M6–M11 için her metnin ayrı 10 kelimelik grubu seçilir.</p>
-                    <div class="info-meta"><span>10 terim</span><span>6 metin grubu</span><span>Çince ↔ Çince</span></div>
+                    <p>Hocanın üstünde durduğu tüm kelimeler + metinden sınavlık ek kelimelerle her metin için <strong>3 × 10'luk set</strong> (30 çift). Eşleşen çiftler en üstte yan yana birikir.</p>
+                    <div class="info-meta"><span>3 × 10'luk set</span><span>6 metin × 30 çift</span><span>Çince ↔ Çince</span></div>
                     <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-match')">Bu bölümü çalış →</a>
                 </article>
                 <article class="info-item">
@@ -4277,9 +4302,9 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
 
             <!-- BÖLÜM 1: EŞ ANLAMLI EŞLEŞTİRME -->
             <details class="pr-sec" id="fp-match" open>
-                <summary class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 için ayrı gruplar · çapraz eşleştirme · Çince ↔ Çince</p></div><span class="pr-sec-pts">10 puan</span></summary>
+                <summary class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 · metin başına 3 set × 10 çift · hocanın kelimeleri + sınavlık ek kelimeler</p></div><span class="pr-sec-pts">10 puan</span></summary>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Vize pratiğindeki gibi <b>M6, M7, M8, M9, M10, M11</b> için ayrı ayrı 10 kelimelik grup seçilir. Kelimenin üzerine gelince metin ve Türkçe ipucu görünür. <b data-fp-score="match">0 / 10</b> puan.</p>
+                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Her metin <b>10'ar kelimelik 3 set</b> hâlinde çalışılır; hocanın üstünde durduğu tüm kelimeler ve metinden sınavda çıkma ihtimali yüksek ek kelimeler kullanılır. Doğru eşleşen iki kelime <b>en üstte yan yana</b> görünür, sonraki çiftler sırayla altına eklenir. Kelimenin üzerine gelince metin ve Türkçe ipucu görünür. <b data-fp-score="match">0 / 10</b> puan.</p>
                     <div id="fp-match-nav"></div>
                     <div id="fp-match-body"></div>
                 </div>
@@ -4773,7 +4798,7 @@ Aynı şekilde, günümüz Çin'inde günlük yaşam da giderek daha fazla Batı
         <!-- MODULE: M7 -->
         <div id="m7" class="module">
             <h2 class="module-title">M7: “打”来“打”去 / "Vur" Kelimesinin Serüveni</h2>
-            
+            <div class="mod-tools"><a class="mod-tool" href="#highlights" onclick="prOpenHl(event, 'm7')"><b>16</b> önemli kelime</a></div>
             <div class="text-grid">
                 <div class="card chinese-card">
                     <div class="card-title">Çince Metin</div>
@@ -4923,6 +4948,7 @@ Bu yüzden bir arkadaşla buluşma kararlaştırırken “hangi zaman olursa ols
         <!-- MODULE: M10 -->
         <div id="m10" class="module">
             <h2 class="module-title">M10: 孤独的追花人 / Yalnız Çiçek Kovucusu</h2>
+            <div class="mod-tools"><a class="mod-tool" href="#highlights" onclick="prOpenHl(event, 'm10')"><b>12</b> önemli kelime</a></div>
             <div class="text-grid">
                 <div class="card chinese-card">
                     <div class="card-title">Çince Metin</div>
@@ -4967,8 +4993,8 @@ Güneyden kuzeye, dağda ya da su kenarında, yılın dört mevsimi; temiz hava,
         <div id="highlights" class="module">
             <h2 class="module-title">Hocanın Üstünde Durduğu Kısımlar / 重点词汇</h2>
             <p class="hl-sub">
-                <span>6 metin</span><span class="hl-dot">·</span>
-                <span>134 kelime ve kalıp</span>
+                <span>9 metin</span><span class="hl-dot">·</span>
+                <span>185 kelime ve kalıp</span>
             </p>
             <div class="hl-chips">
                 <button class="hl-chip" data-m="m1" onclick="scrollToHl('m1')"><b>M1</b><span>生活的疑问</span></button>
@@ -4977,7 +5003,9 @@ Güneyden kuzeye, dağda ya da su kenarında, yılın dört mevsimi; temiz hava,
                 <button class="hl-chip" data-m="m4" onclick="scrollToHl('m4')"><b>M4</b><span>三元钱一斤快乐</span></button>
                 <button class="hl-chip" data-m="m5" onclick="scrollToHl('m5')"><b>M5</b><span>采访孔子</span></button>
                 <button class="hl-chip" data-m="m6" onclick="scrollToHl('m6')"><b>M6</b><span>从“古代”到“现代”</span></button>
-                
+                <button class="hl-chip" data-m="m7" onclick="scrollToHl('m7')"><b>M7</b><span>“打”来“打”去</span></button>
+                <button class="hl-chip" data-m="m10" onclick="scrollToHl('m10')"><b>M10</b><span>孤独的追花人</span></button>
+                <button class="hl-chip" data-m="m11" onclick="scrollToHl('m11')"><b>M11</b><span>旅行经历</span></button>
             </div>
             <section class="hl-card" id="hl-m1">
                 <header class="hl-head">
@@ -5197,7 +5225,99 @@ Güneyden kuzeye, dağda ya da su kenarında, yılın dört mevsimi; temiz hava,
                 </ul>
                 <div class="hl-foot"><a class="hl-goto" href="#m6" onclick="showModule(event, 'm6')">Metne git <span>&rarr;</span></a></div>
             </section>
-            
+            <section class="hl-card" id="hl-m7">
+                <header class="hl-head">
+                    <span class="hl-badge">M7</span>
+                    <div class="hl-titles">
+                        <h3 class="hl-zh">“打”来“打”去</h3>
+                        <p class="hl-tr">"Vur" Kelimesinin Serüveni</p>
+                    </div>
+                    <span class="hl-count">16 kelime</span>
+                </header>
+                <p class="hl-note">Metin İçi Paragraf Referansları</p>
+                <ul class="hl-list">
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">看似</span><span class="hl-pinyin">kànshì</span></div><p class="hl-mean">İlk bakışta … gibi görünmek (看似平常 = sıradan görünmek)</p><p class="hl-ref">1. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">含义</span><span class="hl-pinyin">hányì</span></div><p class="hl-mean">Anlam, mana (含义却非常复杂)</p><p class="hl-ref">1, 3, 4. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">难搞</span><span class="hl-pinyin">nán gǎo</span></div><p class="hl-mean">Çözülmesi / anlaşılması zor (最难搞通的 = en zor çözülen)</p><p class="hl-ref">1. Paragraf (最难搞通)</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">属于</span><span class="hl-pinyin">shǔyú</span></div><p class="hl-mean">…e ait olmak, … sınıfına girmek (属于不必简化的汉字)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">难以掌握</span><span class="hl-pinyin">nányǐ zhǎngwò</span></div><p class="hl-mean">Kavranması / ustalıkla kullanılması zor</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">器具</span><span class="hl-pinyin">qìjù</span></div><p class="hl-mean">Alet, gereç (用手或器具撞击物体)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">本义</span><span class="hl-pinyin">běnyì</span></div><p class="hl-mean">Asıl / ilk anlam (kelimenin kökenindeki anlam)</p><p class="hl-ref">3, 4. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">基础</span><span class="hl-pinyin">jīchǔ</span></div><p class="hl-mean">Temel, esas (在这个基础上又进了一步)</p><p class="hl-ref">4. Paragraf (在这个基础上)</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">娱乐</span><span class="hl-pinyin">yúlè</span></div><p class="hl-mean">Eğlence, oyun (一些娱乐活动和球类运动)</p><p class="hl-ref">5. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">沾边</span><span class="hl-pinyin">zhānbiān</span></div><p class="hl-mean">Uzaktan da olsa ilgisi olmak (和手不沾边儿 = elle ilgisi yok gibi görünmek)</p><p class="hl-ref">6. Paragraf (不沾边儿)</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">手势</span><span class="hl-pinyin">shǒushì</span></div><p class="hl-mean">El işareti (挥一下手打个手势)</p><p class="hl-ref">6. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">也不尽然</span><span class="hl-pinyin">yě bù jìnrán</span></div><p class="hl-mean">Hiç de öyle değil, her zaman doğru değil (… demek ki her kurala uymaz)</p><p class="hl-ref">7, 8. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">莫名其妙</span><span class="hl-pinyin">mòmíngqímiào</span></div><p class="hl-mean">Anlam verememek, şaşırıp kalmak (连很多语言学家也感到莫名其妙)</p><p class="hl-ref">7. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">液体</span><span class="hl-pinyin">yètǐ</span></div><p class="hl-mean">Sıvı (买液体的东西时多用“打”)</p><p class="hl-ref">8. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">直接</span><span class="hl-pinyin">zhíjiē</span></div><p class="hl-mean">Doğrudan (和手的关系不太直接)</p><p class="hl-ref">9. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">毕竟</span><span class="hl-pinyin">bìjìng</span></div><p class="hl-mean">Sonuçta, ne de olsa (毕竟还要用手去“取”和“拿”)</p><p class="hl-ref">9. Paragraf</p></li>
+                </ul>
+                <div class="hl-foot"><a class="hl-goto" href="#m7" onclick="showModule(event, 'm7')">Metne git <span>&rarr;</span></a></div>
+            </section>
+            <section class="hl-card" id="hl-m10">
+                <header class="hl-head">
+                    <span class="hl-badge">M10</span>
+                    <div class="hl-titles">
+                        <h3 class="hl-zh">孤独的追花人</h3>
+                        <p class="hl-tr">Yalnız Çiçek Kovucusu</p>
+                    </div>
+                    <span class="hl-count">12 kelime</span>
+                </header>
+                <p class="hl-note">Metin İçi Paragraf Referansları + Hoca Notu</p>
+                <ul class="hl-list">
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">天然气</span><span class="hl-pinyin">tiānránqì</span></div><p class="hl-mean">Doğal gaz</p><p class="hl-ref">Hoca notu · 天然 ile karşılaştırma</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">天然</span><span class="hl-pinyin">tiānrán</span></div><p class="hl-mean">Doğal, kullandığımız doğa (metinde 大自然 = doğa)</p><p class="hl-ref">2. Paragraf (大自然) · Hoca notu</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">移动</span><span class="hl-pinyin">yídòng</span></div><p class="hl-mean">Hareket etmek, yer değiştirmek (朝着花开的方向移动 / 处在移动中)</p><p class="hl-ref">1, 3. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">蜂</span><span class="hl-pinyin">fēng</span></div><p class="hl-mean">Arı (蜜蜂 arı · 养蜂人 arıcı · 蜂箱 kovan)</p><p class="hl-ref">1–7. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">听起来</span><span class="hl-pinyin">tīngqǐlái</span></div><p class="hl-mean">Kulağa … gelmek, dinleyince … gibi görünmek (听起来确实很浪漫)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">广阔</span><span class="hl-pinyin">guǎngkuò</span></div><p class="hl-mean">Geniş, uçsuz bucaksız (广阔的大自然)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">收获</span><span class="hl-pinyin">shōuhuò</span></div><p class="hl-mean">Hasat, elde etmek / kazanmak (收获的是甜蜜)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">汗水和泪水</span><span class="hl-pinyin">hànshuǐ hé lèishuǐ</span></div><p class="hl-mean">Ter ve gözyaşı (çok çalışmanın zahmeti)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">采</span><span class="hl-pinyin">cǎi</span></div><p class="hl-mean">Toplamak, derlemek (采蜜 = bal toplamak)</p><p class="hl-ref">3, 4. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">赶</span><span class="hl-pinyin">gǎn</span></div><p class="hl-mean">Yetişmek, peşinden gitmek (赶花期 = çiçek mevsimini yakalamak; 赶到新的地方)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">逢</span><span class="hl-pinyin">féng</span></div><p class="hl-mean">Rastlamak, karşılaşmak (每逢 = … olduğu her seferinde)</p><p class="hl-ref">3, 4. Paragraflar (每逢)</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">取</span><span class="hl-pinyin">qǔ</span></div><p class="hl-mean">Almak, çıkarmak (取蜜 = balı kovandan almak / sağmak)</p><p class="hl-ref">4. Paragraf</p></li>
+                </ul>
+                <div class="hl-foot"><a class="hl-goto" href="#m10" onclick="showModule(event, 'm10')">Metne git <span>&rarr;</span></a></div>
+            </section>
+            <section class="hl-card" id="hl-m11">
+                <header class="hl-head">
+                    <span class="hl-badge">M11</span>
+                    <div class="hl-titles">
+                        <h3 class="hl-zh">旅行经历</h3>
+                        <p class="hl-tr">Seyahat Deneyimleri</p>
+                    </div>
+                    <span class="hl-count">23 kelime</span>
+                </header>
+                <p class="hl-note">Metin İçi Paragraf Referansları</p>
+                <ul class="hl-list">
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">行千里路胜读万卷书</span><span class="hl-pinyin">xíng qiān lǐ lù shèng dú wàn juàn shū</span></div><p class="hl-mean">“Bin li yol yürümek, on bin cilt kitap okumaktan üstündür” (yaşayarak öğrenmek kitaptan değerlidir)</p><p class="hl-ref">1. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">落后</span><span class="hl-pinyin">luòhòu</span></div><p class="hl-mean">Geri kalmış, geri (交通条件比较落后)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">呆</span><span class="hl-pinyin">dāi</span></div><p class="hl-mean">Kalmak, oturmak (呆在家里 = evde oturmak)</p><p class="hl-ref">1. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">的确</span><span class="hl-pinyin">díquè</span></div><p class="hl-mean">Gerçekten, hakikaten (旅行的确能让人增长知识)</p><p class="hl-ref">1. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">长途</span><span class="hl-pinyin">chángtú</span></div><p class="hl-mean">Uzun yol, uzun mesafe (长途旅行)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">如今</span><span class="hl-pinyin">rújīn</span></div><p class="hl-mean">Bugün, günümüzde</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">现代化</span><span class="hl-pinyin">xiàndàihuà</span></div><p class="hl-mean">Modernleşme, modern (现代化的交通工具)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">件</span><span class="hl-pinyin">jiàn</span></div><p class="hl-mean">İş / şey için kullanılan ölçü kelimesi (一件了不起的事情)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">普遍</span><span class="hl-pinyin">pǔbiàn</span></div><p class="hl-mean">Yaygın, herkes arasında sıradan (已经非常普遍)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">对于</span><span class="hl-pinyin">duìyú</span></div><p class="hl-mean">… için, …-e göre (对于不同的人)</p><p class="hl-ref">2. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">机关工作人员</span><span class="hl-pinyin">jīguān gōngzuò rényuán</span></div><p class="hl-mean">Kamu kurumu çalışanı, devlet memuru (徐先生)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">先后</span><span class="hl-pinyin">xiānhòu</span></div><p class="hl-mean">Sırayla, peş peşe; daha önce (先后去过… / 先后去过五六趟)</p><p class="hl-ref">3, 5. Paragraflar</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">朝鲜</span><span class="hl-pinyin">Cháoxiǎn</span></div><p class="hl-mean">Kuzey Kore</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">昆明</span><span class="hl-pinyin">Kūnmíng</span></div><p class="hl-mean">Kunming (Yunnan eyaletinin başkenti)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">强烈</span><span class="hl-pinyin">qiángliè</span></div><p class="hl-mean">Güçlü, keskin (两个城市强烈的对比)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">使</span><span class="hl-pinyin">shǐ</span></div><p class="hl-mean">…-e yol açmak, … yapmak (使我更加喜欢云南)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">迷人</span><span class="hl-pinyin">mírén</span></div><p class="hl-mean">Büyüleyici, çekici (迷人的少数民族文化)</p><p class="hl-ref">3. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">五一黄金周</span><span class="hl-pinyin">Wǔyī huángjīnzhōu</span></div><p class="hl-mean">1 Mayıs “altın haftası” (yoğun tatil ve seyahat dönemi)</p><p class="hl-ref">4. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">稍微胖点</span><span class="hl-pinyin">shāowēi pàng diǎn</span></div><p class="hl-mean">Biraz kilolu (稍微 = biraz; 胖点 = biraz şişman)</p><p class="hl-ref">5. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">小旗子</span><span class="hl-pinyin">xiǎo qízi</span></div><p class="hl-mean">Küçük bayrak (tur rehberinin bayrağı → paket tur)</p><p class="hl-ref">6. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">相似</span><span class="hl-pinyin">xiāngsì</span></div><p class="hl-mean">Benzer, birbirine benzeyen (旅行经历都很相似)</p><p class="hl-ref">6. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">天当房，地当床</span><span class="hl-pinyin">tiān dāng fáng, dì dāng chuáng</span></div><p class="hl-mean">“Gökyüzü ev, yer yatak” (otel bulunamayınca açık havada yatmak)</p><p class="hl-ref">6. Paragraf</p></li>
+                    <li class="hl-item"><div class="hl-item-top"><span class="hl-term">自助旅行</span><span class="hl-pinyin">zìzhù lǚxíng</span></div><p class="hl-mean">Kendi kendine / bağımsız seyahat (acente olmadan)</p><p class="hl-ref">6. Paragraf</p></li>
+                </ul>
+                <div class="hl-foot"><a class="hl-goto" href="#m11" onclick="showModule(event, 'm11')">Metne git <span>&rarr;</span></a></div>
+            </section>
         </div>
 
     
@@ -5216,7 +5336,7 @@ Güneyden kuzeye, dağda ya da su kenarında, yılın dört mevsimi; temiz hava,
 <div class="steps">
 <div class="step"><span class="n">1</span><div><b>Metni oku</b><small>Her metin Çince metin ve Türkçe çeviri olarak yan yana gelir. Üst çubuktaki <b>🌐</b> düğmesi Türkçeyi gizler.</small></div></div>
 <div class="step"><span class="n">2</span><div><b>Tüm metinler</b><small>“Tüm Metinler” bölümünde M1–M12 tek yerde; ölçü birimleri sarı, önemli kelimeler yeşil işaretlidir.</small></div></div>
-<div class="step"><span class="n">3</span><div><b>Önemli kısımlar</b><small>Hocanın üstünde durduğu 134 kelime ve kalıp, metin referanslarıyla birlikte listelenir.</small></div></div>
+<div class="step"><span class="n">3</span><div><b>Önemli kısımlar</b><small>Hocanın üstünde durduğu 185 kelime ve kalıp, metin referanslarıyla birlikte listelenir.</small></div></div>
 </div>
 
 <h3>Sınav pratiği</h3>
@@ -6417,43 +6537,103 @@ var FP_MODULE_TITLES = {
   M11: '旅行经历'
 };
 
-/* Eş Anlamlı Eşleştirme: Vize pratiğindeki gibi her metin için ayrı 10'arlık grup */
+/* Eş Anlamlı Eşleştirme: Hocanın Üstünde Durduğu Kısımlar (h:1) + metinden sınav olasılığı yüksek kelimeler; her metin 30 çift = 3 × 10'arlık set */
 var FP_MATCH_GROUPS = {
   M6: [
+    {l:'当今天的', r:'如今的', m:'günümüzün', h:1},
+    {l:'有一定的', r:'有些', m:'belirli bir ölçüde', h:1},
+    {l:'都', r:'全都', m:'hepsi, tümü', h:1},
+    {l:'自从', r:'从……以来', m:'…-den beri', h:1},
+    {l:'进入', r:'传入', m:'girmek, nüfuz etmek', h:1},
+    {l:'另外', r:'此外', m:'ayrıca', h:1},
+    {l:'比不上', r:'赶不上', m:'kıyaslanamaz, gerisinde kalır', h:1},
+    {l:'空间', r:'地方', m:'mekân, uzam', h:1},
+    {l:'观念', r:'看法', m:'kavram, görüş', h:1},
+    {l:'体会', r:'感受', m:'hissetmek, idrak etmek', h:1},
+    {l:'期望', r:'盼望', m:'ummak, beklemek', h:1},
+    {l:'天涯若比邻', r:'虽远如近邻', m:'uzakta olup komşu gibi', h:1},
+    {l:'同样', r:'一样', m:'aynı şekilde', h:1},
+    {l:'日常', r:'平常', m:'günlük, her günkü', h:1},
+    {l:'化', r:'变成', m:'-leşmek, -laşmak (son ek)', h:1},
+    {l:'拿……来说', r:'以……为例', m:'… ele alırsak', h:1},
+    {l:'麦当劳', r:'麦当劳快餐', m:'McDonald’s', h:1},
     {l:'途径', r:'渠道', m:'yol, vasıta'},
-    {l:'观念', r:'看法', m:'kavram, görüş'},
     {l:'毕竟', r:'终究', m:'sonuçta, nihayetinde'},
     {l:'陌生', r:'生疏', m:'yabancı, alışılmamış'},
-    {l:'淡薄', r:'淡漠', m:'ilgi azalmak, uzaklaşmak'},
+    {l:'淡薄', r:'淡漠', m:'ilgisi azalmak, uzaklaşmak'},
     {l:'延续', r:'持续', m:'devam etmek, sürmek'},
     {l:'奢侈', r:'浪费', m:'lüks, israf'},
     {l:'逐渐', r:'渐渐', m:'yavaş yavaş'},
     {l:'传授', r:'教导', m:'öğretmek, aktarmak'},
-    {l:'期望', r:'盼望', m:'ummak, beklemek'}
+    {l:'传媒', r:'媒体', m:'kitle iletişim araçları'},
+    {l:'巨变', r:'剧变', m:'büyük değişim'},
+    {l:'断裂', r:'中断', m:'kopma, kesinti'},
+    {l:'代替', r:'取代', m:'yerini almak'},
+    {l:'源头', r:'起源', m:'kaynak, başlangıç'},
   ],
   M7: [
-    {l:'本义', r:'原意', m:'asıl / ilk anlam'},
+    {l:'看似', r:'好像', m:'ilk bakışta … gibi görünmek', h:1},
+    {l:'含义', r:'意思', m:'anlam, mana', h:1},
+    {l:'难搞', r:'难懂', m:'anlaşılması zor', h:1},
+    {l:'属于', r:'隶属', m:'…e ait olmak', h:1},
+    {l:'难以掌握', r:'不易把握', m:'kavranması zor', h:1},
+    {l:'器具', r:'工具', m:'alet, gereç', h:1},
+    {l:'本义', r:'原意', m:'asıl / ilk anlam', h:1},
+    {l:'基础', r:'根基', m:'temel, esas', h:1},
+    {l:'娱乐', r:'消遣', m:'eğlence', h:1},
+    {l:'沾边', r:'挨边', m:'uzaktan da olsa ilgisi olmak', h:1},
+    {l:'手势', r:'动作', m:'el işareti', h:1},
+    {l:'也不尽然', r:'也不一定', m:'her zaman doğru değil', h:1},
+    {l:'莫名其妙', r:'迷惑不解', m:'anlam verememek, şaşkınlık', h:1},
+    {l:'液体', r:'流质', m:'sıvı', h:1},
+    {l:'直接', r:'直截', m:'doğrudan', h:1},
+    {l:'毕竟', r:'到底', m:'sonuçta, ne de olsa', h:1},
     {l:'变化多端', r:'千变万化', m:'çok değişken'},
-    {l:'毫无关联', r:'毫无关系', m:'hiç ilgisi yok'},
-    {l:'不尽然', r:'不一定', m:'her zaman doğru değil'},
     {l:'交往', r:'来往', m:'ilişki kurmak, görüşmek'},
-    {l:'纠纷', r:'争执', m:'anlaşmazlık, kavga'},
+    {l:'纠纷', r:'争执', m:'anlaşmazlık'},
     {l:'复杂', r:'繁琐', m:'karmaşık'},
     {l:'掌握', r:'把握', m:'kavramak, ustalaşmak'},
     {l:'恐怕', r:'也许', m:'belki, sanırım'},
-    {l:'莫名其妙', r:'迷惑不解', m:'anlam verememek, şaşkınlık'}
+    {l:'毫无关联', r:'毫无关系', m:'hiç ilgisi yok'},
+    {l:'撞击', r:'碰撞', m:'çarpmak, çarpışmak'},
+    {l:'织', r:'编', m:'örgü örmek'},
+    {l:'捆', r:'绑', m:'bağlamak'},
+    {l:'容器', r:'器皿', m:'kap, bicik'},
+    {l:'盛', r:'装', m:'doldurmak, koymak'},
+    {l:'习惯', r:'惯例', m:'alışkanlık, gelenek'},
+    {l:'短语', r:'词组', m:'ifade, söz öbeği'},
   ],
   M8: [
     {l:'舒服', r:'舒适', m:'rahat, konforlu'},
+    {l:'讲究', r:'考究', m:'özenli, titiz'},
+    {l:'干净', r:'整洁', m:'temiz'},
+    {l:'整齐', r:'齐整', m:'düzenli'},
     {l:'名贵', r:'珍贵', m:'değerli, nadir'},
-    {l:'费事', r:'麻烦', m:'zahmetli, güç'},
+    {l:'费事', r:'麻烦', m:'zahmetli'},
+    {l:'故意', r:'有意', m:'bilerek, kasten'},
+    {l:'保险箱', r:'保险柜', m:'kasa'},
+    {l:'收拾', r:'整理', m:'toplamak, düzenlemek'},
     {l:'淘气', r:'顽皮', m:'yaramaz, şımarık'},
     {l:'代替', r:'取代', m:'yerini almak'},
-    {l:'故意', r:'有意', m:'bilerek, kasten'},
-    {l:'收拾', r:'整理', m:'toplamak, düzenlemek'},
-    {l:'干净', r:'整洁', m:'temiz, düzenli'},
+    {l:'合适', r:'适宜', m:'uygun, yerinde'},
     {l:'打算', r:'计划', m:'planlamak, niyet etmek'},
-    {l:'合适', r:'适宜', m:'uygun, yerinde'}
+    {l:'固定', r:'稳定', m:'sabit'},
+    {l:'缺乏', r:'缺少', m:'eksik olmak'},
+    {l:'占', r:'占据', m:'kaplamak, yer tutmak'},
+    {l:'快乐', r:'欢乐', m:'neşeli, mutlu'},
+    {l:'健康', r:'健壮', m:'sağlıklı, dinç'},
+    {l:'开玩笑', r:'说笑', m:'şaka yapmak'},
+    {l:'吵架', r:'争执', m:'kavga etmek'},
+    {l:'家务', r:'家事', m:'ev işleri'},
+    {l:'打扫', r:'清扫', m:'temizlemek, süpürmek'},
+    {l:'照顾', r:'照料', m:'bakmak, ilgilenmek'},
+    {l:'喂', r:'饲养', m:'beslemek'},
+    {l:'寄', r:'邮寄', m:'postalamak'},
+    {l:'理想', r:'心愿', m:'ideal, arzu'},
+    {l:'客人', r:'来宾', m:'misafir'},
+    {l:'文具', r:'学习用品', m:'kırtasiye'},
+    {l:'鲜花', r:'花朵', m:'çiçek'},
+    {l:'院子', r:'庭院', m:'avlu, bahçe'},
   ],
   M9: [
     {l:'提醒', r:'提示', m:'hatırlatmak'},
@@ -6465,39 +6645,100 @@ var FP_MATCH_GROUPS = {
     {l:'大概', r:'大约', m:'yaklaşık, tahminen'},
     {l:'聊天儿', r:'闲聊', m:'sohbet etmek'},
     {l:'追赶', r:'追逐', m:'kovalamak'},
-    {l:'劝架', r:'调解', m:'araya girip barıştırmak'}
+    {l:'劝架', r:'调解', m:'araya girip barıştırmak'},
+    {l:'动静', r:'响动', m:'kıpırtı, ses'},
+    {l:'毫无', r:'全无', m:'hiçbir … yok'},
+    {l:'谈论', r:'交谈', m:'konuşmak, söyleşmek'},
+    {l:'困', r:'疲倦', m:'uykusuz / yorgun'},
+    {l:'劝', r:'劝说', m:'ikna etmeye çalışmak'},
+    {l:'吵嘴', r:'争吵', m:'ağız dalaşı'},
+    {l:'起火', r:'着火', m:'yangın çıkmak'},
+    {l:'加入', r:'参加', m:'katılmak'},
+    {l:'价钱', r:'价格', m:'fiyat'},
+    {l:'散会', r:'结束', m:'toplantı bitmek'},
+    {l:'谈得来', r:'合得来', m:'anlaşmak, iyi geçinmek'},
+    {l:'有趣', r:'有意思', m:'ilginç, eğlenceli'},
+    {l:'满头大汗', r:'汗流浃背', m:'ter içinde kalmak'},
+    {l:'目的地', r:'终点', m:'varış noktası'},
+    {l:'约会', r:'约定', m:'buluşma / sözleşme'},
+    {l:'一定', r:'必定', m:'mutlaka, kesinlikle'},
+    {l:'提', r:'拎', m:'elinde taşımak'},
+    {l:'木棒', r:'棍子', m:'sopa, değnek'},
+    {l:'熟人', r:'相识的人', m:'tanıdık'},
+    {l:'老兄', r:'老朋友', m:'kardeşim / dostum (hitap)'},
   ],
   M10: [
-    {l:'广阔', r:'辽阔', m:'geniş, uçsuz bucaksız'},
+    {l:'天然气', r:'燃气', m:'doğal gaz', h:1},
+    {l:'天然', r:'自然', m:'doğal, kullandığımız doğa', h:1},
+    {l:'移动', r:'迁移', m:'hareket etmek, yer değiştirmek', h:1},
+    {l:'蜂', r:'蜜蜂', m:'arı', h:1},
+    {l:'听起来', r:'听上去', m:'kulağa … gelmek', h:1},
+    {l:'广阔', r:'辽阔', m:'geniş, uçsuz bucaksız', h:1},
+    {l:'收获', r:'获得', m:'hasat, elde etmek', h:1},
+    {l:'汗水和泪水', r:'艰辛', m:'ter ve gözyaşı; zahmet', h:1},
+    {l:'采', r:'采集', m:'toplamak, derlemek', h:1},
+    {l:'赶', r:'追', m:'yetişmek, peşinden gitmek', h:1},
+    {l:'逢', r:'遇', m:'rastlamak (每逢 = her seferinde)', h:1},
+    {l:'取', r:'拿出', m:'almak, çıkarmak', h:1},
+    {l:'浪漫', r:'诗意', m:'romantik, şiirsel'},
+    {l:'甜蜜', r:'甜美', m:'tatlı, huzurlu'},
+    {l:'幸福', r:'美满', m:'mutlu, mesut'},
+    {l:'辛苦', r:'劳累', m:'zahmetli, yorucu'},
+    {l:'邻居', r:'街坊', m:'komşu'},
     {l:'细心', r:'仔细', m:'dikkatli, özenli'},
+    {l:'照顾', r:'照料', m:'bakmak, ilgilenmek'},
+    {l:'紧张', r:'慌张', m:'telaşlı, gergin'},
+    {l:'准备', r:'预备', m:'hazırlanmak'},
     {l:'临时', r:'暂时', m:'geçici'},
     {l:'迅速', r:'飞快', m:'çok hızlı'},
-    {l:'孤独', r:'寂寞', m:'yalnız, tenha'},
-    {l:'搬家', r:'迁移', m:'taşınmak, yer değiştirmek'},
-    {l:'照顾', r:'照料', m:'bakmak, ilgilenmek'},
-    {l:'观察', r:'察看', m:'gözlemlemek'},
+    {l:'牺牲', r:'放弃', m:'fedakârlık etmek'},
+    {l:'卫生', r:'清洁', m:'temizlik, hijyen'},
     {l:'特殊', r:'特别', m:'özel, sıra dışı'},
-    {l:'甜蜜', r:'甜美', m:'tatlı, huzurlu'}
+    {l:'冒着', r:'不顾', m:'riske atarak'},
+    {l:'进攻', r:'攻击', m:'saldırmak'},
+    {l:'观察', r:'察看', m:'gözlemlemek'},
+    {l:'麻烦', r:'困扰', m:'sorun, dert'},
   ],
   M11: [
-    {l:'落后', r:'不发达', m:'geri kalmış'},
-    {l:'普遍', r:'常见', m:'yaygın, sık görülen'},
-    {l:'风景', r:'景色', m:'manzara'},
-    {l:'克服', r:'战胜', m:'üstesinden gelmek'},
-    {l:'目标', r:'目的', m:'amaç, hedef'},
-    {l:'感受', r:'体会', m:'hissetmek, deneyimlemek'},
-    {l:'迷人', r:'诱人', m:'büyüleyici, çekici'},
+    {l:'行千里路胜读万卷书', r:'多行路胜死读书', m:'bin li yol okumaktan üstündür', h:1},
+    {l:'落后', r:'不发达', m:'geri kalmış', h:1},
+    {l:'呆', r:'待', m:'evde kalmak, oturmak', h:1},
+    {l:'的确', r:'确实', m:'gerçekten, hakikaten', h:1},
+    {l:'长途', r:'远途', m:'uzun yol', h:1},
+    {l:'如今', r:'现在', m:'bugün, günümüzde', h:1},
+    {l:'现代化', r:'现代', m:'modern, modernleşme', h:1},
+    {l:'件', r:'桩', m:'iş / olay ölçü kelimesi', h:1},
+    {l:'普遍', r:'常见', m:'yaygın, sık görülen', h:1},
+    {l:'对于', r:'对', m:'… için, …-e göre', h:1},
+    {l:'机关工作人员', r:'公务员', m:'devlet memuru', h:1},
+    {l:'先后', r:'陆续', m:'sırayla, peş peşe', h:1},
+    {l:'朝鲜', r:'北朝鲜', m:'Kuzey Kore', h:1},
+    {l:'昆明', r:'春城', m:'Kunming (Bahar Şehri)', h:1},
+    {l:'强烈', r:'鲜明', m:'güçlü, keskin (karşıtlık)', h:1},
+    {l:'使', r:'让', m:'…-e yol açmak', h:1},
+    {l:'迷人', r:'诱人', m:'büyüleyici, çekici', h:1},
+    {l:'五一黄金周', r:'五一长假', m:'1 Mayıs altın haftası', h:1},
+    {l:'稍微胖点', r:'有点儿胖', m:'biraz kilolu', h:1},
+    {l:'小旗子', r:'导游旗', m:'tur rehberinin küçük bayrağı', h:1},
+    {l:'相似', r:'雷同', m:'benzer, birbirine benzeyen', h:1},
+    {l:'天当房，地当床', r:'以天为房，以地为床', m:'gökyüzü ev, yer yatak', h:1},
+    {l:'自助旅行', r:'独立旅行', m:'bağımsız seyahat', h:1},
+    {l:'增长', r:'增加', m:'artmak, çoğalmak'},
+    {l:'费时费力', r:'费工夫', m:'zaman ve emek ister'},
+    {l:'家乡', r:'故乡', m:'memleket'},
+    {l:'羡慕', r:'艳羡', m:'gıpta etmek, imrenmek'},
     {l:'糟糕', r:'不妙', m:'kötü, tatsız'},
     {l:'休闲', r:'消遣', m:'boş zaman, eğlence'},
-    {l:'便宜', r:'廉价', m:'ucuz'}
+    {l:'感受', r:'体会', m:'hissetmek, deneyimlemek'},
   ]
 };
-/* Sağ sütun her turda farklı sırada (çapraz eşleştirme) */
+/* Her 10'luk set için çapraz sıralama (sabit noktasız permütasyonlar) */
 var FP_MATCH_ORDERS = [
-  [4,1,8,0,6,3,9,2,7,5],
-  [7,3,0,9,2,5,1,8,4,6],
-  [2,9,5,1,7,0,8,6,3,4]
+  [3,0,7,1,9,2,8,4,5,6],
+  [6,3,0,8,2,9,4,1,5,7],
+  [7,5,4,9,3,1,0,8,2,6]
 ];
+var FP_MATCH_SET_SIZE = 10;
 
 /* Kısa paragraflar: M6–M11'in tamamı için 6'lı soru havuzu (detay / kelime / kalıp / çıkarım / ana fikir) */
 var FP_SHORT_PASSAGES = [
@@ -6704,7 +6945,7 @@ var FP_HSK_SETS = [0,1].map(function(s){
 });
 
 /* ===== Durum ve render ===== */
-var fpState = { matchM:'M6', matchOrder:0, shortSet:0, shortM:null, shortQSet:0, fullM:'M6', fullSet:0, hskSet:0, ans:{} };
+var fpState = { matchM:'M6', matchSet:0, matchSeq:{}, shortSet:0, shortM:null, shortQSet:0, fullM:'M6', fullSet:0, hskSet:0, ans:{} };
 var fpSel = null;
 var FP_KEYS = { match:10, short:30, full:20, hsk:40 };
 
@@ -6752,10 +6993,30 @@ function fpSetBar(label, action){
   return '<div class="fp-setbar"><span class="fp-setinfo">' + label + '</span><button type="button" class="pr-btn" onclick="' + action + '">Yeni soru seti ↻</button></div>';
 }
 
-/* ----- Bölüm 1: Eş Anlamlı Eşleştirme (M6–M11 ayrı gruplar) ----- */
+/* ----- Bölüm 1: Eş Anlamlı Eşleştirme (M6–M11 · metin başına 3 × 10'luk set) ----- */
+function fpMatchSetCount(m){ return Math.ceil(FP_MATCH_GROUPS[m].length / FP_MATCH_SET_SIZE); }
+function fpMatchKey(m, set, i){ return 'match:' + m + ':s' + set + ':p' + i; }
+function fpMatchDoneList(m, set){
+  var seqKey = m + ':' + set, seq = fpState.matchSeq[seqKey];
+  if(!seq){
+    seq = [];
+    var all = FP_MATCH_GROUPS[m], start = set*FP_MATCH_SET_SIZE, end = Math.min(start+FP_MATCH_SET_SIZE, all.length);
+    for(var i = start; i < end; i++){ if(fpState.ans[fpMatchKey(m,set,i)] === 1) seq.push(i); }
+    fpState.matchSeq[seqKey] = seq;
+  }
+  return seq;
+}
 function fpSelectMatch(m){
-  fpState.matchM = m; fpState.matchOrder = 0; fpSel = null;
+  fpState.matchM = m; fpState.matchSet = 0; fpSel = null;
   fpRenderMatch(); fpUpdate();
+}
+function fpSelectMatchSet(s){
+  fpState.matchSet = s; fpSel = null;
+  fpRenderMatch(); fpUpdate();
+}
+function fpStepMatchSet(d){
+  var n = fpMatchSetCount(fpState.matchM);
+  fpSelectMatchSet((fpState.matchSet + d + n) % n);
 }
 function fpStepMatch(d){
   var i = FP_MODULES.indexOf(fpState.matchM);
@@ -6764,7 +7025,13 @@ function fpStepMatch(d){
 function fpRenderMatch(){
   var nav = document.getElementById('fp-match-nav');
   var box = document.getElementById('fp-match-body'); if(!box) return;
-  var m = fpState.matchM, pairs = FP_MATCH_GROUPS[m], order = FP_MATCH_ORDERS[fpState.matchOrder];
+  var m = fpState.matchM, all = FP_MATCH_GROUPS[m];
+  var nSets = fpMatchSetCount(m), set = Math.min(fpState.matchSet, nSets-1);
+  fpState.matchSet = set;
+  var start = set*FP_MATCH_SET_SIZE, end = Math.min(start+FP_MATCH_SET_SIZE, all.length);
+  var pairs = all.slice(start, end), order = FP_MATCH_ORDERS[set];
+  var doneSeq = fpMatchDoneList(m, set).filter(function(i){ return i>=start && i<end; });
+  var doneMap = {}; doneSeq.forEach(function(i){ doneMap[i] = 1; });
   if(nav){
     nav.innerHTML = '<div class="pr-groupnav"><div class="pr-groups" data-fp-match-nav>' +
       FP_MODULES.map(function(mod){
@@ -6772,18 +7039,36 @@ function fpRenderMatch(){
       }).join('') +
       '</div><div class="pr-groupstep"><button class="pr-step" type="button" onclick="fpStepMatch(-1)" aria-label="Önceki metin">←</button><span class="pr-group-title">' + m + ' · ' + fpEsc(FP_MODULE_TITLES[m]) + '</span><button class="pr-step" type="button" onclick="fpStepMatch(1)" aria-label="Sonraki metin">→</button></div></div>';
   }
-  var h = '<div class="fp-setbar"><span class="fp-setinfo">' + m + ' · ' + fpEsc(FP_MODULE_TITLES[m]) + ' · 10 eş anlamlı · sağ sütun sırası ' + (fpState.matchOrder+1) + ' / ' + FP_MATCH_ORDERS.length + '</span><button type="button" class="pr-btn" onclick="fpRotate(\'match\')">Yeni sıralama ↻</button></div>';
+  var h = '<div class="fp-setbar"><span class="fp-setinfo">' + m + ' · ' + fpEsc(FP_MODULE_TITLES[m]) + ' · 10 eş anlamlı · set ' + (set+1) + ' / ' + nSets + '</span>' +
+    '<div class="fp-set-chips">' +
+      Array.from({length:nSets}, function(_,s){
+        return '<button type="button" class="fp-set-chip' + (s===set?' is-active':'') + '" onclick="fpSelectMatchSet(' + s + ')">Set ' + (s+1) + '</button>';
+      }).join('') +
+      '<button class="pr-step" type="button" onclick="fpStepMatchSet(-1)" aria-label="Önceki set">←</button>' +
+      '<button class="pr-step" type="button" onclick="fpStepMatchSet(1)" aria-label="Sonraki set">→</button>' +
+    '</div></div>';
+  if(doneSeq.length){
+    h += '<div class="fp-matched"><p class="fp-matched-head">Tamamlanan çiftler · ' + doneSeq.length + ' / ' + pairs.length + '</p><div class="fp-matched-list">';
+    doneSeq.forEach(function(i){
+      var p = all[i];
+      h += '<div class="fp-matched-pair" data-term="p' + i + '"><span class="fp-pair-l">' + fpEsc(p.l) + '</span><span class="fp-pair-arrow">↔</span><span class="fp-pair-r">' + fpEsc(p.r) + '</span><span class="fp-pair-mean">' + fpEsc(p.m) + '</span></div>';
+    });
+    h += '</div></div>';
+  }
   h += '<div class="pr-match fp-match"><div class="pr-col"><p class="pr-col-label">Çince</p><div class="pr-col-list" data-side="l">';
-  pairs.forEach(function(p, i){
-    var key = 'match:' + m + ':p' + i, done = fpState.ans[key] === 1;
-    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="l" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.l) + '</button>';
+  pairs.forEach(function(p, idx){
+    var i = start + idx;
+    if(doneMap[i]) return;
+    h += '<button class="pr-term" data-side="l" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.l) + '</button>';
   });
   h += '</div></div><div class="pr-col"><p class="pr-col-label">Çince (eş anlamlı)</p><div class="pr-col-list" data-side="r">';
-  order.forEach(function(i){
-    var p = pairs[i], key = 'match:' + m + ':p' + i, done = fpState.ans[key] === 1;
-    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="r" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.r) + '</button>';
+  order.forEach(function(idx){
+    var i = start + idx;
+    if(doneMap[i]) return;
+    var p = all[i];
+    h += '<button class="pr-term" data-side="r" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.r) + '</button>';
   });
-  h += '</div></div></div><div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetSection(\'match\')">Bu metni sıfırla</button></div>';
+  h += '</div></div></div><div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetSection(\'match\')">Bu seti sıfırla</button></div>';
   box.innerHTML = h;
 }
 
@@ -6870,7 +7155,8 @@ function fpUpdate(){
   /* Her görünür set kendi puanını taşır; sınav modu 100 puan, tek metin çalışması 80 puan */
   var scores = { match:0, short:0, full:0, hsk:0 };
   var keys = { match:FP_KEYS.match, short:(fpState.shortM ? 10 : FP_KEYS.short), full:FP_KEYS.full, hsk:FP_KEYS.hsk };
-  document.querySelectorAll('#fp-match-body .pr-term.matched[data-side="l"]').forEach(function(){ scores.match += 1; });
+  var mPrefix = 'match:' + fpState.matchM + ':s' + fpState.matchSet + ':';
+  Object.keys(fpState.ans).forEach(function(k){ if(k.indexOf(mPrefix)===0 && fpState.ans[k]===1) scores.match += 1; });
   document.querySelectorAll('#finalPractice .pr-mcq.answered').forEach(function(q){
     if(q.getAttribute('data-fp-ok')==='1') scores[q.getAttribute('data-fp-sec')] += parseInt(q.getAttribute('data-pts')||'0',10);
   });
@@ -6895,8 +7181,7 @@ function fpUpdate(){
 }
 
 function fpRotate(sec){
-  if(sec==='match'){ fpState.matchOrder = (fpState.matchOrder+1) % FP_MATCH_ORDERS.length; fpRenderMatch(); }
-  else if(sec==='short'){
+  if(sec==='short'){
     if(!fpState.shortM) fpState.shortSet = (fpState.shortSet+1) % FP_SHORT_EXAM_COMBOS.length;
     else fpState.shortQSet = (fpState.shortQSet+1) % 3;
     fpRenderShort();
@@ -6910,9 +7195,9 @@ function fpSelectFull(m){
   fpState.fullM = m; fpState.fullSet = 0; fpRenderFull(); fpUpdate();
 }
 function fpResetSection(sec){
-  var prefix = sec==='match' ? ('match:' + fpState.matchM + ':') : (sec + ':');
+  var prefix = sec==='match' ? ('match:' + fpState.matchM + ':s' + fpState.matchSet + ':') : (sec + ':');
   Object.keys(fpState.ans).forEach(function(k){ if(k.indexOf(prefix)===0) delete fpState.ans[k]; });
-  if(sec==='match') fpRenderMatch();
+  if(sec==='match'){ delete fpState.matchSeq[fpState.matchM + ':' + fpState.matchSet]; fpRenderMatch(); }
   else if(sec==='short') fpRenderShort();
   else if(sec==='full') fpRenderFull();
   else if(sec==='hsk') fpRenderHsk();
@@ -6921,6 +7206,7 @@ function fpResetSection(sec){
 }
 function fpResetAll(){
   fpState.ans = {};
+  fpState.matchSeq = {};
   fpRenderAll();
   fpToast('Final pratiği sıfırlandı.', 'good');
 }
@@ -6945,11 +7231,14 @@ function fpResetAll(){
       }
       if(!fpSel || fpSel.closest('.fp-match')!==r){ fpToast('Önce sol sütundan bir kelime seçin.', 'info'); return; }
       var left = fpSel; fpSel = null; left.classList.remove('sel');
-      var key = 'match:' + fpState.matchM + ':' + id;
+      var key = fpMatchKey(fpState.matchM, fpState.matchSet, id.slice(1));
       if(fpState.ans[key]===1) return;
       if(left.getAttribute('data-term')===id){
         fpState.ans[key] = 1;
-        r.querySelectorAll('.pr-term[data-term="' + id + '"]').forEach(function(t){ t.classList.add('matched'); });
+        var seqKey = fpState.matchM + ':' + fpState.matchSet, idx = parseInt(id.slice(1), 10);
+        if(!fpState.matchSeq[seqKey]) fpState.matchSeq[seqKey] = [];
+        if(fpState.matchSeq[seqKey].indexOf(idx) === -1) fpState.matchSeq[seqKey].push(idx);
+        fpRenderMatch();
         fpUpdate();
       } else {
         left.classList.add('wrong'); term.classList.add('wrong');
