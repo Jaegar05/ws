@@ -844,6 +844,15 @@
         .fp-full-text { padding:14px 16px; border-radius:12px; background:rgba(255,255,255,.025); border:1px solid var(--border-color); margin-bottom:16px; }
         .fp-match .pr-term { cursor:pointer; }
         .fp-match .pr-term.wrong { border-color:#ef6f6c; background:rgba(239,111,108,.14); }
+        #finalPractice details.pr-sec > summary.pr-sec-head { cursor:pointer; list-style:none; scroll-margin-top:64px; }
+        #finalPractice details.pr-sec > summary.pr-sec-head::-webkit-details-marker { display:none; }
+        #finalPractice details.pr-sec > summary.pr-sec-head:hover { background:linear-gradient(90deg, rgba(79,209,197,.18), rgba(79,209,197,0) 72%); }
+        #finalPractice details.pr-sec > summary.pr-sec-head::after {
+            content:'▾'; flex:none; align-self:center; margin-left:4px;
+            color:var(--accent-color); font-size:.9rem; transition:transform .18s ease;
+        }
+        #finalPractice details.pr-sec:not([open]) > summary.pr-sec-head { border-bottom:none; }
+        #finalPractice details.pr-sec:not([open]) > summary.pr-sec-head::after { transform:rotate(-90deg); }
 
         /* ===== Sınav Pratiği ===== */
         .pr-hero {
@@ -4177,9 +4186,9 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
             <h2 class="module-title">Final Bilgileri / 期末考试信息</h2>
             <div class="info-hero">
                 <div>
-                    <p class="info-kicker">Final sınavı formatı · 30.12.2026 Çarşamba</p>
+                    <p class="info-kicker">Hocanın verdiği sınav formatı · 30.12.2026 Çarşamba</p>
                     <h3>4 bölüm, ~100 puan</h3>
-                    <p class="info-lead">Sorumlu metinler <strong>M6–M11</strong> (M12 dâhil değildir). <strong>Ölçü birimleri ve boşluk doldurma yoktur.</strong> Aşağıdaki her bölüm için bu sayfada interaktif <strong>Final Pratiği</strong> hazırlandı; puanlar bölüm bölüm hesaplanır.</p>
+                    <p class="info-lead">Sorumlu metinler <strong>M6–M11</strong> (M12 dâhil değildir). <strong>Ölçü birimleri ve boşluk doldurma yoktur.</strong> Aşağıdaki her bölüm için bu sayfada ayrı bir <strong>interaktif pratik</strong> var: eş anlamlı eşleştirme, kısa paragraflar, tam metin testi ve HSK 5–5.5 okuma. Puanlar bölüm bölüm hesaplanır; toplamda 100 puanlık deneme olur.</p>
                     <a class="info-cta" href="#finalPractice" onclick="showModule(event, 'finalPractice')">Final pratiğine başla <span>→</span></a>
                 </div>
                 <div class="info-stats">
@@ -4188,22 +4197,56 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
                     <div><b>M6–M11</b><span>metinler</span></div>
                 </div>
             </div>
-
-                        <div class="fp-overview" style="margin:16px 0 10px 0;">
-                <div class="fp-stat"><b>4</b><span>Bölüm</span></div>
-                <div class="fp-stat"><b>~100</b><span>Toplam puan</span></div>
-                <div class="fp-stat"><b>M6–M11</b><span>Sorumlu metinler</span></div>
-                <div class="fp-stat"><b>Yok</b><span>Ölçü birimi / boşluk doldurma</span></div>
+            <div class="info-grid">
+                <article class="info-item">
+                    <div class="info-item-top">
+                        <span class="info-num">01</span>
+                        <span class="info-pts">10 puan</span>
+                    </div>
+                    <h4>Eş Anlamlı Eşleştirme</h4>
+                    <p>İşlenen metinlerdeki eş anlamlı kelimeleri çapraz eşleştir. M6–M11 için her metnin ayrı 10 kelimelik grubu seçilir.</p>
+                    <div class="info-meta"><span>10 terim</span><span>6 metin grubu</span><span>Çince ↔ Çince</span></div>
+                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-match')">Bu bölümü çalış →</a>
+                </article>
+                <article class="info-item">
+                    <div class="info-item-top">
+                        <span class="info-num">02</span>
+                        <span class="info-pts">30 puan</span>
+                    </div>
+                    <h4>Kısa Paragraflar</h4>
+                    <p>6 işlenen metinden <strong>3'ü</strong> gelir (hangisi belli olmaz); her metinden <strong>2 soru</strong>, her soru <strong>5 puan</strong>. Tüm metinler için ayrıca tek metin çalışması yapılabilir.</p>
+                    <div class="info-meta"><span>6 metin havuzu</span><span>metin başına 2 soru</span><span>çok yönlü sorular</span></div>
+                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-short')">Bu bölümü çalış →</a>
+                </article>
+                <article class="info-item">
+                    <div class="info-item-top">
+                        <span class="info-num">03</span>
+                        <span class="info-pts">20 puan</span>
+                    </div>
+                    <h4>Tam Metin + Test</h4>
+                    <p>İşlenen 1 metnin neredeyse tamamı verilir; metinle ilgili çoktan seçmeli sorular sorulur. M6–M11 için ayrı ayrı hazırdır.</p>
+                    <div class="info-meta"><span>5 soru × 4 puan</span><span>6 metin</span><span>8'lik soru havuzu</span></div>
+                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-full')">Bu bölümü çalış →</a>
+                </article>
+                <article class="info-item">
+                    <div class="info-item-top">
+                        <span class="info-num">04</span>
+                        <span class="info-pts">40 puan</span>
+                    </div>
+                    <h4>HSK 5 – 5.5 Okuma</h4>
+                    <p>HSK 5 / 5.5 düzeyinde kelime ayırtımı, bağlaç, kısa okuma ve çıkarım soruları. İki ayrı 10'luk set hâlinde.</p>
+                    <div class="info-meta"><span>10 soru × 4 puan</span><span>20'lik havuz</span><span>HSK 5–5.5</span></div>
+                    <a class="info-link" href="#finalPractice" onclick="fpGo(event, 'fp-hsk')">Bu bölümü çalış →</a>
+                </article>
             </div>
-            <div class="info-grid" style="margin-bottom:10px;">
-                <div class="info-card"><h3><span class="ico">1</span> Eş Anlamlı Eşleştirme</h3><p><strong>~5–10 puan.</strong> İşlenen metinlerdeki eş anlamlı kelimeleri çapraz eşleştirirsiniz. İlk sınavdaki mantığa benzer.</p></div>
-                <div class="info-card"><h3><span class="ico">2</span> Kısa Paragraflar</h3><p><strong>~30 puan.</strong> İşlenen <strong>3 metin</strong>den (A/B gibi) kısa paragraflar gelir; her metinden <strong>2 soru</strong>, her soru <strong>5 puan</strong>.</p></div>
-                <div class="info-card"><h3><span class="ico">3</span> Tam Metin + Test</h3><p>İşlenen <strong>1 metnin neredeyse tamamı</strong> verilir; metinle ilgili çoktan seçmeli sorular sorulur (vize tarzına benzer).</p></div>
-                <div class="info-card"><h3><span class="ico">4</span> HSK 5–5.5 Okuma</h3><p>HSK 5 / 5.5 düzeyinde okuma parçası ve sorular. Bu pratikte HSK 5–5.5 düzeyinde daha zorlayıcı sorular kullanılır.</p></div>
-            </div>
-
-            <div class="fp-overview" style="margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(79,209,197,.06); border:1px solid rgba(79,209,197,.18); color:var(--text-secondary); font-size:.86rem; line-height:1.7;">
-                <strong style="color:var(--text-main);">Kapsam M6–M11:</strong> 从“古代”到“现代” · “打”来“打”去 · 我的理想家庭 · 马先生其人 · 孤独的追花人 · 旅行经历 (<strong>M12 finalde yok</strong>). Finalde <strong>ölçü birimleri</strong> ve <strong>boşluk doldurma</strong> yoktur; tam metin testinde sorular doğrudan metne dayanır. Her bölüm için aşağıda havuzlu, yenilenebilir <strong>Final Pratiği</strong> hazırdır.
+            <div class="info-tips">
+                <h4>Sınavdan önce 4 not</h4>
+                <ul>
+                    <li><strong>Kapsam M6–M11:</strong> 从“古代”到“现代” · “打”来“打”去 · 我的理想家庭 · 马先生其人 · 孤独的追花人 · 旅行经历 (<strong>M12 finalde yok</strong>).</li>
+                    <li>Finalde <strong>ölçü birimleri</strong> ve <strong>boşluk doldurma</strong> yoktur.</li>
+                    <li>Kısa paragraflar <strong>6 metnin 3'ünden</strong> gelir; hangi 3 metnin çıkacağı belli olmadığı için hepsini çalış. Cevap doğrudan paragrafın içindedir.</li>
+                    <li>Tam metin testinde sorular doğrudan metne dayanır; her metnin 8 soruluk havuzu vardır.</li>
+                </ul>
             </div>
         </div>
 
@@ -4214,7 +4257,7 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
                 <div>
                     <p class="pr-kicker">M6–M11 · 4 bölüm · ölçü birimi ve boşluk doldurma yok</p>
                     <h3>100 puanlık final denemesi</h3>
-                    <p class="pr-desc">Bölümler finaldeki sırayla: eş anlamlı eşleştirme, 3 kısa paragraf (metin başına 2 soru × 5 puan), M6–M11 için ayrı ayrı tam metin testi (5 soru × 4 puan) ve HSK 5–5.5 soruları (10 × 4 puan). Kısa paragraf metinleri sabittir; sorular ve eşleştirme setleri <b>Yeni soru seti</b> ile havuzdan yenilenir. Cevabı işaretlediğinde doğru/yanlış ve kısa açıklama görünür; puanlar sağdaki toplamda birleşir.</p>
+                    <p class="pr-desc">Bölümler finaldeki sırayla: eş anlamlı eşleştirme (M6–M11 ayrı gruplar), 6 metin havuzundan seçilen 3 kısa paragraf (metin başına 2 soru × 5 puan), M6–M11 için ayrı ayrı tam metin testi (5 soru × 4 puan) ve HSK 5–5.5 soruları (10 × 4 puan). Her ana başlık açılıp kapanır; eşleştirme için metin, kısa paragraflar için sınav modu veya tek metin seçilebilir. Cevabı işaretlediğinde doğru/yanlış ve kısa açıklama görünür; puanlar sağdaki toplamda birleşir.</p>
                     <button class="pr-reset-all" onclick="fpResetAll()">Final pratiğini sıfırla</button>
                 </div>
                 <div class="pr-total">
@@ -4233,41 +4276,43 @@ Bir gün aniden ağır bir hastalığa yakalandı; ailesine hemen Doğu Sokak’
             </div>
 
             <!-- BÖLÜM 1: EŞ ANLAMLI EŞLEŞTİRME -->
-            <section class="pr-sec" id="fp-match">
-                <header class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 önemli kelimeleri · çapraz eşleştirme · Çince ↔ Çince</p></div><span class="pr-sec-pts">10 puan</span></header>
+            <details class="pr-sec" id="fp-match" open>
+                <summary class="pr-sec-head"><span class="pr-sec-num">01</span><div><h3>Eş Anlamlı Kelime Eşleştirme</h3><p class="pr-sec-sub">M6–M11 için ayrı gruplar · çapraz eşleştirme · Çince ↔ Çince</p></div><span class="pr-sec-pts">10 puan</span></summary>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Kelimenin üzerine gelince metin ve Türkçe ipucu görünür. <b data-fp-score="match">0 / 10</b> puan.</p>
+                    <p class="pr-inst">Soldaki bir kelimeyi seç, sonra sağdaki <b>eş anlamlısını</b> tıkla. Vize pratiğindeki gibi <b>M6, M7, M8, M9, M10, M11</b> için ayrı ayrı 10 kelimelik grup seçilir. Kelimenin üzerine gelince metin ve Türkçe ipucu görünür. <b data-fp-score="match">0 / 10</b> puan.</p>
+                    <div id="fp-match-nav"></div>
                     <div id="fp-match-body"></div>
                 </div>
-            </section>
+            </details>
 
             <!-- BÖLÜM 2: KISA PARAGRAFLAR -->
-            <section class="pr-sec" id="fp-short">
-                <header class="pr-sec-head"><span class="pr-sec-num">02</span><div><h3>Kısa Paragraflar</h3><p class="pr-sec-sub">3 işlenen metin (A / B / C) · metin başına 2 soru × 5 puan · soru havuzu</p></div><span class="pr-sec-pts">30 puan</span></header>
+            <details class="pr-sec" id="fp-short" open>
+                <summary class="pr-sec-head"><span class="pr-sec-num">02</span><div><h3>Kısa Paragraflar</h3><p class="pr-sec-sub">M6–M11 tüm metinler · sınavda 6'dan 3'ü · metin başına 2 soru × 5 puan</p></div><span class="pr-sec-pts">30 puan</span></summary>
                 <div class="pr-sec-body">
-                    <p class="pr-inst">Kısa paragraflar sabittir; altındaki sorular her metin için 6'lı havuzdan 3 set hâlinde yenilenir. Cevap doğrudan paragrafın içindedir. <b data-fp-score="short">0 / 30</b> puan.</p>
+                    <p class="pr-inst">Sınavda işlenen <b>6 metinden 3'ü</b> gelir ve hangisinin geleceği belli olmaz; bu yüzden tüm metinler için ayrı kısa paragraf ve çeşitli soru tipleri (detay, kelime anlamı, kalıp, çıkarım, ana fikir) hazırlandı. <b>Sınav modu</b> her turda 3 metin seçer; tek bir metni çalışmak için M6–M11'den birini tıkla. <b data-fp-score="short">0 / 30</b> puan.</p>
+                    <div id="fp-short-nav"></div>
                     <div id="fp-short-body"></div>
                 </div>
-            </section>
+            </details>
 
             <!-- BÖLÜM 3: TAM METİN TESTİ (M6–M11 ayrı ayrı) -->
-            <section class="pr-sec" id="fp-full">
-                <header class="pr-sec-head"><span class="pr-sec-num">03</span><div><h3>Tam Metin Testi · M6–M11</h3><p class="pr-sec-sub">Her metin ayrı seçilir · neredeyse tam metin + 5 soru × 4 puan · 8'lik soru havuzu</p></div><span class="pr-sec-pts">20 puan</span></header>
+            <details class="pr-sec" id="fp-full" open>
+                <summary class="pr-sec-head"><span class="pr-sec-num">03</span><div><h3>Tam Metin Testi · M6–M11</h3><p class="pr-sec-sub">Her metin ayrı seçilir · neredeyse tam metin + 5 soru × 4 puan · 8'lik soru havuzu</p></div><span class="pr-sec-pts">20 puan</span></summary>
                 <div class="pr-sec-body">
                     <p class="pr-inst">Bir metin seç (M6–M11), neredeyse tamamını oku ve 5 soruyu cevapla. Her metnin 8 soruluk havuzu ve 2 farklı sorusu vardır; <b>Yeni soru seti</b> ile diğer sorulara geçebilirsin. <b data-fp-score="full">0 / 20</b> puan.</p>
                     <div class="fp-tabs" id="fp-full-tabs"></div>
                     <div id="fp-full-body" style="margin-top:14px;"></div>
                 </div>
-            </section>
+            </details>
 
             <!-- BÖLÜM 4: HSK 5–5.5 -->
-            <section class="pr-sec" id="fp-hsk">
-                <header class="pr-sec-head"><span class="pr-sec-num">04</span><div><h3>HSK 5 – 5.5 Bölümü</h3><p class="pr-sec-sub">Kelime ayırtımı, bağlaç, kısa okuma ve çıkarım · 10 soru × 4 puan · 20'lik havuz</p></div><span class="pr-sec-pts">40 puan</span></header>
+            <details class="pr-sec" id="fp-hsk" open>
+                <summary class="pr-sec-head"><span class="pr-sec-num">04</span><div><h3>HSK 5 – 5.5 Bölümü</h3><p class="pr-sec-sub">Kelime ayırtımı, bağlaç, kısa okuma ve çıkarım · 10 soru × 4 puan · 20'lik havuz</p></div><span class="pr-sec-pts">40 puan</span></summary>
                 <div class="pr-sec-body">
                     <p class="pr-inst">M6–M11 kelime ve kalıplarından HSK 5 / 5.5 düzeyinde daha zorlayıcı sorular; iki ayrı 10'luk set hâlinde. <b data-fp-score="hsk">0 / 40</b> puan.</p>
                     <div id="fp-hsk-body"></div>
                 </div>
-            </section>
+            </details>
         </div>
 
         <!-- MODULE 1 -->
@@ -6361,97 +6406,177 @@ if (e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFo
 
 </script>
 <script>
-/* ===== Final Pratiği (M6–M11, 4 bölüm · havuz + rotasyon) ===== */
-var FP_MATCH_PAIRS = [
-  {id:'p01', l:'途径', r:'渠道', m:'yol, vasıta', s:'M6'},
-  {id:'p02', l:'观念', r:'看法', m:'kavram, görüş', s:'M6'},
-  {id:'p03', l:'毕竟', r:'终究', m:'sonuçta, nihayetinde', s:'M6'},
-  {id:'p04', l:'陌生', r:'生疏', m:'yabancı, alışılmamış', s:'M6'},
-  {id:'p05', l:'淡薄', r:'淡漠', m:'ilgisi azalmak, uzaklaşmak', s:'M6'},
-  {id:'p06', l:'延续', r:'持续', m:'devam etmek, sürmek', s:'M6'},
-  {id:'p07', l:'奢侈', r:'浪费', m:'lüks, israf', s:'M6'},
-  {id:'p08', l:'逐渐', r:'渐渐', m:'yavaş yavaş', s:'M6'},
-  {id:'p09', l:'本义', r:'原意', m:'asıl / ilk anlam', s:'M7'},
-  {id:'p10', l:'变化多端', r:'千变万化', m:'çok değişken', s:'M7'},
-  {id:'p11', l:'毫无关联', r:'毫无关系', m:'hiç ilgisi yok', s:'M7'},
-  {id:'p12', l:'不尽然', r:'不一定', m:'her zaman doğru değil', s:'M7'},
-  {id:'p13', l:'交往', r:'来往', m:'ilişki kurmak, görüşmek', s:'M7'},
-  {id:'p14', l:'纠纷', r:'争执', m:'anlaşmazlık, kavga', s:'M7'},
-  {id:'p15', l:'舒服', r:'舒适', m:'rahat, konforlu', s:'M8'},
-  {id:'p16', l:'名贵', r:'珍贵', m:'değerli, nadir', s:'M8'},
-  {id:'p17', l:'费事', r:'麻烦', m:'zahmetli, güç', s:'M8'},
-  {id:'p18', l:'淘气', r:'顽皮', m:'yaramaz, şımarık', s:'M8'},
-  {id:'p19', l:'代替', r:'取代', m:'yerini almak', s:'M8'},
-  {id:'p20', l:'故意', r:'有意', m:'bilerek, kasten', s:'M8'},
-  {id:'p21', l:'提醒', r:'提示', m:'hatırlatmak', s:'M9'},
-  {id:'p22', l:'匆匆', r:'匆忙', m:'aceleyle', s:'M9'},
-  {id:'p23', l:'亲切', r:'和气', m:'samimi, nazik', s:'M9'},
-  {id:'p24', l:'细腻', r:'细致', m:'ince, ayrıntılı', s:'M9'},
-  {id:'p25', l:'随便', r:'任意', m:'keyfî, herhangi', s:'M9'},
-  {id:'p26', l:'广阔', r:'辽阔', m:'geniş, uçsuz bucaksız', s:'M10'},
-  {id:'p27', l:'细心', r:'仔细', m:'dikkatli, özenli', s:'M10'},
-  {id:'p28', l:'临时', r:'暂时', m:'geçici', s:'M10'},
-  {id:'p29', l:'迅速', r:'飞快', m:'çok hızlı', s:'M10'},
-  {id:'p30', l:'孤独', r:'寂寞', m:'yalnız, tenha', s:'M10'},
-  {id:'p31', l:'落后', r:'不发达', m:'geri kalmış', s:'M11'},
-  {id:'p32', l:'普遍', r:'常见', m:'yaygın, sık görülen', s:'M11'},
-  {id:'p33', l:'风景', r:'景色', m:'manzara', s:'M11'},
-  {id:'p34', l:'克服', r:'战胜', m:'üstesinden gelmek', s:'M11'},
-  {id:'p35', l:'目标', r:'目的', m:'amaç, hedef', s:'M11'},
-  {id:'p36', l:'感受', r:'体会', m:'hissetmek, deneyimlemek', s:'M11'}
-];
-var FP_MATCH_SETS = [
-  FP_MATCH_PAIRS.slice(0, 10),
-  FP_MATCH_PAIRS.slice(10, 20),
-  FP_MATCH_PAIRS.slice(20, 30),
-  FP_MATCH_PAIRS.slice(26, 36)
-];
-/* Sağ sütun her sette farklı sırada (çapraz eşleştirme) */
+/* ===== Final Pratiği (M6–M11, 4 bölüm · açılır başlıklar + havuz) ===== */
+var FP_MODULES = ['M6', 'M7', 'M8', 'M9', 'M10', 'M11'];
+var FP_MODULE_TITLES = {
+  M6: '从“古代”到“现代”',
+  M7: '“打”来“打”去',
+  M8: '我的理想家庭',
+  M9: '马先生其人',
+  M10: '孤独的追花人',
+  M11: '旅行经历'
+};
+
+/* Eş Anlamlı Eşleştirme: Vize pratiğindeki gibi her metin için ayrı 10'arlık grup */
+var FP_MATCH_GROUPS = {
+  M6: [
+    {l:'途径', r:'渠道', m:'yol, vasıta'},
+    {l:'观念', r:'看法', m:'kavram, görüş'},
+    {l:'毕竟', r:'终究', m:'sonuçta, nihayetinde'},
+    {l:'陌生', r:'生疏', m:'yabancı, alışılmamış'},
+    {l:'淡薄', r:'淡漠', m:'ilgi azalmak, uzaklaşmak'},
+    {l:'延续', r:'持续', m:'devam etmek, sürmek'},
+    {l:'奢侈', r:'浪费', m:'lüks, israf'},
+    {l:'逐渐', r:'渐渐', m:'yavaş yavaş'},
+    {l:'传授', r:'教导', m:'öğretmek, aktarmak'},
+    {l:'期望', r:'盼望', m:'ummak, beklemek'}
+  ],
+  M7: [
+    {l:'本义', r:'原意', m:'asıl / ilk anlam'},
+    {l:'变化多端', r:'千变万化', m:'çok değişken'},
+    {l:'毫无关联', r:'毫无关系', m:'hiç ilgisi yok'},
+    {l:'不尽然', r:'不一定', m:'her zaman doğru değil'},
+    {l:'交往', r:'来往', m:'ilişki kurmak, görüşmek'},
+    {l:'纠纷', r:'争执', m:'anlaşmazlık, kavga'},
+    {l:'复杂', r:'繁琐', m:'karmaşık'},
+    {l:'掌握', r:'把握', m:'kavramak, ustalaşmak'},
+    {l:'恐怕', r:'也许', m:'belki, sanırım'},
+    {l:'莫名其妙', r:'迷惑不解', m:'anlam verememek, şaşkınlık'}
+  ],
+  M8: [
+    {l:'舒服', r:'舒适', m:'rahat, konforlu'},
+    {l:'名贵', r:'珍贵', m:'değerli, nadir'},
+    {l:'费事', r:'麻烦', m:'zahmetli, güç'},
+    {l:'淘气', r:'顽皮', m:'yaramaz, şımarık'},
+    {l:'代替', r:'取代', m:'yerini almak'},
+    {l:'故意', r:'有意', m:'bilerek, kasten'},
+    {l:'收拾', r:'整理', m:'toplamak, düzenlemek'},
+    {l:'干净', r:'整洁', m:'temiz, düzenli'},
+    {l:'打算', r:'计划', m:'planlamak, niyet etmek'},
+    {l:'合适', r:'适宜', m:'uygun, yerinde'}
+  ],
+  M9: [
+    {l:'提醒', r:'提示', m:'hatırlatmak'},
+    {l:'匆匆', r:'匆忙', m:'aceleyle'},
+    {l:'亲切', r:'和气', m:'samimi, nazik'},
+    {l:'细腻', r:'细致', m:'ince, ayrıntılı'},
+    {l:'随便', r:'任意', m:'keyfî, herhangi'},
+    {l:'装饰品', r:'摆设', m:'süs eşyası'},
+    {l:'大概', r:'大约', m:'yaklaşık, tahminen'},
+    {l:'聊天儿', r:'闲聊', m:'sohbet etmek'},
+    {l:'追赶', r:'追逐', m:'kovalamak'},
+    {l:'劝架', r:'调解', m:'araya girip barıştırmak'}
+  ],
+  M10: [
+    {l:'广阔', r:'辽阔', m:'geniş, uçsuz bucaksız'},
+    {l:'细心', r:'仔细', m:'dikkatli, özenli'},
+    {l:'临时', r:'暂时', m:'geçici'},
+    {l:'迅速', r:'飞快', m:'çok hızlı'},
+    {l:'孤独', r:'寂寞', m:'yalnız, tenha'},
+    {l:'搬家', r:'迁移', m:'taşınmak, yer değiştirmek'},
+    {l:'照顾', r:'照料', m:'bakmak, ilgilenmek'},
+    {l:'观察', r:'察看', m:'gözlemlemek'},
+    {l:'特殊', r:'特别', m:'özel, sıra dışı'},
+    {l:'甜蜜', r:'甜美', m:'tatlı, huzurlu'}
+  ],
+  M11: [
+    {l:'落后', r:'不发达', m:'geri kalmış'},
+    {l:'普遍', r:'常见', m:'yaygın, sık görülen'},
+    {l:'风景', r:'景色', m:'manzara'},
+    {l:'克服', r:'战胜', m:'üstesinden gelmek'},
+    {l:'目标', r:'目的', m:'amaç, hedef'},
+    {l:'感受', r:'体会', m:'hissetmek, deneyimlemek'},
+    {l:'迷人', r:'诱人', m:'büyüleyici, çekici'},
+    {l:'糟糕', r:'不妙', m:'kötü, tatsız'},
+    {l:'休闲', r:'消遣', m:'boş zaman, eğlence'},
+    {l:'便宜', r:'廉价', m:'ucuz'}
+  ]
+};
+/* Sağ sütun her turda farklı sırada (çapraz eşleştirme) */
 var FP_MATCH_ORDERS = [
-  [5,2,8,0,6,3,9,1,7,4],
-  [3,9,1,7,4,0,8,2,6,5],
-  [8,4,0,6,2,9,5,1,7,3],
-  [6,1,9,3,7,0,4,8,2,5]
+  [4,1,8,0,6,3,9,2,7,5],
+  [7,3,0,9,2,5,1,8,4,6],
+  [2,9,5,1,7,0,8,6,3,4]
 ];
 
-/* Kısa paragraflar: metinler değişmez, soru havuzu döner */
+/* Kısa paragraflar: M6–M11'in tamamı için 6'lı soru havuzu (detay / kelime / kalıp / çıkarım / ana fikir) */
 var FP_SHORT_PASSAGES = [
   {
-    key:'A', label:'A · M6 从“古代”到“现代”',
-    text:'如果可以回到百年以前的中国，你就会看到，那个时候的中国和现在大不一样。人们读的书主要是儒家的经典，获得知识和消息的途径主要是刻印的书本、道听途说的见闻以及父老乡亲传授的经验；人们的社会生活主要是在大家族和家乡中进行。自从19世纪近代西方文明进入中国，现代的中国似乎与传统的中国有了“断裂”。今天，生活在现代中国的人既要了解现代中国，也应该了解传统的中国，因为现代中国毕竟是从古代中国延续下来的。',
+    key:'M6', label:'A · M6 从“古代”到“现代”',
+    text:'如果可以回到百年以前的中国，你就会看到，那个时候的中国和现在大不一样。人们读的书主要是儒家的经典，获得知识和消息的途径主要不是报纸、广播、电视这些现代传媒，而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验；人们的社会生活主要是在大家族和家乡中进行。自从19世纪近代西方文明进入中国，现代的中国似乎与传统的中国有了“断裂”。今天，生活在现代中国的人既要了解现代中国，也应该了解传统的中国，因为现代中国毕竟是从古代中国延续下来的。',
     qs:[
-      {q:'百年以前的中国，人们获得知识和消息的主要途径是什么？',o:['刻印的书本、见闻和长辈的经验','报纸、广播和电视','电子邮件和传真','休闲杂志和电脑书籍'],ok:0,tip:'“获得知识和消息的途径主要不是报纸、广播、电视……而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验”。'},
+      {q:'百年以前的中国，人们获得知识和消息的主要途径是什么？',o:['报纸、广播和电视','电子邮件和传真','刻印的书本、见闻和长辈的经验','休闲杂志和电脑书籍'],ok:2,tip:'“获得知识和消息的途径主要不是报纸、广播、电视……而是一些刻印的书本、道听途说的见闻以及由父老乡亲传授的经验”。'},
       {q:'作者为什么认为今天的人也应该了解传统的中国？',o:['因为现代中国是从古代中国延续下来的','因为古代中国比现代中国更富有','因为传统的生活完全没有变化','因为西方文明没有进入中国'],ok:0,tip:'“现代中国毕竟是从古代中国延续下来的，这就像一条河流，如果不了解它的源头，就很难确定它未来的流向。”'},
-      {q:'「道听途说的见闻」中的「道听途说」最接近哪个意思？',o:['亲眼看到的记录','从别人那里听来的、流传的消息','报纸上刊登的新闻','官方发布的通告'],ok:1,tip:'道听途说 = yolda duyup kulaktan kulağa aktarılan, doğruluğu kesin olmayan duyum.'},
+      {q:'「道听途说的见闻」中的「道听途说」最接近哪个意思？',o:['亲眼看到的记录','报纸上刊登的新闻','官方发布的通告','从别人那里听来的、流传的消息'],ok:3,tip:'道听途说 = yolda duyup kulaktan kulağa aktarılan, doğruluğu kesin olmayan duyum.'},
       {q:'文中说百年前人们读的书「主要是儒家的经典」，这说明当时：',o:['读书人只喜欢小说和诗歌','经典及与之相关的课本、范文是主要读物','电脑书籍已经很普及','报纸漫画是最常见的读物'],ok:1,tip:'“人们读的书不是休闲杂志、电脑书籍、报纸漫画，而是儒家的经典，以及和这些经典有关的儿童课本、考试范文”。'},
       {q:'「现代的中国似乎与传统的中国有了『断裂』」中「断裂」指：',o:['领土被分割','传统与现代之间出现明显的中断与巨变','河流改道','家庭关系完全消失'],ok:1,tip:'19世纪近代西方文明进入后，中国经历两千年来未有的巨变，故有「断裂」之感。'},
-      {q:'「今天人与人可能上下楼住得很近，但公寓式的住房却使人情越来越淡薄」中「淡薄」意为：',o:['味道变淡','关系、感情变得疏远','颜色变浅','身体变弱'],ok:1,tip:'淡薄 = (duygusal bağ, ilgi) zayıflamak, uzaklaşmak; M6 önemli kelimelerindendir.'}
+      {q:'「主要不是……而是……」这个句式在文中表示：',o:['前后两项都包括','先做前一项，再做后一项','前后形成转折让步','否定前一项，肯定后一项'],ok:3,tip:'不是 A 而是 B = 「A değil, B」；否定报纸、广播等现代传媒，肯定刻印书本与经验传承。'}
     ]
   },
   {
-    key:'B', label:'B · M9 马先生其人',
+    key:'M7', label:'B · M7 “打”来“打”去',
+    text:'“打”字是提手旁，它最初的含义是“用手或器具撞击物体”，语言学家把这种含义叫“本义”。跟这个本义有关的，有“打人”、“打架”。日常生活中有不少和手有关的动作，也可以用“打”：打毛衣是把毛线织成毛衣，打行李是用绳子把行李捆起来。可是，足球不能说“打足球”，只能说“踢足球”，因为这里的“打”有“玩儿”的意思，除非是用手玩儿，否则不能用“打”。另外，打酱油、打饭、打水都要事先准备好容器，到某处把东西盛回来。可见，“打”的构词能力极强，含义却十分复杂。',
+    qs:[
+      {q:'语言学家所说的「打」的「本义」是：',o:['用手或器具撞击物体','用绳子捆扎','到商店购买液体','人与人发生交涉'],ok:0,tip:'“『打』字是提手旁，它最初的含义是『用手或器具撞击物体』，语言学家把这种含义叫『本义』”。'},
+      {q:'「打毛衣」中的「打」意思是：',o:['敲打毛衣','把毛衣捆起来','把毛线织成毛衣','买一件毛衣'],ok:2,tip:'“并不是说跟毛衣过不去……而是要把毛线织成毛衣”。'},
+      {q:'为什么足球不能说「打足球」？',o:['因为足球没有球网','因为「打」表示用手玩儿，足球不是用手玩儿的','因为「打」只能用于球类','因为足球太重'],ok:1,tip:'“这里的『打』，有『玩儿』的意思，但除非是用手玩儿，否则就不能用『打』”。'},
+      {q:'「打酱油」「打饭」「打水」共同需要的条件是：',o:['一定要付钱','必须是液体','必须在超市买','事先准备好容器，到某处把东西盛回来'],ok:3,tip:'“你必须先准备好一个容器，然后到某处把它盛回来……不付钱都没有关系”（如打水）。'},
+      {q:'「打行李」的「打」与下面哪个词的意思最接近？',o:['打开','打人','打包','打车'],ok:2,tip:'“『打行李』的『打』……是『用绳子把行李捆起来』的意思”，与「打包」相关。'},
+      {q:'这段短文主要想说明：',o:['「打」字含义复杂，不能随便套用','「打」字只有五画，很容易学','汉语里所有动作都可以用「打」','「打」字的本义已经不用了'],ok:0,tip:'结尾点明：「打」的构词能力极强，含义十分复杂，不能按字面机械类推。'}
+    ]
+  },
+  {
+    key:'M8', label:'C · M8 我的理想家庭',
+    text:'我的理想家庭要有七间房子：一间客厅，只要几把坐起来舒服的椅子和一两张小桌子；一间书房，桌上的文具不讲究，可是都很好用；两间卧室，还有一间留给客人住，此外是厨房和卫生间。家里不要电话，不要收音机、录音机，也不要保险箱——这几样是故意不要的，有人白送我也不要。院子必须很大，种着花草——不要那些名贵的、种起来费事的，只要花多、爱长的就行。家里一妻一儿一女；女儿最好是十二三岁，老是十二三岁。丈夫管擦地板、收拾花草、喂鸟，妻子管做饭，女儿当帮手。孩子们不用上学，由父母教他们画画、唱歌、跳舞和写字。因为吃得简单干净，而且从早到晚不闲着，所以身体很健康，也不容易生气。',
+    qs:[
+      {q:'作者「故意不要」的东西是：',o:['鲜花、书桌和椅子','电话、收音机、录音机、保险箱','花猫、金鱼和鸟','小果树和花草'],ok:1,tip:'“家里不要电话，不要收音机、录音机，也不要保险箱……是故意不要的，有人白送我也不要。”'},
+      {q:'院子里种花草的标准是：',o:['名贵、难种才好','只能种果树','不要名贵费事的，只要花多、爱长就行','不许打太极拳'],ok:2,tip:'“不要那些名贵的、种起来费事的，只要花多、爱长的就行。”'},
+      {q:'按文中的分工，丈夫不必负责哪一项？',o:['擦地板和窗户','收拾花草、给鱼换水、喂鸟','出门寄信买书','做饭并让女儿当帮手'],ok:3,tip:'“妻子管做饭，女儿当帮手”；丈夫管清洁、花草、鱼鸟和寄信买书。'},
+      {q:'「女儿最好是十二三岁，老是十二三岁」表现了：',o:['作者幽默而不切实际的理想化想象','作者严格规定家庭年龄','女儿必须退学','十二三岁最能干家务'],ok:0,tip:'「老是十二三岁」显然不可能，体现老舍式的风趣与理想化。'},
+      {q:'文中对孩子们教育的安排是：',o:['送进学校按课程学习','不上学，由父母教画画、唱歌、跳舞和写字','只学做家务','请家庭教师专教数学'],ok:1,tip:'“孩子们不用上学，由父母教他们画画、唱歌、跳舞和写字。”'},
+      {q:'「吃得简单干净，而且从早到晚不闲着，所以身体很健康……不容易生气」说明作者认为：',o:['运动越多脾气越坏','有钱才能身体健康','不吵架就不会生病','简单、勤劳的生活带来健康与好心情'],ok:3,tip:'简单饮食 + 不停劳动 → 身体健康 → 心情好、不易生气。'}
+    ]
+  },
+  {
+    key:'M9', label:'D · M9 马先生其人',
     text:'马先生的表，我想大概是一个装饰品。不管约他开会还是吃饭，他都要迟到一个多钟头，他的表并不慢。照说他该三步当作两步赶到观音岩，可是如果你到三点的时候出去，就会看见马先生在门口与一位老太婆，或是两个小学生聊天儿呢！路上每遇到一位熟人，就要谈至少十分钟的话。如果遇上打架吵嘴的，他得过去劝；遇上某处起火，他得帮着去救；有人追赶小偷，他必然得加入，非捉到不可。所以，我们与友人定约会的时候，如果说随便什么时间都行，我们就说“马先生的时间吧”！',
     qs:[
-      {q:'马先生总是迟到，主要原因是：',o:['路上爱跟人聊天、劝架、救火、追小偷，忘了时间','他的表走得很慢','他根本不想去开会或吃饭','他住在很远的地方'],ok:0,tip:'“他的表并不慢”；路上遇到熟人就谈，遇上打架就劝、起火就救、追小偷也加入。'},
-      {q:'“马先生的时间”在文中的意思是：',o:['非常准确的时间','随便什么时间都行，不确定的时间','早上三点钟','晚上七点吃饭的时间'],ok:1,tip:'“如果说随便什么时间都行……我们就说『马先生的时间吧』！”'},
-      {q:'「马先生的表，我想大概是一个装饰品」这句话暗示：',o:['他的表只用来看时间，从不迟到','他并不按表上的时间安排行动','他的表经常坏掉','他喜欢收集漂亮的手表'],ok:1,tip:'表并不慢，但他总迟到一个多钟头——表对他只是「装饰品」，是作者的幽默说法。'},
+      {q:'马先生总是迟到，主要原因是：',o:['他的表走得很慢','他根本不想去开会或吃饭','路上爱跟人聊天、劝架、救火、追小偷，忘了时间','他住在很远的地方'],ok:2,tip:'“他的表并不慢”；路上遇到熟人就谈，遇上打架就劝、起火就救、追小偷也加入。'},
+      {q:'“马先生的时间”在文中的意思是：',o:['随便什么时间都行，不确定的时间','非常准确的时间','早上三点钟','晚上七点吃饭的时间'],ok:0,tip:'“如果说随便什么时间都行……我们就说『马先生的时间吧』！”'},
+      {q:'「马先生的表，我想大概是一个装饰品」这句话暗示：',o:['他的表只用来看时间，从不迟到','他的表经常坏掉','他喜欢收集漂亮的手表','他并不按表上的时间安排行动'],ok:3,tip:'表并不慢，但他总迟到一个多钟头——表对他只是「装饰品」，是作者的幽默说法。'},
       {q:'「照说他该三步当作两步赶到观音岩」中「三步当作两步」形容：',o:['走得非常慢','走得又快又急','边走边数步数','走路姿势很奇怪'],ok:1,tip:'三步并作两步 = hızlı hızlı, aceleyle yürümek.'},
-      {q:'「有人追赶小偷，他必然得加入，非捉到不可」中「非……不可」表示：',o:['不一定，看情况','一定要、必须','禁止这样做','刚刚发生'],ok:1,tip:'非 V 不可 = mutlaka ... yapmalı / ... olmadan olmaz.'},
+      {q:'「有人追赶小偷，他必然得加入，非捉到不可」中「非……不可」表示：',o:['不一定，看情况','禁止这样做','刚刚发生','一定要、必须'],ok:3,tip:'非 V 不可 = mutlaka ... yapmalı / ... olmadan olmaz.'},
       {q:'从这段文字可以看出马先生怎样的性格？',o:['冷漠、不爱管闲事','热心、爱与人交谈、做事投入而忘了时间','非常守时、讲究效率','脾气火爆、爱吵架'],ok:1,tip:'劝架、救火、追贼、与熟人长谈，都表现出他热心又随性的一面。'}
     ]
   },
   {
-    key:'C', label:'C · M10 孤独的追花人',
+    key:'M10', label:'E · M10 孤独的追花人',
     text:'养蜂人的生活听起来确实很浪漫，他们和蜜蜂交朋友，跟鲜花做邻居，生活在广阔的大自然中，收获的是甜蜜。可是，现实生活中的养蜂人并不总那么浪漫，他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水。为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。每逢搬家，他们先得把蜜蜂装进蜂箱，把蜂箱搬到有路的地方，再装上汽车或火车赶到新的地方。除了搬家，养蜂人最累的是取蜜；忙起来以后，常常为了取蜜而几天几夜睡不了觉。',
     qs:[
-      {q:'养蜂人为什么总是处在移动中？',o:['一个地区的花期大概只有二十来天，需要赶花期','他们不喜欢在一个地方长期生活','蜂箱太重，汽车拉不动','为了躲避熊'],ok:0,tip:'“为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。”'},
-      {q:'根据这段短文，养蜂人最累的事情是什么？',o:['跟鲜花做邻居','取蜜，忙起来几天几夜睡不了觉','给熊写信','在花园里打太极拳'],ok:1,tip:'“除了搬家，养蜂人最累的是取蜜……有时会为了取蜜而几天几夜睡不了觉。”'},
-      {q:'「赶花期」在文中的意思是：',o:['让花开得更早','赶上花开放的时间去放蜂采蜜','把花种在路边','不让花枯萎'],ok:1,tip:'赶 = 赶上（时机）；花期 = 花开放的一段时间。'},
-      {q:'搬家时，养蜂人把蜜蜂装进「蜂箱」的主要目的是：',o:['给蜜蜂做临时住所并方便运输','用来装蜂蜜出售','用来敲打驱赶熊','测量花的颜色'],ok:0,tip:'蜂箱既装蜜蜂、便于搬到车上，也是蜜蜂临时的「家」。'},
+      {q:'养蜂人为什么总是处在移动中？',o:['他们不喜欢在一个地方长期生活','一个地区的花期大概只有二十来天，需要赶花期','蜂箱太重，汽车拉不动','为了躲避熊'],ok:1,tip:'“为了让蜜蜂采蜜，养蜂人需要赶花期。一个地区的花期大概只有二十来天，因此他们的生活总是处在移动中。”'},
+      {q:'根据这段短文，养蜂人最累的事情是什么？',o:['跟鲜花做邻居','给熊写信','在花园里打太极拳','取蜜，忙起来几天几夜睡不了觉'],ok:3,tip:'“除了搬家，养蜂人最累的是取蜜……有时会为了取蜜而几天几夜睡不了觉。”'},
+      {q:'「赶花期」在文中的意思是：',o:['赶上花开放的时间去放蜂采蜜','让花开得更早','把花种在路边','不让花枯萎'],ok:0,tip:'赶 = 赶上（时机）；花期 = 花开放的一段时间。'},
+      {q:'搬家时，养蜂人把蜜蜂装进「蜂箱」的主要目的是：',o:['用来装蜂蜜出售','用来敲打驱赶熊','给蜜蜂做临时住所并方便运输','测量花的颜色'],ok:2,tip:'蜂箱既装蜜蜂、便于搬到车上，也是蜜蜂临时的「家」。'},
       {q:'「他们的生活既幸福也辛苦，有鲜花，更有汗水和泪水」这句话说明：',o:['养蜂人只觉得浪漫，从不觉得累','养蜂生活甜苦交织，现实比想象更辛苦','养蜂人从不采蜜','养蜂人讨厌大自然'],ok:1,tip:'「既……也……」「有……更有……」点出浪漫想象与辛苦现实的对比。'},
-      {q:'「蜂箱」要「搬到有路的地方」再装车，是因为：',o:['花开在有路的地方','养蜂停留的地方交通往往不发达，需要先运到车能到的地方','蜜蜂怕走小路','路边的花更多'],ok:1,tip:'M10 原文：停留的地方自然是在农村，而且交通往往最不发达。'}
+      {q:'「蜂箱」要「搬到有路的地方」再装车，是因为：',o:['花开在有路的地方','蜜蜂怕走小路','路边的花更多','养蜂停留的地方交通往往不发达，需要先运到车能到的地方'],ok:3,tip:'M10 原文：停留的地方自然是在农村，而且交通往往最不发达。'}
+    ]
+  },
+  {
+    key:'M11', label:'F · M11 旅行经历',
+    text:'现在，人们利用周末、假日时间外出旅行已经非常普遍，旅行变成了现代人生活的一部分。不过，对于不同的人，旅行的意义、方式和目的地往往不同，旅行的感受也不一样。徐先生最喜欢云南，因为从飞机上往下看，到处都是红色和绿色，跟他住的灰色城市形成强烈的对比，丽江迷人的少数民族文化也一直吸引着他。李先生五一黄金周去了周庄和苏杭，园林很漂亮，但到处都是游人，感觉比上班还累。兔子喜欢骑车逛北京的胡同，认为想要真正了解北京的文化、北京人，就要到胡同里走一走。阿静喜欢自助旅行，宁愿多走路、住便宜旅馆，也不愿跟着旅行社赶景点。',
+    qs:[
+      {q:'徐先生对云南印象最深，主要因为：',o:['云南离他住的城市最近','云南的旅馆最便宜','红绿两色与灰色城市的强烈对比，以及迷人的少数民族文化','他在云南工作了多年'],ok:2,tip:'“两个城市强烈的对比使我更加喜欢云南”“那里迷人的少数民族文化一直吸引着我”。'},
+      {q:'李先生「五一黄金周」的旅行感受是：',o:['到处都是游人，吃住玩都不好，比上班还累','园林很美，游人也不多','比在家读书听音乐更舒服','花很少的钱玩了很多地方'],ok:0,tip:'“除了人的头，别的好像什么也没看见……感觉比上班还累，还不如在家里看看书、听听音乐舒服”。'},
+      {q:'「黄金周」在文中的意思最接近：',o:['领取奖金的一周','五一、十一等放假集中的旅游高峰期','金色的秋天','一周工作时间'],ok:1,tip:'「五一黄金周」= 五一长假，出游人数极多。'},
+      {q:'兔子认为想真正了解北京的文化和北京人，应该：',o:['只去故宫','坐飞机俯瞰北京','看旅游节目','到胡同里走一走、转一转'],ok:3,tip:'“我觉得想要真正了解北京的文化、北京人，就要到胡同里走一走、转一转。”'},
+      {q:'阿静「宁愿多走路、住便宜旅馆，也不愿跟着旅行社赶景点」说明她更看重：',o:['自主与体验，而不是舒适和省事','旅行社的安排','住高级旅馆','一次看完所有名胜'],ok:0,tip:'「宁愿……也不愿……」体现价值取舍：自主体验优先。'},
+      {q:'文中四位旅行者的感受共同说明：',o:['旅行毫无意义','所有人都喜欢跟团旅行','旅行的意义、方式和感受因人而异','只有学生才喜欢骑车旅行'],ok:2,tip:'前文总说「对于不同的人，旅行的意义、方式和目的地往往不同，旅行的感受也不一样」，随后以四人为例。'}
     ]
   }
+];
+/* Sınavda 6 metinden 3'ü gelir; 6 set her metni 3 kez ve 3 farklı soru çiftiyle kapsar */
+var FP_SHORT_EXAM_COMBOS = [
+  [0,1,2], [3,4,5], [0,3,5], [1,2,4], [2,4,5], [0,1,3]
 ];
 
 /* Tam Metin Testi: her metin için neredeyse tam metin + 8'lik soru havuzu */
@@ -6553,17 +6678,17 @@ var FP_HSK_POOL = [
   {q:'别看他平时什么都不____，其实心里对这件事非常在意。',o:['计较','计算','比较','计较起来'],ok:0,tip:'「不计较」= takıntı yapmamak；后句「非常在意」构成反衬，选 计较。'},
   {q:'丽江迷人的少数民族文化一直____着他，所以一有时间他就再去一趟。',o:['吸引','羡慕','节省','抱怨'],ok:0,tip:'M11: 「一直吸引着我」；吸引 = ilgisini çekmek。'},
   {q:'____有了汽车、火车、飞机等现代化的交通工具，____一天就能行几千里路。',o:['因为……所以','虽然……但是','不但……而且','除非……否则'],ok:0,tip:'现代化交通工具是原因，一天行几千里是结果。'},
-  {q:'对过去的人来说，从北京到天津就算「出远门儿了」，这说明当时：',o:['交通与空间观念和今天大不相同','北京和天津实际距离特别远','人们不喜欢去天津','天津不属于中国'],ok:0,tip:'推论题：由「出远门」推知当时交通落后、活动范围小、远近观念不同。'},
-  {q:'____他再三解释，大家____没有完全相信他说的话。',o:['尽管……还是','因为……所以','只要……就','不但……而且'],ok:0,tip:'「再三解释」与「没有完全相信」是让步转折：尽管……还是……（HSK 5.5）。'},
-  {q:'你____先问清楚路线，____到了半路才发现坐反了方向。',o:['与其……不如','不是……而是','既……又','一边……一边'],ok:0,tip:'「与其 A 不如 B」= A yerine B daha iyidir；此处建议先问清楚。'},
-  {q:'这种语言习惯____连语言学家也觉得莫名其妙，____更不用说外国学习者了。',o:['……，何况……','……，因此……','……，于是……','……，只要……'],ok:0,tip:'「何况」表示递进补充，后一层比前一层更甚（HSK 5.5）。'},
   {q:'____他没提前打招呼，____大家都没料到他会突然来。',o:['由于……因此','虽然……但是','即使……也','不但……还'],ok:0,tip:'原因—结果：由于没提前打招呼，因此大家没料到。'},
   {q:'下面哪个词最适合填入：「他说话很____，从不绕弯子，大家反而觉得不好接受」？',o:['直截了当','拐弯抹角','含含糊糊','不紧不慢'],ok:0,tip:'「不绕弯子」= 直截了当（açık ve doğrudan）；与「反而不好接受」呼应。'},
   {q:'「他不是不懂这个道理，____是舍不得那点钱。」填入最恰当的是：',o:['而是','而且是','或者是','于是'],ok:0,tip:'不是……而是……：否定「不懂」，肯定「舍不得」。'},
   {q:'读下面的短句：「搬到新地方后，养蜂人得先把蜜蜂安排好，然后才考虑自己的住处。」这句话说明：',o:['蜜蜂的安置优先于自己的生活','养蜂人不打算睡觉','蜂箱比房子贵','蜜蜂会自己找住处'],ok:0,tip:'「先……然后才……」强调先后顺序与轻重：先安顿蜜蜂，再顾自己。'},
   {q:'读下面的短句：「有人刚买一条绳子，马先生马上拿过来练习跳绳——五十岁了啊！」破折号后的话主要表达：',o:['惊讶又风趣的调侃','严肃的批评','绳子太结实','他每天坚持锻炼'],ok:0,tip:'HSK 5.5 语气理解题：破折号补充带感叹的调侃语气。'},
   {q:'「参加自助旅行的人往往宁愿多走路、住便宜旅馆，也不愿跟着旅行社赶景点。」这句话最能说明：',o:['他们更看重自主与体验，而不是舒适和省事','他们完全没有钱','旅行社的服务很差','景点不值得一看'],ok:0,tip:'「宁愿……也不愿……」体现价值取舍：自主体验优先。'},
-  {q:'「过去人们以为『行千里路』是了不得的事，如今一天就能走几千里。」作者通过对比主要想说明：',o:['交通发展改变了人们对距离和旅行的观念','古人比今天的人更爱读书','现在的人不喜欢出门','旅行不再有任何意义'],ok:0,tip:'主旨推论：不只是速度变快，更是「空间远近、时间快慢的观念」随之改变。'}
+  {q:'「过去人们以为『行千里路』是了不得的事，如今一天就能走几千里。」作者通过对比主要想说明：',o:['交通发展改变了人们对距离和旅行的观念','古人比今天的人更爱读书','现在的人不喜欢出门','旅行不再有任何意义'],ok:0,tip:'主旨推论：不只是速度变快，更是「空间远近、时间快慢的观念」随之改变。'},
+  {q:'填入最恰当的关联词：「____蜜蜂每天飞出去采蜜十五次左右，____蜜多了养蜂人就得迅速取出来。」',o:['虽然……但是','因为……所以','不但……而且','即使……也'],ok:1,tip:'前句是原因（采蜜频繁），后句是结果（必须迅速取蜜）：因为……所以……。'},
+  {q:'「打电话」与「打毛衣」中的两个「打」：',o:['意思完全相同，都表示撞击','都与手有关，但具体含义不同','前者是本义，后者不是','都与购买有关'],ok:1,tip:'「打毛衣」= 织；「打电话」= 拨打；都与手有关但含义不同，体现「打」的多义性。'},
+  {q:'阿静说自己的目标是「花最少的钱玩最多、最好的地方」，这最能概括她的哪种旅行态度？',o:['追求经济又充实的自助体验','只关心住得舒服','完全不在意去哪儿','一定要跟旅行社走'],ok:0,tip:'「花最少……玩最多、最好」体现经济、自主、重视体验的自助旅行观。'},
+  {q:'「这种生活既幸福也辛苦，有鲜花，更有汗水和泪水。」句中「既……也……」连接的是：',o:['两个并列的时间','两个相反或并存的方面：甜蜜与辛苦','两个不同的地点','原因与结果'],ok:1,tip:'「既幸福也辛苦」并列两种并存的感受，后一分句用「有……更有……」进一步强调辛苦的一面。'}
 ];
 /* 2. sette seçenekleri bir kaydırarak çeşitlilik sağla */
 var FP_HSK_SETS = [0,1].map(function(s){
@@ -6579,7 +6704,7 @@ var FP_HSK_SETS = [0,1].map(function(s){
 });
 
 /* ===== Durum ve render ===== */
-var fpState = { matchSet:0, shortSet:0, fullM:'M6', fullSet:0, hskSet:0, ans:{} };
+var fpState = { matchM:'M6', matchOrder:0, shortSet:0, shortM:null, shortQSet:0, fullM:'M6', fullSet:0, hskSet:0, ans:{} };
 var fpSel = null;
 var FP_KEYS = { match:10, short:30, full:20, hsk:40 };
 
@@ -6599,7 +6724,12 @@ function fpGo(event, id){
   showModule(null, 'finalPractice');
   setTimeout(function(){
     var el = document.getElementById(id);
-    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('pr-flash'); setTimeout(function(){ el.classList.remove('pr-flash'); }, 1400); }
+    if(el){
+      if(el.tagName === 'DETAILS') el.open = true;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      el.classList.add('pr-flash');
+      setTimeout(function(){ el.classList.remove('pr-flash'); }, 1400);
+    }
   }, 60);
 }
 
@@ -6607,7 +6737,7 @@ function fpMcqHtml(key, qObj, num, pts, qText){
   var answered = fpState.ans[key], sec = key.split(':')[0];
   var letters = ['A','B','C','D'];
   var h = '<div class="pr-mcq' + (answered!==undefined ? ' answered' : '') + '" data-fp-sec="' + sec + '" data-fp-key="' + fpEsc(key) + '" data-pts="' + pts + '"' + (answered!==undefined ? ' data-fp-ok="' + (answered===qObj.ok?'1':'0') + '"' : '') + '>';
-  h += '<p class="pr-q-text"><span class="pr-q-no">' + num + '</span>' + fpEsc(qText || qObj.q) + '</p>';
+  h += '<p class="pr-q-text"><span class="pr-q-no">' + fpEsc(num) + '</span>' + fpEsc(qText || qObj.q) + '</p>';
   h += '<div class="pr-opts">';
   qObj.o.forEach(function(o, i){
     var cls = 'pr-opt';
@@ -6618,42 +6748,91 @@ function fpMcqHtml(key, qObj, num, pts, qText){
   h += '</div><div class="pr-feedback' + (answered!==undefined ? ' show' : '') + '"><p class="pr-verdict' + (answered!==undefined && answered!==qObj.ok ? ' miss' : '') + '">' + (answered!==undefined ? (answered===qObj.ok ? '✅ Doğru · +' + pts + ' puan' : '❌ Yanlış · doğru seçenek işaretlendi') : '') + '</p><p class="pr-tip">' + fpEsc(qObj.tip) + '</p></div></div>';
   return h;
 }
-function fpSetBar(sec, label, cur, total, action){
-  return '<div class="fp-setbar"><span class="fp-setinfo">' + label + '</span><button type="button" class="pr-btn" onclick="' + action + '">' + (sec==='full' ? 'Yeni soru seti ↻' : 'Yeni soru seti ↻') + '</button></div>';
+function fpSetBar(label, action){
+  return '<div class="fp-setbar"><span class="fp-setinfo">' + label + '</span><button type="button" class="pr-btn" onclick="' + action + '">Yeni soru seti ↻</button></div>';
 }
 
+/* ----- Bölüm 1: Eş Anlamlı Eşleştirme (M6–M11 ayrı gruplar) ----- */
+function fpSelectMatch(m){
+  fpState.matchM = m; fpState.matchOrder = 0; fpSel = null;
+  fpRenderMatch(); fpUpdate();
+}
+function fpStepMatch(d){
+  var i = FP_MODULES.indexOf(fpState.matchM);
+  fpSelectMatch(FP_MODULES[(i + d + FP_MODULES.length) % FP_MODULES.length]);
+}
 function fpRenderMatch(){
+  var nav = document.getElementById('fp-match-nav');
   var box = document.getElementById('fp-match-body'); if(!box) return;
-  var set = fpState.matchSet, pairs = FP_MATCH_SETS[set], order = FP_MATCH_ORDERS[set];
-  var h = '<div class="fp-setbar"><span class="fp-setinfo">Set ' + (set+1) + ' / ' + FP_MATCH_SETS.length + ' · M6–M11 önemli kelimeler</span><button type="button" class="pr-btn" onclick="fpRotate(\'match\')">Yeni eşleştirme seti ↻</button></div>';
+  var m = fpState.matchM, pairs = FP_MATCH_GROUPS[m], order = FP_MATCH_ORDERS[fpState.matchOrder];
+  if(nav){
+    nav.innerHTML = '<div class="pr-groupnav"><div class="pr-groups" data-fp-match-nav>' +
+      FP_MODULES.map(function(mod){
+        return '<button type="button" class="pr-group-chip' + (mod===m?' is-active':'') + '" data-fp-m="' + mod + '" onclick="fpSelectMatch(\'' + mod + '\')"><b>' + mod + '</b><span>' + fpEsc(FP_MODULE_TITLES[mod]) + '</span></button>';
+      }).join('') +
+      '</div><div class="pr-groupstep"><button class="pr-step" type="button" onclick="fpStepMatch(-1)" aria-label="Önceki metin">←</button><span class="pr-group-title">' + m + ' · ' + fpEsc(FP_MODULE_TITLES[m]) + '</span><button class="pr-step" type="button" onclick="fpStepMatch(1)" aria-label="Sonraki metin">→</button></div></div>';
+  }
+  var h = '<div class="fp-setbar"><span class="fp-setinfo">' + m + ' · ' + fpEsc(FP_MODULE_TITLES[m]) + ' · 10 eş anlamlı · sağ sütun sırası ' + (fpState.matchOrder+1) + ' / ' + FP_MATCH_ORDERS.length + '</span><button type="button" class="pr-btn" onclick="fpRotate(\'match\')">Yeni sıralama ↻</button></div>';
   h += '<div class="pr-match fp-match"><div class="pr-col"><p class="pr-col-label">Çince</p><div class="pr-col-list" data-side="l">';
   pairs.forEach(function(p, i){
-    var key = 'match:' + set + ':' + p.id, done = fpState.ans[key] === 1;
-    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="l" data-term="' + p.id + '" title="' + fpEsc(p.s + ' · ' + p.m) + '">' + fpEsc(p.l) + '</button>';
+    var key = 'match:' + m + ':p' + i, done = fpState.ans[key] === 1;
+    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="l" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.l) + '</button>';
   });
   h += '</div></div><div class="pr-col"><p class="pr-col-label">Çince (eş anlamlı)</p><div class="pr-col-list" data-side="r">';
-  order.forEach(function(idx){
-    var p = pairs[idx], key = 'match:' + set + ':' + p.id, done = fpState.ans[key] === 1;
-    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="r" data-term="' + p.id + '" title="' + fpEsc(p.s + ' · ' + p.m) + '">' + fpEsc(p.r) + '</button>';
+  order.forEach(function(i){
+    var p = pairs[i], key = 'match:' + m + ':p' + i, done = fpState.ans[key] === 1;
+    h += '<button class="pr-term' + (done?' matched':'') + '" data-side="r" data-term="p' + i + '" title="' + fpEsc(m + ' · ' + p.m) + '">' + fpEsc(p.r) + '</button>';
   });
-  h += '</div></div></div><div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetSection(\'match\')">Bu bölümü sıfırla</button></div>';
+  h += '</div></div></div><div style="margin-top:12px;"><button class="pr-btn" onclick="fpResetSection(\'match\')">Bu metni sıfırla</button></div>';
   box.innerHTML = h;
 }
+
+/* ----- Bölüm 2: Kısa Paragraflar (6 metin havuzu, sınavda 3'ü) ----- */
+function fpSelectShort(m){
+  fpState.shortM = m; fpState.shortQSet = 0;
+  fpRenderShort(); fpUpdate();
+}
+function fpStepShort(d){
+  if(!fpState.shortM) fpState.shortSet = (fpState.shortSet + d + FP_SHORT_EXAM_COMBOS.length) % FP_SHORT_EXAM_COMBOS.length;
+  else fpState.shortQSet = (fpState.shortQSet + d + 3) % 3;
+  fpRenderShort(); fpUpdate();
+}
 function fpRenderShort(){
+  var nav = document.getElementById('fp-short-nav');
   var box = document.getElementById('fp-short-body'); if(!box) return;
-  var set = fpState.shortSet;
-  var h = fpSetBar('short', 'Soru seti ' + (set+1) + ' / 3 · metinler sabit, sorular havuzdan değişir', 0, 0, "fpRotate('short')");
-  FP_SHORT_PASSAGES.forEach(function(p){
+  var exam = !fpState.shortM;
+  if(nav){
+    nav.innerHTML = '<div class="pr-groupnav"><div class="pr-groups" data-fp-short-nav>' +
+      '<button type="button" class="pr-group-chip' + (exam?' is-active':'') + '" data-fp-short="exam" onclick="fpSelectShort(null)"><b>🎯</b><span>Sınav modu · 3 metin</span></button>' +
+      FP_MODULES.map(function(mod){
+        return '<button type="button" class="pr-group-chip' + (mod===fpState.shortM?' is-active':'') + '" data-fp-short="' + mod + '" onclick="fpSelectShort(\'' + mod + '\')"><b>' + mod + '</b><span>' + fpEsc(FP_MODULE_TITLES[mod]) + '</span></button>';
+      }).join('') +
+      '</div><div class="pr-groupstep"><button class="pr-step" type="button" onclick="fpStepShort(-1)" aria-label="Önceki set">←</button><span class="pr-group-title">' +
+      (exam ? 'Sınav seti ' + (fpState.shortSet+1) + ' / ' + FP_SHORT_EXAM_COMBOS.length : fpState.shortM + ' · soru seti ' + (fpState.shortQSet+1) + ' / 3') +
+      '</span><button class="pr-step" type="button" onclick="fpStepShort(1)" aria-label="Sonraki set">→</button></div></div>';
+  }
+  var qPair = exam ? (fpState.shortSet % 3) : fpState.shortQSet;
+  var items = exam
+    ? FP_SHORT_EXAM_COMBOS[fpState.shortSet].map(function(idx){ return FP_SHORT_PASSAGES[idx]; })
+    : FP_SHORT_PASSAGES.filter(function(p){ return p.key === fpState.shortM; });
+  var h = fpSetBar(
+    exam ? 'Sınav seti ' + (fpState.shortSet+1) + ' / ' + FP_SHORT_EXAM_COMBOS.length + ' · 6 metinden 3 tanesi seçildi · her metinden 2 soru × 5 puan'
+         : fpState.shortM + ' · ' + fpEsc(FP_MODULE_TITLES[fpState.shortM]) + ' · tek metin çalışması · 2 soru × 5 puan',
+    "fpRotate('short')"
+  );
+  items.forEach(function(p){
     h += '<article class="pr-passage"><p class="pr-passage-label">' + fpEsc(p.label) + '</p><p class="pr-passage-text">' + fpEsc(p.text) + '</p>';
-    p.qs.slice(set*2, set*2+2).forEach(function(q, i){
-      var key = 'short:' + p.key + ':' + set + ':' + i;
-      h += fpMcqHtml(key, q, p.key + (set*2+i+1), 5);
+    [qPair*2, qPair*2+1].forEach(function(qIdx, i){
+      var key = 'short:' + p.key + ':' + qIdx;
+      h += fpMcqHtml(key, p.qs[qIdx], p.key + '-' + (qIdx+1), 5);
     });
     h += '</article>';
   });
   h += '<div style="margin-top:14px;"><button class="pr-btn" onclick="fpResetSection(\'short\')">Bu bölümü sıfırla</button></div>';
   box.innerHTML = h;
 }
+
+/* ----- Bölüm 3: Tam Metin Testi (M6–M11 ayrı ayrı) ----- */
 function fpRenderFull(){
   var tabs = document.getElementById('fp-full-tabs');
   var box = document.getElementById('fp-full-body'); if(!box) return;
@@ -6665,7 +6844,7 @@ function fpRenderFull(){
   var cur = FP_FULL_TEXTS.filter(function(t){ return t.m===fpState.fullM; })[0] || FP_FULL_TEXTS[0];
   var set = fpState.fullSet;
   var qs = set===0 ? cur.qs.slice(0,5) : cur.qs.slice(3,8);
-  var h = fpSetBar('full', cur.m + ' · ' + fpEsc(cur.title) + ' · soru seti ' + (set+1) + ' / 2', 0, 0, "fpRotate('full')");
+  var h = fpSetBar(cur.m + ' · ' + fpEsc(cur.title) + ' · soru seti ' + (set+1) + ' / 2', "fpRotate('full')");
   h += '<p class="pr-passage-text fp-full-text">' + fpEsc(cur.text) + '</p>';
   qs.forEach(function(q, i){
     var key = 'full:' + cur.m + ':' + set + ':' + i;
@@ -6677,7 +6856,7 @@ function fpRenderFull(){
 function fpRenderHsk(){
   var box = document.getElementById('fp-hsk-body'); if(!box) return;
   var set = fpState.hskSet;
-  var h = fpSetBar('hsk', 'HSK 5–5.5 · soru seti ' + (set+1) + ' / 2 · kelime, bağlaç ve çıkarım', 0, 0, "fpRotate('hsk')");
+  var h = fpSetBar('HSK 5–5.5 · soru seti ' + (set+1) + ' / 2 · kelime, bağlaç ve çıkarım', "fpRotate('hsk')");
   FP_HSK_SETS[set].forEach(function(q, i){
     var key = 'hsk:' + set + ':' + i;
     h += fpMcqHtml(key, q, (set*10+i+1), 4);
@@ -6688,34 +6867,40 @@ function fpRenderHsk(){
 function fpRenderAll(){ fpRenderMatch(); fpRenderShort(); fpRenderFull(); fpRenderHsk(); fpUpdate(); }
 
 function fpUpdate(){
-  /* Sadece görünür setler puanlanır (her set ayrı bir 100 puanlık denemedir) */
+  /* Her görünür set kendi puanını taşır; sınav modu 100 puan, tek metin çalışması 80 puan */
   var scores = { match:0, short:0, full:0, hsk:0 };
-  document.querySelectorAll('#fp-match .pr-term.matched[data-side="l"]').forEach(function(){ scores.match += 1; });
+  var keys = { match:FP_KEYS.match, short:(fpState.shortM ? 10 : FP_KEYS.short), full:FP_KEYS.full, hsk:FP_KEYS.hsk };
+  document.querySelectorAll('#fp-match-body .pr-term.matched[data-side="l"]').forEach(function(){ scores.match += 1; });
   document.querySelectorAll('#finalPractice .pr-mcq.answered').forEach(function(q){
     if(q.getAttribute('data-fp-ok')==='1') scores[q.getAttribute('data-fp-sec')] += parseInt(q.getAttribute('data-pts')||'0',10);
   });
-  var total = 0;
+  var total = 0, maxTotal = 0;
   Object.keys(scores).forEach(function(k){
-    total += scores[k];
-    document.querySelectorAll('[data-fp-score="' + k + '"]').forEach(function(el){ el.textContent = scores[k] + ' / ' + FP_KEYS[k]; });
+    total += scores[k]; maxTotal += keys[k];
+    document.querySelectorAll('[data-fp-score="' + k + '"]').forEach(function(el){ el.textContent = scores[k] + ' / ' + keys[k]; });
     document.querySelectorAll('[data-fp-jump="' + k + '"]').forEach(function(el){ el.textContent = scores[k] + 'p'; });
     var sec = document.getElementById('fp-' + k);
-    if(sec) sec.classList.toggle('is-done', scores[k] >= FP_KEYS[k]);
+    if(sec) sec.classList.toggle('is-done', scores[k] >= keys[k]);
   });
   var totalEl = document.getElementById('fpTotalScore'); if(totalEl) totalEl.textContent = String(total);
-  var bar = document.getElementById('fpTotalBar'); if(bar) bar.style.width = Math.min(100, total) + '%';
+  var maxEl = document.querySelector('#finalPractice .pr-total-max'); if(maxEl) maxEl.textContent = '/ ' + maxTotal;
+  var bar = document.getElementById('fpTotalBar'); if(bar) bar.style.width = Math.min(100, Math.round(total / maxTotal * 100)) + '%';
   var note = document.getElementById('fpTotalNote');
   if(note){
     if(!total) note.textContent = 'Henüz başlamadın.';
-    else if(total >= 100) note.textContent = 'Final denemesi tamamlandı · 100 / 100 puan!';
-    else note.textContent = total + ' / 100 puan · kalan bölümleri tamamla.';
+    else if(total >= maxTotal) note.textContent = 'Deneme tamamlandı · ' + total + ' / ' + maxTotal + ' puan!';
+    else note.textContent = total + ' / ' + maxTotal + ' puan · kalan soruları tamamla.';
   }
-  var box = document.querySelector('#finalPractice .pr-total'); if(box) box.classList.toggle('is-done', total >= 100);
+  var box = document.querySelector('#finalPractice .pr-total'); if(box) box.classList.toggle('is-done', total >= maxTotal);
 }
 
 function fpRotate(sec){
-  if(sec==='match'){ fpState.matchSet = (fpState.matchSet+1) % FP_MATCH_SETS.length; fpRenderMatch(); }
-  else if(sec==='short'){ fpState.shortSet = (fpState.shortSet+1) % 3; fpRenderShort(); }
+  if(sec==='match'){ fpState.matchOrder = (fpState.matchOrder+1) % FP_MATCH_ORDERS.length; fpRenderMatch(); }
+  else if(sec==='short'){
+    if(!fpState.shortM) fpState.shortSet = (fpState.shortSet+1) % FP_SHORT_EXAM_COMBOS.length;
+    else fpState.shortQSet = (fpState.shortQSet+1) % 3;
+    fpRenderShort();
+  }
   else if(sec==='full'){ fpState.fullSet = (fpState.fullSet+1) % 2; fpRenderFull(); }
   else if(sec==='hsk'){ fpState.hskSet = (fpState.hskSet+1) % FP_HSK_SETS.length; fpRenderHsk(); }
   fpUpdate();
@@ -6725,7 +6910,8 @@ function fpSelectFull(m){
   fpState.fullM = m; fpState.fullSet = 0; fpRenderFull(); fpUpdate();
 }
 function fpResetSection(sec){
-  Object.keys(fpState.ans).forEach(function(k){ if(k.indexOf(sec+':')===0) delete fpState.ans[k]; });
+  var prefix = sec==='match' ? ('match:' + fpState.matchM + ':') : (sec + ':');
+  Object.keys(fpState.ans).forEach(function(k){ if(k.indexOf(prefix)===0) delete fpState.ans[k]; });
   if(sec==='match') fpRenderMatch();
   else if(sec==='short') fpRenderShort();
   else if(sec==='full') fpRenderFull();
@@ -6745,6 +6931,10 @@ function fpResetAll(){
     e.stopPropagation();
     var tab = e.target.closest('.fp-tab');
     if(tab){ fpSelectFull(tab.getAttribute('data-m')); return; }
+    var mChip = e.target.closest('[data-fp-m]');
+    if(mChip){ fpSelectMatch(mChip.getAttribute('data-fp-m')); return; }
+    var sChip = e.target.closest('[data-fp-short]');
+    if(sChip){ var sv = sChip.getAttribute('data-fp-short'); fpSelectShort(sv==='exam' ? null : sv); return; }
     var term = e.target.closest('.fp-match .pr-term');
     if(term){
       var side = term.getAttribute('data-side'), id = term.getAttribute('data-term');
@@ -6755,7 +6945,7 @@ function fpResetAll(){
       }
       if(!fpSel || fpSel.closest('.fp-match')!==r){ fpToast('Önce sol sütundan bir kelime seçin.', 'info'); return; }
       var left = fpSel; fpSel = null; left.classList.remove('sel');
-      var key = 'match:' + fpState.matchSet + ':' + id;
+      var key = 'match:' + fpState.matchM + ':' + id;
       if(fpState.ans[key]===1) return;
       if(left.getAttribute('data-term')===id){
         fpState.ans[key] = 1;
@@ -6773,13 +6963,12 @@ function fpResetAll(){
       var key2 = q.getAttribute('data-fp-key');
       if(!key2 || fpState.ans[key2]!==undefined) return;
       var sec = key2.split(':')[0];
-      var pools = { short:FP_SHORT_PASSAGES, full:FP_FULL_TEXTS, hsk:FP_HSK_SETS };
       var picked = parseInt(opt.getAttribute('data-i'), 10);
       fpState.ans[key2] = picked;
       var qObj;
       if(sec==='short'){
-        var pIdx = { A:0, B:1, C:2 }[key2.split(':')[1]], sIdx = parseInt(key2.split(':')[2],10), qIdx = parseInt(key2.split(':')[3],10);
-        qObj = FP_SHORT_PASSAGES[pIdx].qs[sIdx*2+qIdx];
+        var parts = key2.split(':');
+        qObj = FP_SHORT_PASSAGES.filter(function(p){ return p.key===parts[1]; })[0].qs[parseInt(parts[2],10)];
       } else if(sec==='full'){
         var fSet = parseInt(key2.split(':')[2],10), fIdx = parseInt(key2.split(':')[3],10);
         var fText = FP_FULL_TEXTS.filter(function(t){ return t.m===key2.split(':')[1]; })[0];
@@ -6800,7 +6989,6 @@ function fpResetAll(){
   });
   fpRenderAll();
 })();
-
 </script>
 </body>
 </html>
